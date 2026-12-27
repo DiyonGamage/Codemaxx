@@ -165,3 +165,7 @@ python3 studies/click_cases.py ../study/lookup-click --output ../study/click
 The second command invokes the installed `patchfinch` executable, checks that `fix` leaves source alone and invokes `replay --apply` on verified results. The [plan](plan.md#installed-cli-on-click-regressions) lists the hosted labels, limits and scope. Each exercise uses a parent source tree, one public method and a separate three-method suite. Only the preflight uses upstream fixed bytes.
 
 The original installed runs used the wheel from `132bf51` with the driver in `233118a`. For the separately labeled diagnostic run, use `5d519f7` and add `--case environment` with a separate output directory.
+
+## Installation boundary
+
+Run `PYTHONPATH=. python3 studies/install_matrix.py ../study/iters ../study/install-matrix.jsonl` to exercise the installation path on 127 incomplete and complete combinations. The script uses source and tests from the same more-itertools revision as the composition experiment. It stops on an unexpected outcome or if any rejected patch reaches the project file.

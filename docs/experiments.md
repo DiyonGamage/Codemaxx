@@ -178,3 +178,17 @@ I installed the wheel in a clean Python 3.11 environment and tested five [hand-s
 The new syntax diagnostic in `5d519f7` includes the Python version, line, column and a bounded excerpt when available. The separate follow-up on the failed case passed immediately using Gemini Neon. Because the first reply parsed, the new diagnostic was never used. This follow-up does not change the original 4/5 or demonstrate a benefit from the diagnostic.
 
 [Original five records](../results/click.json) · [Single follow-up](../results/click-followup.json)
+
+## Does a rejected combination ever reach the working tree?
+
+I started each run with all seven more-itertools bugs present and built one candidate for each nonempty subset of the seven original fixes. The only public example covered relative seeking. The external gate ran all 105 tests from the eight affected upstream classes. Each replay was allowed to install its patch in a fresh disposable checkout.
+
+| Outcome | Candidates |
+|---|---:|
+| Failed the public example | 63 |
+| Passed the example, rejected by the gate | 63 |
+| Passed both suites twice and installed | 1 |
+
+All **126 rejected candidates** left the target bytes unchanged. The one complete repair installed the exact expected bytes. The distribution follows directly from the fixture design. Half of the subsets include the fix for the public example and only one subset contains all fixes. This checks the installation boundary. It does not estimate a real-world false-positive rate.
+
+[Every candidate and decision](../results/install-matrix.jsonl) · [Replay driver](../studies/install_matrix.py)

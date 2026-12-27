@@ -270,6 +270,25 @@ def click_repairs():
     print("Click   4/5 installed and replayed   one follow-up reported separately")
 
 
+def installations():
+    rows = lines("install-matrix")
+    check(len({r["sha256"] for r in rows}), 127, "unique install candidates")
+    for r in rows:
+        defects = r["remaining"]
+        expected = (
+            "installed"
+            if not defects
+            else ("public rejected" if "seek" in defects else "gate rejected")
+        )
+        check(r["outcome"], expected, "install verdict")
+    check(
+        Counter(r["outcome"] for r in rows),
+        {"installed": 1, "gate rejected": 63, "public rejected": 63},
+        "installation matrix",
+    )
+    print("Installation matrix  63 public rejects   63 gate rejects   one complete installation")
+
+
 def main():
     format_study(
         ["formats"], {"whole": (6, 7, 8011), "region": (7, 7, 4370), "search": (7, 7, 5498)}
@@ -284,6 +303,7 @@ def main():
     migrations()
     gate_replay()
     click_repairs()
+    installations()
 
 
 if __name__ == "__main__":
