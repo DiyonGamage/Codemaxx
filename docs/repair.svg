@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="1000" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">PatchFinch combines two partial repairs</title>
+  <desc id="desc">A first proposal fixes weight rounding. A second fixes the insurance charge. PatchFinch isolates the successful changes and tests their combination on two fresh copies.</desc>
+  <rect width="1000" height="330" rx="20" fill="#102528"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <g transform="translate(35 27)">
+      <path d="M2 13L21 19Q29 0 46 7Q57 12 53 26Q48 44 28 39Q16 37 2 13" fill="#8FE4BF"/>
+      <path d="M54 13L65 18L54 22Z" fill="#FECA78"/>
+      <path d="M9 12Q31 6 41 27Q24 35 9 12" fill="#4F9D91"/>
+      <circle cx="46" cy="14" r="2.8" fill="#102528"/>
+      <path d="M28 39L26 44M37 39L39 44" fill="none" stroke="#FECA78" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <text x="116" y="62" fill="#F4F9ED" font-weight="bold" font-size="32">PatchFinch</text>
+    <text x="958" y="60" text-anchor="end" fill="#BCD3D0" font-size="19">Two failing answers. One passing patch.</text>
+    <path d="M36 91H964" stroke="#345052"/>
+    <g fill="#A3BFBA" font-weight="bold" font-size="14" letter-spacing="2">
+      <text x="39" y="128">PROPOSAL</text>
+      <text x="234" y="128">WEIGHT</text>
+      <text x="435" y="128">INSURANCE</text>
+      <text x="719" y="128">COMBINED PATCH</text>
+    </g>
+    <g fill="#F4F9ED" font-size="20">
+      <text x="40" y="186">Answer 1</text>
+      <text x="40" y="264">Answer 2</text>
+    </g>
+    <g fill="#203C3B">
+      <rect x="232" y="150" rx="10" width="156" height="56"/>
+      <rect x="432" y="228" rx="10" width="156" height="56"/>
+    </g>
+    <g fill="#FFC888" font-size="19">
+      <text x="477" y="185">Fails</text>
+      <text x="277" y="263">Fails</text>
+    </g>
+    <g fill="#9BEBC3" font-size="19" font-weight="bold">
+      <text x="275" y="185">Passes</text>
+      <text x="475" y="263">Passes</text>
+    </g>
+    <g fill="none" stroke="#80CFAE" stroke-width="2.5">
+      <path d="M388 178H398Q411 178 411 197Q411 217 431 217H697"/>
+      <path d="M588 256H616Q640 256 640 237Q640 217 660 217"/>
+      <path d="M686 209L697 217L686 225"/>
+    </g>
+    <rect x="718" y="150" width="244" height="134" rx="13" fill="#A7EBC9"/>
+    <g fill="#122E2C" text-anchor="middle">
+      <text x="840" y="205" font-size="24" font-weight="bold">Verified twice</text>
+      <text x="840" y="241" font-size="16">Ready for review</text>
+    </g>
+  </g>
+</svg>
