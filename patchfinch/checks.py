@@ -212,12 +212,26 @@ def identity(state: dict[str, str]):
 
 
 def test_count(output):
+    """Approximate the executed suite size, excluding explicitly skipped cases."""
     counts = re.findall(r"(?m)^Ran (\d+) tests? in ", output)
     if counts:
-        return sum(map(int, counts))
+        skips = re.findall(r"(?m)^(?:OK|FAILED) \([^\n]*?\bskipped=(\d+)", output)
+        return max(0, sum(map(int, counts)) - sum(map(int, skips)))
     tap = re.findall(r"(?m)^(?:#|ℹ) tests (\d+)\s*$", output)
     if tap:
-        return sum(map(int, tap))
+        skipped = re.findall(r"(?m)^(?:#|ℹ) (?:skipped|todo) (\d+)\s*$", output)
+        return max(0, sum(map(int, tap)) - sum(map(int, skipped)))
+    # Count only summary lines, not arbitrary assertions mentioning "passed".
+    for line in reversed(output.splitlines()):
+        summary = line.strip("= ")
+        if re.fullmatch(r"\d+ [\w-]+(?:, \d+ [\w-]+)* in [0-9.]+s(?: \([0-9:]+\))?", summary):
+            groups = re.findall(
+                r"(\d+) (passed|failed|errors?|skipped|xfailed|xpassed|deselected)\b", summary
+            )
+            if groups:
+                return sum(
+                    int(n) for n, k in groups if k in {"passed", "failed", "error", "errors"}
+                )
     return None
 
 
@@ -261,7 +275,10 @@ class Verifier:
                 if not status and expected and (count or 0) < expected:
                     ids.add(f"{i}:test-count")
                     out += f"\nExpected at least {expected} checks, observed {count or 0}."
-                if self.fixture and not count:
+                if not status and count == 0:
+                    ids.add(f"{i}:no-tests")
+                    out += "\nNo active tests reported."
+                if self.fixture and count is None:
                     ids.add(f"{i}:no-count")
                 failed.update(ids)
                 if ids:

@@ -107,3 +107,34 @@ assert [i for _,i in socket.if_nameindex()]==['lo']
     def test_node(self):
         code, out = execute(self.root, ["node", "-e", "console.log(2+2)"], 10, False)
         self.assertEqual((code, out.strip()), (0, "4"))
+
+    def test_active_counts(self):
+        from patchfinch.checks import test_count
+
+        for text, expected in [
+            ("Ran 5 tests in 0.02s\nFAILED (failures=1, skipped=2)", 3),
+            ("Ran 1 test in 0.1s\nOK (skipped=1)", 0),
+            ("# tests 6\n# todo 1\n# skipped 2\n", 3),
+            ("ℹ tests 12\nℹ skipped 4\nℹ todo 0", 8),
+            ("=== 1 failed, 3 passed, 1 skipped, 2 warnings in 0.10s ===", 4),
+            ("2 skipped in 0.09s", 0),
+            ("AssertionError: 8 passed", None),
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(test_count(text), expected)
+
+    def test_skipping_newly_missing_cases_is_not_a_pass(self):
+        (self.root / "lib.py").write_text("v = 0")
+        project = Project(self.root, self.tmp, ["lib.py"])
+        verifier = Verifier(project, ["runner"])
+        with patch(
+            "patchfinch.checks.execute",
+            side_effect=[
+                (1, "Ran 3 tests in 0.1s\nFAILED (failures=1)"),
+                (0, "Ran 3 tests in 0.1s\nOK (skipped=1)"),
+                (0, "Ran 3 tests in 0.1s\nOK"),
+            ],
+        ):
+            self.assertFalse(verifier(project.original).passed)
+            self.assertFalse(verifier({"lib.py": "v = 1"}).passed)
+            self.assertTrue(verifier({"lib.py": "v = 2"}).passed)
