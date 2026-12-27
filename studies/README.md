@@ -38,3 +38,15 @@ python3 studies/exercises.py ../study/exercises --arm claude \
 ```
 
 The relay sets a user agent, supplies authentication, enforces a request ceiling and forwards the client’s native payload. It does not translate or answer model requests. Local output includes candidate source and may need review before sharing. Results only apply to these tasks and the endpoint at the time of the trial.
+
+## Provider interruptions
+
+The original format study includes all 24 scheduled cells. The diagnostic retry below repeats only rows which never returned a usable transport response. It uses the same model order and prompt as the original run. No parsed failure gets another attempt in that study.
+
+```sh
+python3 studies/recover.py ../study/formats.jsonl ../study/formats_retry.jsonl \
+  formats ../study/lfrx glm-5.4 gemini-4-neon
+python3 studies/regions.py ../study/iters ../study/regions_glm.jsonl glm-5.4
+```
+
+A response can stop early or fail to parse. That counts as a task failure. `unavailable` is reserved for transport or provider protocol errors. HTTP 503 means that the service reported an outage or queue limit. Status 0 marks a transport failure or an incomplete in-flight request.

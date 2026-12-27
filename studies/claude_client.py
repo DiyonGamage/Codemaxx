@@ -103,8 +103,8 @@ class Messages(http.server.BaseHTTPRequestHandler):
             for k in ("Content-Type", "Retry-After", "request-id"):
                 if k in res.headers:
                     self.send_header(k, res.headers[k])
-            self.end_headers()
             try:
+                self.end_headers()
                 while chunk := res.read1(65536):
                     self.wfile.write(chunk)
             except OSError:
