@@ -44,3 +44,18 @@ The body-only replies were 42.0% shorter in aggregate. That result did not hold 
 Both arms had six unavailable cells among fourteen initial requests. All twelve missing responses arrived on a separate transport-only retry. The two sweeps may have experienced different serving conditions.
 
 [Gemini rows](../results/regions.jsonl) · [GLM rows](../results/regions_glm.jsonl) · [Gemini retries](../results/regions_retry.jsonl) · [GLM retries](../results/regions_glm_retry.jsonl) · [Protocol](../studies/regions.py)
+
+## When can two incorrect patches make a correct one?
+
+Start with all seven historical defects present. Each subset of the upstream fixes gives a potential patch. Remove the single complete solution, leaving 127 donors, including the unchanged source. Every donor still fails at least one test. Pass every unordered pair of distinct donors to the same line-change extraction, merge and materialization functions used by PatchFinch. The merger sees the bytes of the common ancestor and each proposed file. It receives no bug labels or expected output.
+
+| Pair category | Pairs | Passed |
+|---|---:|---:|
+| Combined changes cover all seven fixes | 966 | 966 |
+| At least one fix is missing from both | 7,035 | 0 |
+
+All 8,001 merges produced the exact bytes expected for the union of those fixes. The runner grouped identical outputs by SHA-256 and executed the 105 tests once for each of the 127 distinct resulting files. That is 13,335 unit test executions. A repeated output reuses the same result. These are highly correlated cases from one module and include only compatible edits. They measure implementation correctness on this fixture. They do not estimate the likelihood of success on an arbitrary pair of model answers.
+
+PatchFinch rejects two distinct changes that compete for the same source span. Even with disjoint spans, two changes can break each other. The [interaction tests](../tests/test_search.py) exercise both directions, including two individually helpful edits that fail when combined. The harness checks the combined code before selecting it.
+
+[Summary](../results/combine/summary.json) · [Per-output checks](../results/combine/verification.jsonl) · [Exhaustive driver](../studies/combine.py)

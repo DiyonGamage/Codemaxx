@@ -1,0 +1,11 @@
+{
+  "donors": 127,
+  "pairs": 8001,
+  "unique_outputs": 127,
+  "conflicts": 0,
+  "exact_requested_union": 8001,
+  "can_complete": 966,
+  "complete_and_passed": 966,
+  "incomplete_and_passed": 0,
+  "actual_passes": 966
+}

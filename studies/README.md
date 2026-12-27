@@ -66,3 +66,23 @@ python3 studies/recover.py ../study/regions.jsonl ../study/regions_retry.jsonl \
 python3 studies/recover.py ../study/regions_glm.jsonl ../study/regions_glm_retry.jsonl \
   regions ../study/iters glm-5.4
 ```
+
+## Composition and retrieval
+
+Install PatchFinch in a virtual environment with `python3 -m pip install -e .` or set `PYTHONPATH=.` from the checkout. The offline composition study builds all 8,001 pairs, tests each distinct outcome and writes the full pair index locally.
+
+```sh
+PYTHONPATH=. python3 studies/combine.py ../study/iters ../study/combine
+PYTHONPATH=. python3 studies/repair.py ../study/iters --preflight
+```
+
+The repair study generates independent, short public tests, confirms each bug fails its check and makes only that check and the source package visible to the harness. The entire original test module remains outside the task repository. The authorized edit target is a 173 KiB file. The host must choose regions without being given target line numbers. The runner grades the installed result on the same 105 upstream tests.
+
+```sh
+PYTHONPATH=. python3 studies/repair.py ../study/iters \
+  --model deepseek-v4.1-flash-1017 --output ../study/repair
+python3 studies/exercises.py ../study/exercises --arm finch \
+  --model claude-fable-5.2 --output ../study/finch
+```
+
+The primary client run used PatchFinch revision `24a8f92` for the seven exercises. It uses 4 model steps, at most 8 additional probes, a 4,096-token output request, a 32,000-character input budget and the same 420-second task limit as Claude Code. The long-file runs use the repair driver introduced in `0b0e429`, comparing the harness from `24a8f92` with `cda5641`. Run that driver by absolute path from each harness checkout with `PYTHONPATH=.` and a different output directory each time. Both versions receive the same brief, files and limits.
