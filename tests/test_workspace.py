@@ -186,3 +186,26 @@ class ProjectTests(unittest.TestCase):
         result = Result("exhausted", state, [], "test", 1, 2, 3, 0, "model")
         folder = save(p, result, ["ignored"], model="tiny", requests=[])
         self.assertEqual(load_candidate(p, folder, resume=True), state)
+
+    def test_create_in_existing_empty_directory(self):
+        parent = self.root / "lib" / "src"
+        parent.mkdir(parents=True)
+        name = "lib/src/new.py"
+        project = Project(self.root, self.tmp / "new-dir", [], create=[name])
+        state = {name: "answer = 42\n"}
+        work = self.tmp / "work"
+        project.stage(state, work)
+        self.assertEqual((work / name).read_bytes(), b"answer = 42\n")
+        self.assertFalse((self.root / name).exists())
+        project.install(state)
+        self.assertEqual((self.root / name).read_bytes(), b"answer = 42\n")
+
+    def test_deleted_create_parent_fails_closed(self):
+        parent = self.root / "empty"
+        parent.mkdir()
+        name = "empty/new.py"
+        project = Project(self.root, self.tmp / "empty-parent", [], create=[name])
+        parent.rmdir()
+        with self.assertRaises(FinchError):
+            project.install({name: "answer = 42\n"})
+        self.assertFalse(parent.exists())

@@ -22,7 +22,7 @@ The external gate suite is supplied separately and appears only in post-search w
 
 ## What changes on disk
 
-A project snapshot includes regular files under the chosen root, including untracked files. It excludes links, hard-linked files, common secret filenames, VCS state, several caches, virtual environments and dependency trees. See [the exact filters](../patchfinch/workspace.py). Empty directories are omitted. The maximum snapshot is 128 MiB or 12,000 files. Editable and reference files must be UTF-8 text of at most 2,000,000 bytes with consistent LF or CRLF endings. BOMs, newline style and executable permissions are preserved on existing files.
+A project snapshot includes regular files under the chosen root, including untracked files. It excludes links, hard-linked files, common secret filenames, VCS state, several caches, virtual environments and dependency trees. See [the exact filters](../patchfinch/workspace.py). Empty directories are omitted except for the parents of authorized new files. The maximum snapshot is 128 MiB or 12,000 files. Editable and reference files must be UTF-8 text of at most 2,000,000 bytes with consistent LF or CRLF endings. BOMs, newline style and executable permissions are preserved on existing files.
 
 By default the source tree gains only local run artifacts. Before installation PatchFinch rechecks the included tree fingerprint and the bytes of the edited files. It uses per-file replacement, refuses to overwrite an unexpected new path and attempts to roll back earlier files on failure. Multi-file installation is not a transaction. Concurrent writes and process termination can leave partial changes. Avoid concurrent writers, keep source under version control and review the working tree after interruption.
 

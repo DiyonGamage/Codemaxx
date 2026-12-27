@@ -232,6 +232,10 @@ class Project:
         self.version = fingerprint(self.base)
         if self.version != fingerprint(self.root):
             raise FinchError("Project changed during snapshot")
+        # File inventory omits empty directories. Preserve explicitly authorized
+        # parents even when their first project file has yet to be created.
+        for name in create:
+            (self.base / name).parent.mkdir(parents=True, exist_ok=True)
         self.files = {n: File.read(self.base, n, new=n in create) for n in (*edit, *create)}
         self.refs = {n: File.read(self.base, n).text for n in read}
         self.original = {n: f.text for n, f in self.files.items()}
