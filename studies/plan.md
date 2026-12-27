@@ -54,3 +54,9 @@ Success requires two public passes and two gate passes. Report all scheduled and
 ### Joint-edit reference
 
 Before collecting the migration replies, add a separate reference with ordinary simultaneous access to both modules and one answer of up to 1,024 requested tokens. Use the same provider labels, retries, issue, checks, external gate and 300-second deadline. Run all three joint requests after the two-turn study. Each joint run gets a fresh reply. Sequential order, congestion, different input budgets and provider routing may all affect this comparison. The joint arm is context for the stress test. Only the replay control uses the same answers.
+
+## Installed CLI on Click regressions
+
+Run five hand-selected fixes from pallets/click. These cover colored terminal output, short help, stable option order, sentinel copying and environment-variable hints. They were chosen for tests that can run without third-party dependencies. Source trees come from each fix's parent. Use the known source **file**, without disclosing the solution or passing a manual function focus. Show the issue and one new public test. Keep a separate three-method gate out of the project. Validate the public test on both the original and the fixed source, and the gate on the fixed source. These are independently written tests based on the upstream changes. They cover only part of the Click suite.
+
+Use the installed CLI with its default context size, at most two proposal turns, a 1,200-token requested cap, four probes, 90 seconds per request and a 230-second overall repair allowance. Use Gemini Neon with GLM and Claude Fable as explicit fallbacks. Each verified result must be reapplied by offline replay and match the tested bytes. Do not resample. Report all scheduled results and separate external rejections from infrastructure failures. This is a smoke test, not a client ranking.
