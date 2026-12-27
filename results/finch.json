@@ -1,0 +1,240 @@
+[
+  {
+    "task": "book-store",
+    "tests": 20,
+    "withheld": 6,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "77840580fd03ef7c145400fa472b10fdbefaf8d0387d87d5d527a1cf2cb0366b",
+    "model": "claude-fable-5.2",
+    "arm": "finch",
+    "stop": "success",
+    "turns": 1,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 8158,
+        "seconds": 15.336,
+        "chars": 1064,
+        "truncated": false
+      }
+    ],
+    "verifications": 3,
+    "source": "model",
+    "seconds": 17.35
+  },
+  {
+    "task": "dominoes",
+    "tests": 13,
+    "withheld": 4,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "1914e010c863cb47fa518c992009f180858b422d1e2db73df67cc2e981b692b5",
+    "model": "claude-fable-5.2",
+    "arm": "finch",
+    "stop": "success",
+    "turns": 1,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 8733,
+        "seconds": 48.749,
+        "chars": 1360,
+        "truncated": false
+      }
+    ],
+    "verifications": 3,
+    "source": "model",
+    "seconds": 50.18
+  },
+  {
+    "task": "paasio",
+    "tests": 25,
+    "withheld": 8,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "c3c2ee38cc0d1b94317fde2a433c5fe0cf9b5d204e9d48e4f3246e3ba211b40a",
+    "model": "claude-fable-5.2",
+    "arm": "finch",
+    "stop": "success",
+    "turns": 2,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 20861,
+        "seconds": 90.414
+      },
+      {
+        "status": 200,
+        "bytes": 20861,
+        "seconds": 58.612,
+        "chars": 2351,
+        "truncated": false
+      },
+      {
+        "status": 503,
+        "bytes": 23423,
+        "seconds": 0.73
+      },
+      {
+        "status": 200,
+        "bytes": 23423,
+        "seconds": 47.202,
+        "chars": 2318,
+        "truncated": false
+      }
+    ],
+    "verifications": 12,
+    "source": "model",
+    "seconds": 223.46
+  },
+  {
+    "task": "pov",
+    "tests": 15,
+    "withheld": 5,
+    "changed": true,
+    "public": true,
+    "full": false,
+    "sha256": "e476e023805d782ad7c7e8dd11eb2a712352628e0aa041fd6cf8fd80073ff03e",
+    "model": "claude-fable-5.2",
+    "arm": "finch",
+    "stop": "success",
+    "turns": 4,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 11258,
+        "seconds": 15.308
+      },
+      {
+        "status": 200,
+        "bytes": 11258,
+        "seconds": 35.937,
+        "chars": 2240,
+        "truncated": false
+      },
+      {
+        "status": 200,
+        "bytes": 13691,
+        "seconds": 36.171,
+        "chars": 2212,
+        "truncated": false
+      },
+      {
+        "status": 200,
+        "bytes": 13756,
+        "seconds": 45.9,
+        "chars": 2369,
+        "truncated": false
+      },
+      {
+        "status": 503,
+        "bytes": 13756,
+        "seconds": 15.469
+      },
+      {
+        "status": 200,
+        "bytes": 13756,
+        "seconds": 36.45,
+        "chars": 2500,
+        "truncated": false
+      }
+    ],
+    "verifications": 14,
+    "source": "model",
+    "seconds": 238.97
+  },
+  {
+    "task": "rest-api",
+    "tests": 9,
+    "withheld": 3,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "58b360cb728d272854a6c594af56392859077766566c4ea949c6d2fe861a92d6",
+    "model": "claude-fable-5.2",
+    "arm": "finch",
+    "stop": "success",
+    "turns": 1,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 10232,
+        "seconds": 26.919,
+        "chars": 2934,
+        "truncated": false
+      }
+    ],
+    "verifications": 3,
+    "source": "model",
+    "seconds": 28.12
+  },
+  {
+    "task": "satellite",
+    "tests": 9,
+    "withheld": 3,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "019288ee9cc05915177a15f650cb0bde74f4f6372cc6f2be1db5c05d0a5f819a",
+    "model": "claude-fable-5.2",
+    "arm": "finch",
+    "stop": "success",
+    "turns": 1,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 8667,
+        "seconds": 33.449,
+        "chars": 1059,
+        "truncated": false
+      }
+    ],
+    "verifications": 3,
+    "source": "model",
+    "seconds": 35.09
+  },
+  {
+    "task": "sgf-parsing",
+    "tests": 23,
+    "withheld": 7,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "542a9e42264d8c34a72b375e57b76ea815560bec8a038a4437ca9c13d3bfe467",
+    "model": "claude-fable-5.2",
+    "arm": "finch",
+    "stop": "success",
+    "turns": 1,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 14482,
+        "seconds": 0.512
+      },
+      {
+        "status": 503,
+        "bytes": 14482,
+        "seconds": 1.247
+      },
+      {
+        "status": 503,
+        "bytes": 14482,
+        "seconds": 16.239
+      },
+      {
+        "status": 200,
+        "bytes": 14482,
+        "seconds": 39.418,
+        "chars": 3832,
+        "truncated": false
+      }
+    ],
+    "verifications": 3,
+    "source": "model",
+    "seconds": 104.74
+  }
+]
