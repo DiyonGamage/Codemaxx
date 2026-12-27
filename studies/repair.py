@@ -62,7 +62,20 @@ def public(names):
     )
 
 
-def run(repo, files, diffs, names, model, preflight, probes, context, tokens, steps):
+def run(
+    repo,
+    files,
+    diffs,
+    names,
+    model,
+    preflight,
+    probes,
+    context,
+    tokens,
+    steps,
+    *,
+    prioritized=False,
+):
     from patchfinch.checks import Verifier
     from patchfinch.context import prompt
     from patchfinch.workspace import Project, digest
@@ -117,6 +130,9 @@ def run(repo, files, diffs, names, model, preflight, probes, context, tokens, st
             "--max-tokens",
             str(tokens),
         ]
+        if prioritized:
+            for n in names:
+                args += ["--part", FIXES[n][2]]
         try:
             r = subprocess.run(args, timeout=420, capture_output=True, text=True)
             if r.returncode not in (0, 1, 3):

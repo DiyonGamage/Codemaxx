@@ -121,6 +121,13 @@ def parser():
                 help="Bearer-authenticated Chat Completions or Messages API",
             )
             c.add_argument("--model", default=os.getenv("OPENAI_MODEL", ""))
+            c.add_argument(
+                "--part",
+                action="append",
+                default=[],
+                metavar="PRIORITY",
+                help="Emphasize one requirement per turn (repeat in order). Include all requirements in the task.",
+            )
             c.add_argument("--steps", type=integer(1, 40), default=4, help="Maximum model replies")
             c.add_argument(
                 "--probes",
@@ -202,7 +209,9 @@ def execute(args, cache):
     verifier = Verifier(
         project, args.check, trust=args.trust_check, timeout=args.timeout, deadline=deadline
     )
-    cfg = Options(args.steps, args.probes, args.context, args.mode, tuple(args.focus))
+    cfg = Options(
+        args.steps, args.probes, args.context, args.mode, tuple(args.focus), tuple(args.part)
+    )
     search = Search(
         project.original,
         project.refs,

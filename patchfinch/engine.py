@@ -23,6 +23,7 @@ class Options:
     context: int = 32000
     mode: str = "auto"
     focus: tuple[str, ...] = ()
+    parts: tuple[str, ...] = ()
 
 
 @dataclass
@@ -221,10 +222,17 @@ class Search:
 
     def propose(self, feedback):
         best = self.best()
+        part = self.attempts
+        parts = self.config.parts
+        task = self.task
+        if part < len(parts):
+            task += f"\nThis turn prioritize part {part + 1} of {len(parts)}: {parts[part]}"
+        elif parts:
+            task += "\nRepair remaining failures across the whole task."
         slots, body = prompt(
             best.state,
             self.refs,
-            self.task,
+            task,
             feedback,
             context=self.config.context,
             mode=self.config.mode,
@@ -273,7 +281,11 @@ class Search:
         status = "exhausted"
         reason = "No confirmed repair within the proposal budget."
         try:
-            if clean(self.task) != self.task:
+            if len(self.config.parts) > self.config.steps:
+                raise FinchError("Allow at least one --step per part using --steps.")
+            if clean(self.task) != self.task or any(
+                clean(p) != p or not p.strip() for p in self.config.parts
+            ):
                 raise FinchError("Possible secret in task. Remove it before sending.")
             baseline = self.test(self.base, "baseline")
             self.seen.add(identity(self.base))

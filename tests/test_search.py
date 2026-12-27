@@ -156,3 +156,24 @@ class SearchTests(unittest.TestCase):
         for b in (change(2, 4, "b"), change(1, 3, "b"), change(3, 5, "b"), change(2, 2, "x")):
             self.assertIsNone(merge([a], [b]))
         self.assertEqual(merge([a], [a]), (a,))
+
+    def test_turn_priorities(self):
+        calls = []
+        answers = iter([fence("a = 1\n\nb = 0"), fence("a = 1\n\nb = 1")])
+
+        def model(system, user, deadline):
+            calls.append(user)
+            return next(answers)
+
+        result = Search(
+            START,
+            {},
+            "Fix a and b",
+            model,
+            independent,
+            options=Options(steps=2, parts=("start with a", "finish b")),
+        ).run()
+        self.assertTrue(result.passed)
+        self.assertIn("start with a", calls[0])
+        self.assertIn("finish b", calls[1])
+        self.assertIn("a = 1", calls[1])
