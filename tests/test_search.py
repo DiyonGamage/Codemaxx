@@ -233,3 +233,26 @@ class FileTurnTests(unittest.TestCase):
             Search(
                 {"a": "", "b": ""}, {}, "task", None, None, options=Options(by_file=True, steps=1)
             ).run()
+
+
+class ResumeTests(unittest.TestCase):
+    def test_recheck_then_continue(self):
+        partial = {"x.py": "a = 1\n\nb = 0\n"}
+        calls = []
+
+        def fake(s, u, d):
+            calls.append(u)
+            return fence("a = 1\n\nb = 1")
+
+        search = Search(START, {}, "repair", fake, independent, options=Options(steps=1))
+        result = search.run(resume=partial)
+        self.assertTrue(result.passed)
+        self.assertEqual(result.checks, 4)
+        self.assertEqual(result.events[1]["kind"], "resume")
+        self.assertIn("a = 1", calls[0])
+
+    def test_already_passes(self):
+        search = Search(START, {}, "repair", None, independent)
+        result = search.run(resume={"x.py": "a = 1\n\nb = 1\n"})
+        self.assertTrue(result.passed)
+        self.assertEqual((result.source, result.checks, result.attempts), ("resume", 3, 0))

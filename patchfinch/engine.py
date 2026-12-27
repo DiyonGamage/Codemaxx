@@ -285,7 +285,7 @@ class Search:
         state = self.base if kind == "gate-baseline" else self.confirmed.state
         self.record_check(state, kind, verdict)
 
-    def run(self, gate: Gate | None = None):
+    def run(self, gate: Gate | None = None, *, resume: State | None = None):
         start = time.monotonic()
         status = "exhausted"
         reason = "No confirmed repair within the proposal budget."
@@ -301,23 +301,25 @@ class Search:
             baseline = self.test(self.base, "baseline")
             self.seen.add(identity(self.base))
             self.trials.append(Trial(self.base, baseline, (), "baseline"))
-            feedback = baseline.feedback
+            if resume is not None:
+                if set(resume) != set(self.base):
+                    raise FinchError("Resumed files are outside the current selection")
+                self.attempt(resume, "resume")
+            feedback = self.best().verdict.feedback
             for _ in range(self.config.steps):
+                if self.confirmed:
+                    break
                 self.remaining()
                 note = self.propose(feedback)
-                if self.confirmed:
-                    status, reason = (
-                        "verified",
-                        "All checks passed twice on the same changed source.",
-                    )
-                    if gate:
-                        if gate.evaluate(self.confirmed.state, self.gate_record):
-                            reason = "Public checks and the separate gate suite each passed twice."
-                        else:
-                            status = "rejected"
-                            reason = "The separate gate suite rejected the patch. Review the diff."
-                    break
                 feedback = note + "\n" + self.best().verdict.feedback
+            if self.confirmed:
+                status, reason = "verified", "All checks passed twice on the same changed source."
+                if gate:
+                    if gate.evaluate(self.confirmed.state, self.gate_record):
+                        reason = "Public checks and the separate gate suite each passed twice."
+                    else:
+                        status = "rejected"
+                        reason = "The separate gate suite rejected the patch. Review the diff."
         except Deadline as exc:
             status, reason = "timeout", str(exc)
         except TransportError as exc:

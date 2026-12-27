@@ -16,7 +16,7 @@ from .client import Client
 from .context import SYSTEM, prompt
 from .engine import Options, Search
 from .locate import suggest
-from .receipt import replay, save
+from .receipt import load_candidate, replay, save
 from .workspace import FinchError, Project, clean
 
 
@@ -127,6 +127,12 @@ def parser():
                 help="Run generated code without isolation. Use only in a trusted disposable environment",
             )
         if action == "fix":
+            c.add_argument(
+                "--resume",
+                type=Path,
+                metavar="RUN",
+                help="Recheck an unfinished patch and continue from it with a new budget",
+            )
             c.add_argument(
                 "--base-url",
                 default=os.getenv("OPENAI_BASE_URL", ""),
@@ -264,7 +270,8 @@ def execute(args, cache):
         if args.gate
         else None
     )
-    result = search.run(gate)
+    seed = load_candidate(project, args.resume, gate, resume=True) if args.resume else None
+    result = search.run(gate, resume=seed)
     folder = save(
         project,
         result,

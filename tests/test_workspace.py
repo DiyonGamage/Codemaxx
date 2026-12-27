@@ -160,3 +160,29 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(self.src.read_text(), "price = 0\n")
         replay(self.root, r, self.tmp / "c2", ["price.py"], [], [cmd], trust=True, apply=True)
         self.assertEqual(self.src.read_text(), "price = 1\n")
+
+    @unittest.skipUnless(shutil.which("git"), "Git required")
+    def test_recover_interrupted_work(self):
+        from patchfinch.receipt import load_candidate
+
+        result = Result("timeout", self.state, [], "test", 1.5, 1, 3, 0, "model")
+        folder = save(self.p, result, ["ignored"], model="tiny", requests=[])
+        self.assertEqual(load_candidate(self.p, folder, resume=True), self.state)
+        with self.assertRaisesRegex(FinchError, "unfinished"):
+            load_candidate(self.p, self.receipt(), resume=True)
+        self.src.write_text("value = 2")
+        changed = Project(self.root, self.tmp / "fresh", ["price.py"])
+        with self.assertRaisesRegex(FinchError, "differs"):
+            load_candidate(changed, folder, resume=True)
+
+    @unittest.skipUnless(shutil.which("git"), "Git required")
+    def test_recover_new_file_and_unterminated_lines(self):
+        from patchfinch.receipt import load_candidate
+
+        self.src.write_bytes(b"value = 3")
+        name = "tax tables.py"
+        p = Project(self.root, self.tmp / "multi", ["price.py"], create=[name])
+        state = {"price.py": "value = 4", name: "rate = 0.01\n"}
+        result = Result("exhausted", state, [], "test", 1, 2, 3, 0, "model")
+        folder = save(p, result, ["ignored"], model="tiny", requests=[])
+        self.assertEqual(load_candidate(p, folder, resume=True), state)
