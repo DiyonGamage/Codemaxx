@@ -50,3 +50,10 @@ python3 studies/regions.py ../study/iters ../study/regions_glm.jsonl glm-5.4
 ```
 
 A response can stop early or fail to parse. That counts as a task failure. `unavailable` is reserved for transport or provider protocol errors. HTTP 503 means that the service reported an outage or queue limit. Status 0 marks a transport failure or an incomplete in-flight request.
+
+The `claude-shell` arm runs the same seven fixtures in reverse order with Bash generally enabled inside the isolated namespace. For this sensitivity check, use a separate output directory. The main arm only allows the supplied test command through Bash. On timeouts the CLI did not return a final permissions report, so the number of denials is unknown.
+
+```sh
+python3 studies/exercises.py ../study/exercises --arm claude-shell \
+  --model claude-fable-5.2 --output ../study/claude-shell
+```

@@ -111,7 +111,7 @@ class Messages(http.server.BaseHTTPRequestHandler):
                 pass
 
 
-def claude(project: Path, task: str, model: str, timeout: int):
+def claude(project: Path, task: str, model: str, timeout: int, *, full_shell=False):
     binary = shutil.which(os.environ.get("CLAUDE_BIN", "claude"))
     if not binary:
         raise RuntimeError("Set CLAUDE_BIN to the official standalone Linux executable.")
@@ -140,7 +140,8 @@ def claude(project: Path, task: str, model: str, timeout: int):
                     "--no-session-persistence", "--strict-mcp-config", "--model", model,
                     "--output-format", "json", "--permission-mode", "dontAsk", "--tools",
                     "Read,Edit,Write,Glob,Grep,Bash", "--allowedTools",
-                    "Read,Edit,Write,Glob,Grep,Bash(python3 -m unittest:*)", "--", task]
+                    ("Read,Edit,Write,Glob,Grep,Bash" if full_shell else
+                     "Read,Edit,Write,Glob,Grep,Bash(python3 -m unittest:*)"), "--", task]
             t = time.monotonic()
             try:
                 run = subprocess.run(cmd, text=True, timeout=timeout, capture_output=True)
@@ -155,5 +156,5 @@ def claude(project: Path, task: str, model: str, timeout: int):
                 server.shutdown()
             details = {"stop": reason, "seconds": round(time.monotonic()-t, 2),
                        "turns": result.get("num_turns"), "requests": server.log,
-                       "denials": len(result.get("permission_denials", []))}
+                       "denials": len(result.get("permission_denials", [])) if reason == "success" else None}
             return details, result.get("result", "")

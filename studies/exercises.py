@@ -101,12 +101,12 @@ def score(case, source, details):
     return row
 
 
-def run_claude(case, model):
+def run_claude(case, model, full_shell=False):
     from claude_client import claude
     with tempfile.TemporaryDirectory() as td:
         path = Path(td)
         case.write(path)
-        details, _ = claude(path, case.task, model, LIMIT)
+        details, _ = claude(path, case.task, model, LIMIT, full_shell=full_shell)
         target = path / case.filename
         source = case.starter
         if not target.is_symlink() and target.is_file() and target.stat().st_size < 100_000:
@@ -117,7 +117,7 @@ def run_claude(case, model):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path, help=f"{REPO} at {REV}")
-    p.add_argument("--arm", choices=["preflight", "claude"], default="preflight")
+    p.add_argument("--arm", choices=["preflight", "claude", "claude-shell"], default="preflight")
     p.add_argument("--model")
     p.add_argument("--output", type=Path)
     p.add_argument("--only", choices=SUITE, nargs="+")
@@ -126,7 +126,7 @@ def main():
     selection = [e["slug"] for e in config["exercises"]["practice"] if e["difficulty"] >= 7]
     if selection != SUITE:
         raise SystemExit("Use exercism/python at " + REV)
-    for slug in args.only or SUITE:
+    for slug in args.only or (SUITE[::-1] if args.arm == "claude-shell" else SUITE):
         case = exercise(args.root, slug)
         preflight(case)
         if args.arm == "preflight":
@@ -138,7 +138,7 @@ def main():
         out = args.output / (slug + ".json")
         if out.exists():
             continue
-        source, info = run_claude(case, args.model)
+        source, info = run_claude(case, args.model, args.arm == "claude-shell")
         row = score(case, source, dict(model=args.model, arm=args.arm, **info))
         (args.output / (slug + ".txt")).write_text(source)
         out.write_text(json.dumps(row, indent=2) + "\n")

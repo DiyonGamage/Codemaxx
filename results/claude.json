@@ -1,0 +1,551 @@
+[
+  {
+    "task": "book-store",
+    "tests": 20,
+    "withheld": 6,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "96e490b8c74325ff4e66f4f6df7c8b35fb759a1bd0e12c11b1938536bdc68bbc",
+    "model": "claude-fable-5.2",
+    "arm": "claude",
+    "stop": "success",
+    "seconds": 195.25,
+    "turns": 7,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 6284,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 9272,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 9272,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 9272,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 11197,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 11197,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 11619,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 11619,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 13008,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 15274,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 15274,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 15681,
+        "tools": 3
+      }
+    ],
+    "denials": 1
+  },
+  {
+    "task": "dominoes",
+    "tests": 13,
+    "withheld": 4,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "b057c11941430c27af22cc114ed5b022fc3b718d5ea551794b593dffdd08a0e0",
+    "model": "claude-fable-5.2",
+    "arm": "claude",
+    "stop": "success",
+    "seconds": 292.47,
+    "turns": 6,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 5336,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 5336,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 5336,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 5336,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 9964,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 9964,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 9964,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 9964,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 12848,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 15341,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 15751,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 15751,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 15751,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 17825,
+        "tools": 3
+      }
+    ],
+    "denials": 2
+  },
+  {
+    "task": "paasio",
+    "tests": 25,
+    "withheld": 8,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "9ce54cd829d627af1071881582282f43d4a91dc832690b6d03c761367b017ef5",
+    "model": "claude-fable-5.2",
+    "arm": "claude",
+    "stop": "success",
+    "seconds": 282.65,
+    "turns": 9,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 4906,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 4906,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 4906,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 20681,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 43445,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 43445,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 43445,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 43445,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 43445,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 46969,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 46969,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 51035,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 51446,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 53134,
+        "tools": 3
+      }
+    ],
+    "denials": 2
+  },
+  {
+    "task": "pov",
+    "tests": 15,
+    "withheld": 5,
+    "changed": true,
+    "public": true,
+    "full": false,
+    "sha256": "39c2d8e270f6bbbec26ef65845144ef2c62e7ab3ca7193a365f0d4f5ebebab58",
+    "model": "claude-fable-5.2",
+    "arm": "claude",
+    "stop": "timeout",
+    "seconds": 420.45,
+    "turns": null,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 7105,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 7105,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 12989,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 12989,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 12989,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 14920,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 25628,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 28228,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 31534,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 33329,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 33329,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 36102,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 39406,
+        "tools": 3
+      }
+    ],
+    "denials": null
+  },
+  {
+    "task": "rest-api",
+    "tests": 9,
+    "withheld": 3,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "90046f3d2af20b79af9158a0e89f859e4203f1e90a2170ea66abf9a48d26c186",
+    "model": "claude-fable-5.2",
+    "arm": "claude",
+    "stop": "success",
+    "seconds": 124.7,
+    "turns": 5,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 6912,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 6912,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 11893,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 16634,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 16634,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 21150,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 21560,
+        "tools": 3
+      }
+    ],
+    "denials": 1
+  },
+  {
+    "task": "satellite",
+    "tests": 9,
+    "withheld": 3,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "291bfcdbbd4fb01caa941265dd135a8dc20e693b755058040b6b18a68dac074a",
+    "model": "claude-fable-5.2",
+    "arm": "claude",
+    "stop": "success",
+    "seconds": 120.59,
+    "turns": 6,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 6916,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 10123,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 13520,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 16159,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 16159,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 18165,
+        "tools": 3
+      }
+    ],
+    "denials": 1
+  },
+  {
+    "task": "sgf-parsing",
+    "tests": 23,
+    "withheld": 7,
+    "changed": true,
+    "public": false,
+    "full": false,
+    "sha256": "0573ee8e87cec21e0d6c7dca4f3eb7f5cd76e210585b2d18b66b9fd42201fa10",
+    "model": "claude-fable-5.2",
+    "arm": "claude",
+    "stop": "timeout",
+    "seconds": 420.24,
+    "turns": null,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 9528,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 15609,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 20552,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 24203,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 24203,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 24203,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 24203,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 24203,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 24203,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 27482,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 30776,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 30776,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 30776,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 30776,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 32123,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 33228,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 33228,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 34633,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 34633,
+        "tools": 3
+      },
+      {
+        "status": 0,
+        "bytes": 34633,
+        "tools": 3
+      }
+    ],
+    "denials": null
+  }
+]
