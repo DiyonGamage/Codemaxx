@@ -67,3 +67,13 @@ I took the first workflow named `ci`, `test`, `tests`, `checks`, `ci-all`, `ci-p
 | `actions/upload-artifact@` | 9 |
 
 Of 258 external `uses:` references matched by a text scan, 182 had full 40-character hexadecimal pins. References can repeat. The scan cannot tell whether a job ran or how well the CI detected failures. PatchFinch can use a read-only test matrix with bounded runtime and no model key on pull requests.
+
+## Which decisions should the model make?
+
+The [FreeHand results](https://github.com/microsoft/FreeHand/blob/6812004f612c3814039ad331217360b39c3680c0/README.md#results) report an important reversal. On Terminal-Bench 4, its authors found that delegating more decisions to the model worked well for their strongest models. For DeepSeek V4.1 Flash they report 23.8% with FreeHand and 28.9% with DeepSeek Harness. I have not reproduced those numbers. This motivates testing a narrower interface for models that have trouble managing their own tools.
+
+[Agentic Harness Engineering](https://github.com/china-qijizhifeng/agentic-harness-engineering/tree/182ea06e578df7b1d503eca537503c1e4c5a8a58) separates model quality from orchestration by keeping the model fixed and studying per-task traces. That suggests recording failure types and checking which steps actually changed the outcome. The [readmap](https://github.com/coctostan/pi-hashline-readmap/tree/ee3686433ec1434a1ae07baa9fc879b844c58114) and [hashline edit](https://github.com/RimuruW/pi-hashline-edit/tree/850b17fcc825450a1664d4bb6f6a73c2ea455c86) extensions show two approaches to edits anchored in prior reads. For a single-user repair loop we can issue short labels and have the host check freshness before applying a patch.
+
+### Selection limits
+
+These repositories are a purposive sample. A high star count, a README benchmark, or a popular workflow is a lead for investigation. Independent experiments here use different tasks. The endpoint does not substantiate the sizes, pricing or underlying identities associated with its model labels. Constraining the output length tests one resource limitation and cannot simulate a smaller model's reasoning.
