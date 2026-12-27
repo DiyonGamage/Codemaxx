@@ -86,3 +86,21 @@ python3 studies/exercises.py ../study/exercises --arm finch \
 ```
 
 The primary client run used PatchFinch revision `24a8f92` for the seven exercises. It uses 4 model steps, at most 8 additional probes, a 4,096-token output request, a 32,000-character input budget and the same 420-second task limit as Claude Code. The long-file runs use the repair driver introduced in `0b0e429`, comparing the harness from `24a8f92` with `cda5641`. Run that driver by absolute path from each harness checkout with `PYTHONPATH=.` and a different output directory each time. Both versions receive the same brief, files and limits.
+
+## Second, alternating suite
+
+The second suite uses both clients through the same Messages endpoint. It requires the same environment variables as the Claude Code arm. Read the [plan](plan.md) before running. Inspect the case list and preflight the grader before spending quota.
+
+```sh
+python3 studies/crossover.py ../study/exercises ../study/paired --model claude-fable-5.2 --preflight
+python3 studies/crossover.py ../study/exercises ../study/paired --model claude-fable-5.2
+```
+
+## Identical-reply comparison
+
+The following driver uses the same two hosted answers per triple for both selectors. It sends seven pairs of prompts, with transport retries. Each model receives all three requirements. The order of the issues is reversed for the second answer. The first selector tests the complete replies. The second can also test subsets and compatible changes from both. Both selectors require two public passes and the same external grader.
+
+```sh
+PYTHONPATH=. python3 studies/donors.py ../study/iters ../study/donors --preflight
+PYTHONPATH=. python3 studies/donors.py ../study/iters ../study/donors
+```
