@@ -1,5 +1,7 @@
 # Reproduce the studies
 
+Run `python3 studies/audit.py` to recompute the main totals from the public records without credentials, downloads or inference. It checks pairing, retries, test counts, timeouts, controlled combinations and retrieval ranks. This is a consistency check. Re-running the experiments themselves requires the upstream checkouts and runtimes below.
+
 Use Linux, Python 3.11+, Git and bubblewrap with user namespaces enabled. The recorded runs used Debian 13 with `/usr/bin/python3` 3.13 for isolated checks. Run from the root of this repository. Put data and generated code in a separate scratch directory.
 
 ```sh

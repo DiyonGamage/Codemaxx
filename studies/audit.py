@@ -1,0 +1,167 @@
+"""Recompute the reported denominators and check the published records, offline."""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+from statistics import median
+
+DATA = Path(__file__).resolve().parent.parent / "results"
+
+
+def read(name):
+    return json.loads((DATA / (name + ".json")).read_text(encoding="utf8"))
+
+
+def lines(name):
+    return [
+        json.loads(x) for x in (DATA / (name + ".jsonl")).read_text(encoding="utf8").splitlines()
+    ]
+
+
+def check(actual, expected, what):
+    if actual != expected:
+        raise ValueError(f"{what}: expected {expected!r}, got {actual!r}")
+
+
+def format_study(names, expected):
+    rows = {}
+    for name in names:
+        original = lines(name)
+        retries = lines(name + "_retry")
+        for index, records in enumerate((original, retries)):
+            for r in records:
+                key = r["task"], r["model"], r["mode"]
+                if index:
+                    check(rows[key]["stop"], "unavailable", "retry of completed cell")
+                else:
+                    check(key in rows, False, "duplicate original cell")
+                rows[key] = r
+    modes = {m for _, _, m in rows}
+    paired = [
+        (t, m)
+        for t, m in sorted({(t, m) for t, m, _ in rows})
+        if all(rows[t, m, f]["stop"] != "unavailable" for f in modes)
+    ]
+    for mode in sorted(modes):
+        matching = [rows[t, m, mode] for t, m in paired]
+        metrics = (
+            sum(r["success"] for r in matching),
+            len(matching),
+            sum(r["chars"] for r in matching),
+        )
+        print(f"{mode:16} {metrics[0]}/{metrics[1]}   {metrics[2]:,} reply characters")
+        check(metrics, expected[mode], mode)
+
+
+def clients():
+    primary = {}
+    for name in ("finch", "claude", "claude-shell", "crossover"):
+        rows = read(name)
+        for arm in sorted({r["arm"] for r in rows}):
+            trial = {r["task"]: r for r in rows if r["arm"] == arm}
+            check(len(trial), 7, name + " tasks")
+            if name in {"finch", "claude"}:
+                primary[name] = trial
+            values = trial.values()
+            success = sum(
+                r["stop"] == "success" and r["seconds"] <= 420 and r["full"] for r in values
+            )
+            counts = Counter(x["status"] for r in values for x in r["requests"])
+            timing = median(r["seconds"] for r in values)
+            print(
+                f"{name}/{arm}  {success}/7 within time   median {timing}s   HTTP 503s {counts[503]}"
+            )
+            check(
+                success,
+                {
+                    "finch": 6,
+                    "claude": 5,
+                    "claude-shell": 1,
+                    "crossover": 6 if arm == "finch" else 1,
+                }[name],
+                name,
+            )
+    check(primary["finch"].keys(), primary["claude"].keys(), "paired clients")
+    comparable = [
+        t for t in primary["finch"] if all(arm[t]["stop"] == "success" for arm in primary.values())
+    ]
+    check(len(comparable), 5, "primary completed pairs")
+    check(
+        all(arm[t]["full"] for t in comparable for arm in primary.values()),
+        True,
+        "completed results",
+    )
+
+
+def controlled():
+    variants = lines("isolation")
+    check(len({tuple(x["reverted"]) for x in variants}), 128, "source subsets")
+    singles = {r["reverted"][0]: set(r["failures"]) for r in variants if len(r["reverted"]) == 1}
+    for r in variants:
+        expected = set().union(*(singles[n] for n in r["reverted"]))
+        check(set(r["failures"]), expected, "failure sets")
+    records = lines("combine/verification")
+    summary = read("combine/summary")
+    check(len({r["sha256"] for r in records}), 127, "unique combinations")
+    check(sum(not r["failed"] for r in records), 1, "passing output hashes")
+    check(summary["pairs"], 127 * 126 // 2, "donor pairs")
+    check(summary["exact_requested_union"], summary["pairs"], "exact unions")
+    check(
+        (summary["complete_and_passed"], summary["incomplete_and_passed"]),
+        (966, 0),
+        "pair outcomes",
+    )
+    print("128 source variants, 8,001 pairs, 127 distinct combinations, 966 complete passes")
+
+
+def repairs():
+    for n in ("repair-v1", "repair-v2"):
+        rows = read(n)
+        stats = (
+            len(rows),
+            sum(x["status"] == "verified" for x in rows),
+            sum(x["full"] for x in rows),
+        )
+        check(stats, (7, 6, 4 if n == "repair-v1" else 5), n)
+        print(f"{n}  {stats[1]}/7 public   {stats[2]}/7 full")
+    pairs = read("donors")
+    check(sum(i["received"] for p in pairs for i in p["inputs"]), 7, "usable donor replies")
+    for name in ("whole", "search"):
+        arm = [p["arms"][name] for p in pairs]
+        check(
+            (
+                len(arm),
+                sum(x["verified"] for x in arm),
+                sum(x["success"] for x in arm),
+                sum(x["probes"] for x in arm),
+            ),
+            (7, 4, 2, 0),
+            "paired selector " + name,
+        )
+    print("Live donors  7/14 replies   both selectors 4/7 public and 2/7 full")
+
+
+def retrieval():
+    data = lines("history")
+    check(len({(r["repo"], r["revision"]) for r in data}), 136, "unique history tasks")
+    for arm, expected in (("raw", (54, 85)), ("locate", (78, 101))):
+        counts = tuple(sum(0 < (r[arm] or 0) <= k for r in data) for k in [1, 3])
+        check(counts, expected, arm)
+        print(f"{arm:16} {counts[0]}/136 first   {counts[1]}/136 top three")
+
+
+def main():
+    format_study(
+        ["formats"], {"whole": (6, 7, 8011), "region": (7, 7, 4370), "search": (7, 7, 5498)}
+    )
+    format_study(["regions", "regions_glm"], {"function": (12, 14, 19858), "body": (13, 14, 11523)})
+    controlled()
+    clients()
+    repairs()
+    retrieval()
+
+
+if __name__ == "__main__":
+    main()
