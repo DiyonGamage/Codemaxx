@@ -13,7 +13,7 @@ from .checks import Verifier, identity
 from .workspace import File, FinchError, Project, digest, relative
 
 
-def save(project: Project, result, checks, *, model, requests, trust=False):
+def save(project: Project, result, checks, *, model, requests, trust=False, protocol="chat"):
     base = project.root / ".patchfinch"
     if base.is_symlink() or getattr(base, "is_junction", lambda: False)():
         raise FinchError("Run directory must not be a link")
@@ -35,6 +35,7 @@ def save(project: Project, result, checks, *, model, requests, trust=False):
         "candidate": identity(result.state),
         "source": result.source,
         "model": model,
+        "protocol": protocol,
         "checks": list(checks),
         "trusted": trust,
         "seconds": result.seconds,

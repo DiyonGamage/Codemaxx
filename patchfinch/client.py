@@ -1,4 +1,4 @@
-"""A small OpenAI-compatible chat client with a shared wall clock."""
+"""Chat Completions and Messages clients with a shared wall clock."""
 
 from __future__ import annotations
 
@@ -40,6 +40,8 @@ def retry_delay(headers, attempt):
 
 def fetch(endpoint, payload, key, timeout):
     headers = {"Content-Type": "application/json", "User-Agent": "PatchFinch/0.1"}
+    if endpoint.endswith("/messages"):
+        headers["anthropic-version"] = "2023-06-01"
     if key:
         headers["Authorization"] = "Bearer " + key
     req = urllib.request.Request(endpoint, data=payload, headers=headers)
@@ -81,6 +83,7 @@ class Client:
     tokens: int = 2048
     retries: int = 3
     timeout: float = 120
+    protocol: str = "chat"
     requests: list = field(default_factory=list, init=False)
 
     def __post_init__(self):
@@ -102,19 +105,24 @@ class Client:
             raise FinchError("Set OPENAI_MODEL or pass --model")
         if not os.environ.get("OPENAI_API_KEY"):
             raise FinchError("Set OPENAI_API_KEY in the environment")
-        self.endpoint = self.base.rstrip("/") + "/chat/completions"
+        if self.protocol not in ("chat", "messages"):
+            raise FinchError("Choose chat or messages protocol")
+        route = "/messages" if self.protocol == "messages" else "/chat/completions"
+        self.endpoint = self.base.rstrip("/") + route
 
     def __call__(self, system, user, deadline):
-        payload = json.dumps(
-            dict(
-                model=self.model,
-                stream=False,
-                temperature=0,
-                max_tokens=self.tokens,
-                messages=[dict(role="system", content=system), dict(role="user", content=user)],
-            ),
-            ensure_ascii=False,
-        ).encode()
+        request = dict(
+            model=self.model,
+            stream=False,
+            temperature=0,
+            max_tokens=self.tokens,
+            messages=[dict(role="user", content=user)],
+        )
+        if self.protocol == "messages":
+            request["system"] = system
+        else:
+            request["messages"].insert(0, dict(role="system", content=system))
+        payload = json.dumps(request, ensure_ascii=False).encode()
         key = os.environ.get("OPENAI_API_KEY")
         status = 0
         for attempt in range(self.retries + 1):
@@ -134,11 +142,18 @@ class Client:
             event["status"] = status
             if status == 200:
                 try:
-                    choice = data["choices"][0]
-                    answer = choice["message"]["content"]
+                    if self.protocol == "messages":
+                        answer = "\n".join(
+                            c["text"] for c in data["content"] if c.get("type") == "text"
+                        )
+                        truncated = data.get("stop_reason") == "max_tokens"
+                    else:
+                        choice = data["choices"][0]
+                        answer = choice["message"]["content"]
+                        truncated = choice.get("finish_reason") == "length"
                     if isinstance(answer, str) and answer.strip():
                         event["chars"] = len(answer)
-                        event["truncated"] = choice.get("finish_reason") == "length"
+                        event["truncated"] = truncated
                         return answer
                 except (KeyError, IndexError, TypeError, AttributeError):
                     pass

@@ -60,3 +60,24 @@ class ProviderTests(unittest.TestCase):
     def test_quota_deadline(self, fetch):
         with self.assertRaises(Deadline):
             self.api("s", "t", self.deadline)
+
+    @patch("patchfinch.client.fetch")
+    def test_messages(self, fetch):
+        import json
+
+        client = Client("https://provider.invalid/v1", "small", protocol="messages")
+        fetch.return_value = (
+            200,
+            None,
+            {
+                "content": [{"type": "thinking"}, {"type": "text", "text": "foo"}],
+                "stop_reason": "max_tokens",
+            },
+        )
+        self.assertEqual(client("instructions", "ticket", self.deadline), "foo")
+        args = fetch.call_args.args
+        self.assertTrue(args[0].endswith("/v1/messages"))
+        request = json.loads(args[1])
+        self.assertEqual(request["system"], "instructions")
+        self.assertEqual(request["messages"], [dict(role="user", content="ticket")])
+        self.assertTrue(client.requests[0]["truncated"])

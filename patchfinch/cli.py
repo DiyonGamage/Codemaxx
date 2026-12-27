@@ -114,6 +114,12 @@ def parser():
                 default=os.getenv("OPENAI_BASE_URL", ""),
                 help="HTTPS API root, usually ending in /v1",
             )
+            c.add_argument(
+                "--protocol",
+                choices=("chat", "messages"),
+                default="chat",
+                help="Bearer-authenticated Chat Completions or Messages API",
+            )
             c.add_argument("--model", default=os.getenv("OPENAI_MODEL", ""))
             c.add_argument("--steps", type=integer(1, 40), default=4, help="Maximum model replies")
             c.add_argument(
@@ -185,7 +191,14 @@ def execute(args, cache):
         print(SYSTEM + "\n\n" + body)
         return 0
     deadline = start + args.deadline
-    client = Client(args.base_url, args.model, args.max_tokens, args.retries, args.request_timeout)
+    client = Client(
+        args.base_url,
+        args.model,
+        args.max_tokens,
+        args.retries,
+        args.request_timeout,
+        args.protocol,
+    )
     verifier = Verifier(
         project, args.check, trust=args.trust_check, timeout=args.timeout, deadline=deadline
     )
@@ -206,6 +219,7 @@ def execute(args, cache):
         result,
         args.check,
         model=args.model,
+        protocol=args.protocol,
         requests=client.requests,
         trust=args.trust_check,
     )

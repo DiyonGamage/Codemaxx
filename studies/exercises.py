@@ -173,7 +173,7 @@ def run_claude(case, model, full_shell=False):
         return source, details
 
 
-def run_finch(case, model):
+def run_finch(case, model, protocol="chat"):
     with tempfile.TemporaryDirectory() as td:
         path = Path(td)
         case.write(path)
@@ -185,6 +185,8 @@ def run_finch(case, model):
             case.task,
             "-C",
             td,
+            "--protocol",
+            protocol,
             "--model",
             model,
             "--edit",
