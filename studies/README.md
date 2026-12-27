@@ -131,3 +131,7 @@ PYTHONPATH=. python3 studies/history.py ../study ../study/ranks.jsonl
 ```
 
 [The pinned tips](history.py) and [selection rules](plan.md#local-file-suggestions) define the cases. The runner considers eligible Python sources under `src`, tokenizes the parent versions and stores the target file and ranks. It writes no source or commit messages to the output.
+
+## Patch reconstruction stress test
+
+Run `PYTHONPATH=. python3 studies/roundtrip.py` with Git available. The seeded test generates 10,000 pairs of changes to independent files and checks that applying extracted line edits recovers the intended bytes of the UTF-8 text in either merge order. It then exercises 144 saved patch reconstructions, including new files, spaces and Unicode in paths, missing final newlines, BOMs and CRLF. All cases passed in the development environment. These checks exercise data handling without testing a model.
