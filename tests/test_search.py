@@ -256,3 +256,33 @@ class ResumeTests(unittest.TestCase):
         result = search.run(resume={"x.py": "a = 1\n\nb = 1\n"})
         self.assertTrue(result.passed)
         self.assertEqual((result.source, result.checks, result.attempts), ("resume", 3, 0))
+
+
+class DiagnosticTests(unittest.TestCase):
+    def test_rejected_line_reaches_only_the_next_prompt(self):
+        import sys
+
+        prompts = []
+        answers = iter([fence("bad_expression = (1 + )"), fence("a = 1\n\nb = 1")])
+
+        def fake(s, u, d):
+            prompts.append(u)
+            return next(answers)
+
+        result = Search(START, {}, "repair", fake, independent, options=Options(steps=2)).run()
+        self.assertTrue(result.passed)
+        self.assertIn("bad_expression", prompts[1])
+        self.assertIn("column", prompts[1])
+        self.assertIn(f"Python {sys.version_info.major}.{sys.version_info.minor}", prompts[1])
+        self.assertNotIn("bad_expression", str(result.events))
+
+    def test_clip_long_and_sensitive_diagnostic(self):
+        import os
+        from unittest.mock import patch
+
+        from patchfinch.engine import syntax
+
+        with patch.dict(os.environ, OPENAI_API_KEY="private-value-for-test"):
+            hint = syntax(START, {"x.py": "broken = ) # private-value-for-test" + "!" * 1500})
+        self.assertNotIn("private-value-for-test", hint)
+        self.assertLess(len(hint), 500)

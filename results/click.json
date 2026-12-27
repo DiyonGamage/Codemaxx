@@ -1,0 +1,525 @@
+[
+  {
+    "task": "color",
+    "upstream": "07c909f23f0f83b5ca137c167b9a134d66201f67",
+    "replayed": true,
+    "status": "verified",
+    "source": "model",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "442447757491c67ce86ab5fe7c53a383fb39e978e6e0721471784a404b05bc18",
+        "passed": false,
+        "failures": 1,
+        "exits": [
+          1
+        ],
+        "seconds": 0.276
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "click/termui.py::style"
+        ],
+        "chars": 3604
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "d5acdd5218d10e367370c34cca43b45aa4c4d2846740ce92d1af97f7bbbd7e33",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.476
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "d5acdd5218d10e367370c34cca43b45aa4c4d2846740ce92d1af97f7bbbd7e33",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.88
+      },
+      {
+        "event": "check",
+        "kind": "gate-baseline",
+        "state": "442447757491c67ce86ab5fe7c53a383fb39e978e6e0721471784a404b05bc18",
+        "passed": false,
+        "failures": 2,
+        "exits": [
+          1
+        ],
+        "seconds": 0.425
+      },
+      {
+        "event": "check",
+        "kind": "gate",
+        "state": "d5acdd5218d10e367370c34cca43b45aa4c4d2846740ce92d1af97f7bbbd7e33",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.731
+      },
+      {
+        "event": "check",
+        "kind": "gate-confirm",
+        "state": "d5acdd5218d10e367370c34cca43b45aa4c4d2846740ce92d1af97f7bbbd7e33",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.392
+      }
+    ],
+    "requests": [
+      {
+        "model": "gemini-4-neon",
+        "status": 503,
+        "bytes": 3910,
+        "seconds": 0.233
+      },
+      {
+        "model": "glm-5.4",
+        "status": 200,
+        "bytes": 3904,
+        "seconds": 80.84,
+        "chars": 2076,
+        "truncated": false
+      }
+    ],
+    "attempts": 1,
+    "verifications": 6,
+    "seconds": 99.309,
+    "files": {
+      "click/termui.py": {
+        "before": "8ec38801ce71df0f2d87b7b0531f04ed8805da8b91af40559879d945458918bf",
+        "after": "76bc70edf4bc25895b409c1cc162b06d34692918f3c45ffc2efa61fac2df6354"
+      }
+    }
+  },
+  {
+    "task": "environment",
+    "upstream": "c53d3732b98c764932e146c007146ad402acb229",
+    "replayed": false,
+    "status": "exhausted",
+    "source": "baseline",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "d9334f07b18b5e5f2ce086a8073bca8e7f82082ca86a9f0f6fd2cc97fe2cc173",
+        "passed": false,
+        "failures": 1,
+        "exits": [
+          1
+        ],
+        "seconds": 0.382
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "click/core.py::Option.get_error_hint",
+          "click/core.py::Parameter.get_error_hint",
+          "click/core.py::Argument.get_error_hint",
+          "click/core.py::Option.__init__",
+          "click/core.py::Option.get_help_extra",
+          "click/core.py::Option.get_help_spec",
+          "click/core.py::Option.get_default",
+          "click/core.py::Option.value_from_envvar"
+        ],
+        "chars": 12825
+      },
+      {
+        "event": "syntax",
+        "kind": "model",
+        "state": "5fb774b5e7a838c58de0a079dd4e09aa9ee27f53aee241db6b4519d21cb0c9f6"
+      },
+      {
+        "event": "request",
+        "attempt": 2,
+        "regions": [
+          "click/core.py::Option.get_error_hint",
+          "click/core.py::Parameter.get_error_hint",
+          "click/core.py::Argument.get_error_hint",
+          "click/core.py::Option.__init__",
+          "click/core.py::Option.get_help_extra",
+          "click/core.py::Option.get_help_spec",
+          "click/core.py::Option.get_default",
+          "click/core.py::Option.value_from_envvar"
+        ],
+        "chars": 13025
+      },
+      {
+        "event": "syntax",
+        "kind": "model",
+        "state": "a4b7e2b41c6b17f4263077393811ca94f3061e365fa9f04fb26100bc048e1db1"
+      }
+    ],
+    "requests": [
+      {
+        "model": "gemini-4-neon",
+        "status": 503,
+        "bytes": 13429,
+        "seconds": 0.222
+      },
+      {
+        "model": "glm-5.4",
+        "status": 200,
+        "bytes": 13423,
+        "seconds": 23.605,
+        "chars": 360,
+        "truncated": false
+      },
+      {
+        "model": "glm-5.4",
+        "status": 200,
+        "bytes": 13625,
+        "seconds": 25.162,
+        "chars": 354,
+        "truncated": false
+      }
+    ],
+    "attempts": 2,
+    "verifications": 1,
+    "seconds": 64.772,
+    "files": {}
+  },
+  {
+    "task": "order",
+    "upstream": "047adef258fc25566163ffc3efd14effc0ef7352",
+    "replayed": true,
+    "status": "verified",
+    "source": "model",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "9696749781660bf4ac19b8791871266f06f83d22219f6206ec0031bad0ba489a",
+        "passed": false,
+        "failures": 1,
+        "exits": [
+          1
+        ],
+        "seconds": 0.696
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "click/core.py::Command.get_help_option_names",
+          "click/core.py::Command.get_help_option",
+          "click/core.py::Group.command",
+          "click/core.py::Group.command",
+          "click/core.py::Group.command",
+          "click/core.py::Context.__init__",
+          "click/core.py::Command.__init__",
+          "click/core.py::Option.get_help_record"
+        ],
+        "chars": 14389
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "d81772af6f9a15e982dc62bf5349ad495c9832c68a288c9caf524cab8485275c",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.772
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "d81772af6f9a15e982dc62bf5349ad495c9832c68a288c9caf524cab8485275c",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.64
+      },
+      {
+        "event": "check",
+        "kind": "gate-baseline",
+        "state": "9696749781660bf4ac19b8791871266f06f83d22219f6206ec0031bad0ba489a",
+        "passed": false,
+        "failures": 1,
+        "exits": [
+          1
+        ],
+        "seconds": 0.383
+      },
+      {
+        "event": "check",
+        "kind": "gate",
+        "state": "d81772af6f9a15e982dc62bf5349ad495c9832c68a288c9caf524cab8485275c",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.528
+      },
+      {
+        "event": "check",
+        "kind": "gate-confirm",
+        "state": "d81772af6f9a15e982dc62bf5349ad495c9832c68a288c9caf524cab8485275c",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.275
+      }
+    ],
+    "requests": [
+      {
+        "model": "gemini-4-neon",
+        "status": 200,
+        "bytes": 15047,
+        "seconds": 78.151,
+        "chars": 399,
+        "truncated": false
+      }
+    ],
+    "attempts": 1,
+    "verifications": 6,
+    "seconds": 81.861,
+    "files": {
+      "click/core.py": {
+        "before": "2aead1ab0ad5803514fc73d9ce329a6948bc3938780721c91d0c0fcbc709cc9b",
+        "after": "9d7cf72b2cc3009c507d4ccc398aacd0265dddaa4c77a0bfc4a02d97b6df73df"
+      }
+    }
+  },
+  {
+    "task": "sentinel",
+    "upstream": "f58ca3e81424a35626c8a475eb59ab95589008ce",
+    "replayed": true,
+    "status": "verified",
+    "source": "model",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "aa64e73500640cc6a9394137fa37a007b6bc8110c62b3e8d78ae621d1bf00c97",
+        "passed": false,
+        "failures": 1,
+        "exits": [
+          1
+        ],
+        "seconds": 0.376
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "click/_utils.py::<file>"
+        ],
+        "chars": 2759
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "70456cc08d6c5fb4d1dcb23accad1773ecd5d19f5069f817aceedc00ed8b53ce",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.49
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "70456cc08d6c5fb4d1dcb23accad1773ecd5d19f5069f817aceedc00ed8b53ce",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.497
+      },
+      {
+        "event": "check",
+        "kind": "gate-baseline",
+        "state": "aa64e73500640cc6a9394137fa37a007b6bc8110c62b3e8d78ae621d1bf00c97",
+        "passed": false,
+        "failures": 2,
+        "exits": [
+          1
+        ],
+        "seconds": 0.377
+      },
+      {
+        "event": "check",
+        "kind": "gate",
+        "state": "70456cc08d6c5fb4d1dcb23accad1773ecd5d19f5069f817aceedc00ed8b53ce",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.384
+      },
+      {
+        "event": "check",
+        "kind": "gate-confirm",
+        "state": "70456cc08d6c5fb4d1dcb23accad1773ecd5d19f5069f817aceedc00ed8b53ce",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.496
+      }
+    ],
+    "requests": [
+      {
+        "model": "gemini-4-neon",
+        "status": 200,
+        "bytes": 3033,
+        "seconds": 26.262,
+        "chars": 1123,
+        "truncated": false
+      }
+    ],
+    "attempts": 1,
+    "verifications": 6,
+    "seconds": 28.893,
+    "files": {
+      "click/_utils.py": {
+        "before": "782642b7026db180f941892435627c318ffc001223cbc31cce030cc95637dab4",
+        "after": "d1e853b5d5704798f50211672e1c99176dcd3f4a949e260476676db81c057bd4"
+      }
+    }
+  },
+  {
+    "task": "short",
+    "upstream": "f67c2bb6c2f055c1c7a57cd46c3697fc26a7742e",
+    "replayed": true,
+    "status": "verified",
+    "source": "model",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "bb7c0c81c473799efb850157b072f687bbb76d9bfe6729ceaf3ba865554fc53a",
+        "passed": false,
+        "failures": 1,
+        "exits": [
+          1
+        ],
+        "seconds": 0.418
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "click/utils.py::_make_default_short_help",
+          "click/utils.py::make_str",
+          "click/utils.py::_get_text_stream"
+        ],
+        "chars": 4572
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "136a1821740c7d3dc831c3e74e1a42ad8cccc939a2f62af7d7435b99ccd7a445",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.472
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "136a1821740c7d3dc831c3e74e1a42ad8cccc939a2f62af7d7435b99ccd7a445",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.399
+      },
+      {
+        "event": "check",
+        "kind": "gate-baseline",
+        "state": "bb7c0c81c473799efb850157b072f687bbb76d9bfe6729ceaf3ba865554fc53a",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.319
+      },
+      {
+        "event": "check",
+        "kind": "gate",
+        "state": "136a1821740c7d3dc831c3e74e1a42ad8cccc939a2f62af7d7435b99ccd7a445",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.424
+      },
+      {
+        "event": "check",
+        "kind": "gate-confirm",
+        "state": "136a1821740c7d3dc831c3e74e1a42ad8cccc939a2f62af7d7435b99ccd7a445",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.473
+      }
+    ],
+    "requests": [
+      {
+        "model": "gemini-4-neon",
+        "status": 503,
+        "bytes": 4925,
+        "seconds": 0.41
+      },
+      {
+        "model": "glm-5.4",
+        "status": 503,
+        "bytes": 4919,
+        "seconds": 0.272
+      },
+      {
+        "model": "claude-fable-5.2",
+        "status": 200,
+        "bytes": 4928,
+        "seconds": 42.734,
+        "chars": 1313,
+        "truncated": false
+      }
+    ],
+    "attempts": 1,
+    "verifications": 6,
+    "seconds": 76.047,
+    "files": {
+      "click/utils.py": {
+        "before": "f43d5743dc07240e612feefa0a69d2b1697b6900149f8f809ffcd97ecb482dbf",
+        "after": "cd8da931afcfdddfc1423b7351fa6612f53feabe0768c88fbdeca69e49ec19e5"
+      }
+    }
+  }
+]

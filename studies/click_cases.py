@@ -215,12 +215,13 @@ def main():
     ap.add_argument("repo", type=Path)
     ap.add_argument("--preflight", action="store_true")
     ap.add_argument("--output", type=Path)
+    ap.add_argument("--case", choices=CASES)
     args = ap.parse_args()
     if not args.preflight:
         if not args.output:
             ap.error("Specify --preflight or --output")
         args.output.mkdir(parents=True, exist_ok=True)
-    for case in CASES:
+    for case in [args.case] if args.case else CASES:
         if args.preflight:
             run(args.repo, case, True)
             print(case, "preflight OK", flush=True)

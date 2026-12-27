@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import difflib
 import itertools
+import sys
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -104,8 +105,22 @@ def syntax(base, state):
         if path.endswith(".py") and base[path] != text:
             try:
                 compile(text, path, "exec", dont_inherit=True)
-            except (SyntaxError, ValueError, OverflowError, RecursionError) as exc:
-                return f"{path}: {exc}"
+            except SyntaxError as exc:
+                # The next turn otherwise sees only the best working source. Show a
+                # bounded fragment of the rejected line, without saving it to disk.
+                version = f"{sys.version_info.major}.{sys.version_info.minor}"
+                hint = f"Python {version} at {path}:{exc.lineno} column {exc.offset}: {exc.msg}"
+                text = clean(exc.text or "").rstrip("\r\n")
+                if text:
+                    start = max(0, (exc.offset or 1) - 101)
+                    hint += "\nRejected line (data only): " + repr(text[start : start + 230])
+                if "f-string" in exc.msg.lower():
+                    hint += "\nCompute nested expressions separately to avoid quoting conflicts."
+                elif isinstance(exc, IndentationError):
+                    hint += "\nUse consistent indentation relative to the start of the block."
+                return clean(hint)
+            except (ValueError, OverflowError, RecursionError) as exc:
+                return clean(f"{path}: {exc}")
     return ""
 
 
