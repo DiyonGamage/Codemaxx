@@ -1,0 +1,291 @@
+[
+  {
+    "task": "book-store",
+    "tests": 20,
+    "withheld": 6,
+    "changed": false,
+    "public": false,
+    "full": false,
+    "sha256": "5c22fe209f90b16dbbacff457199d0b14152b48616c875085c8ff1f6f7188ec2",
+    "model": "claude-fable-5.2",
+    "arm": "claude-shell",
+    "stop": "success",
+    "seconds": 57.68,
+    "turns": 2,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 6284,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 6284,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 9453,
+        "tools": 3
+      }
+    ],
+    "denials": 0
+  },
+  {
+    "task": "dominoes",
+    "tests": 13,
+    "withheld": 4,
+    "changed": false,
+    "public": false,
+    "full": false,
+    "sha256": "89f1fede34db8dbd73fb7103476080307e769425049014bf60b7d5e632f9743b",
+    "model": "claude-fable-5.2",
+    "arm": "claude-shell",
+    "stop": "success",
+    "seconds": 28.36,
+    "turns": 2,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 5336,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 10174,
+        "tools": 3
+      }
+    ],
+    "denials": 0
+  },
+  {
+    "task": "paasio",
+    "tests": 25,
+    "withheld": 8,
+    "changed": false,
+    "public": false,
+    "full": false,
+    "sha256": "9a6238e652c6289fee1211c8a530563c091b7d386dbe5347a999b28d2a7211e8",
+    "model": "claude-fable-5.2",
+    "arm": "claude-shell",
+    "stop": "success",
+    "seconds": 213.78,
+    "turns": 5,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 4906,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 4906,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 4906,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 20688,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 37981,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 37981,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 37981,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 37981,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 43513,
+        "tools": 3
+      }
+    ],
+    "denials": 0
+  },
+  {
+    "task": "pov",
+    "tests": 15,
+    "withheld": 5,
+    "changed": true,
+    "public": false,
+    "full": false,
+    "sha256": "a71f3f379851ea84bcbed5000d42827def4cc8449efd652322717c14fafbb3f8",
+    "model": "claude-fable-5.2",
+    "arm": "claude-shell",
+    "stop": "success",
+    "seconds": 234.39,
+    "turns": 4,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 7105,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 12360,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 13949,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 13949,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 13949,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 13949,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 13949,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 13949,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 17302,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 17302,
+        "tools": 3
+      }
+    ],
+    "denials": 0
+  },
+  {
+    "task": "rest-api",
+    "tests": 9,
+    "withheld": 3,
+    "changed": false,
+    "public": false,
+    "full": false,
+    "sha256": "249967634165d5b28853c6b7ce2ff83f384b864c2547bcdaf82f93d00df7575a",
+    "model": "claude-fable-5.2",
+    "arm": "claude-shell",
+    "stop": "success",
+    "seconds": 47.3,
+    "turns": 4,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 6912,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 12078,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 17636,
+        "tools": 3
+      }
+    ],
+    "denials": 0
+  },
+  {
+    "task": "satellite",
+    "tests": 9,
+    "withheld": 3,
+    "changed": false,
+    "public": false,
+    "full": false,
+    "sha256": "3fca7899a465838de0a48fa3595c14245a5de424a8d24ed4bf09477986577aed",
+    "model": "claude-fable-5.2",
+    "arm": "claude-shell",
+    "stop": "success",
+    "seconds": 74.76,
+    "turns": 2,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 6916,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 6916,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 9892,
+        "tools": 3
+      }
+    ],
+    "denials": 0
+  },
+  {
+    "task": "sgf-parsing",
+    "tests": 23,
+    "withheld": 7,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "2e59bc808c31d37db80bb972e73c68107a17868c2f740fc703aa1aadf4796bce",
+    "model": "claude-fable-5.2",
+    "arm": "claude-shell",
+    "stop": "success",
+    "seconds": 104.35,
+    "turns": 4,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 9528,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 15602,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 19628,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 20881,
+        "tools": 3
+      }
+    ],
+    "denials": 0
+  }
+]

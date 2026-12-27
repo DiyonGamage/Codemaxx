@@ -1,0 +1,7 @@
+{"task": "range", "model": "glm-5.4", "mode": "body", "seconds": 82.74, "parsed": true, "tests": "pass", "stop": "stop", "errors": [], "chars": 532, "input_chars": 1513, "preserved": true, "success": true}
+{"task": "range", "model": "glm-5.4", "mode": "function", "seconds": 39.84, "parsed": true, "tests": "pass", "stop": "stop", "errors": [], "chars": 1078, "input_chars": 1468, "preserved": true, "success": true}
+{"task": "chunk", "model": "glm-5.4", "mode": "body", "seconds": 13.86, "parsed": true, "tests": "pass", "stop": "stop", "errors": [], "chars": 1287, "input_chars": 2068, "preserved": true, "success": true}
+{"task": "slice", "model": "glm-5.4", "mode": "function", "seconds": 26.47, "parsed": true, "tests": "pass", "stop": "stop", "errors": [], "chars": 1414, "input_chars": 1411, "preserved": true, "success": true}
+{"task": "exception", "model": "glm-5.4", "mode": "body", "seconds": 20.17, "parsed": true, "tests": "pass", "stop": "stop", "errors": [], "chars": 826, "input_chars": 3813, "preserved": true, "success": true}
+{"task": "exception", "model": "glm-5.4", "mode": "function", "seconds": 14.57, "parsed": true, "tests": "fail", "stop": "stop", "errors": [], "chars": 3537, "input_chars": 3768, "preserved": true, "success": false}
+{"task": "count", "model": "glm-5.4", "mode": "function", "seconds": 37.55, "parsed": true, "tests": "pass", "stop": "stop", "errors": [503], "chars": 1781, "input_chars": 2054, "preserved": true, "success": true}

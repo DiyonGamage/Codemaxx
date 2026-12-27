@@ -1,0 +1,5 @@
+{"task": "chunk", "model": "gemini-4-neon", "mode": "function", "seconds": 23.81, "parsed": true, "tests": "pass", "stop": "stop", "errors": [], "chars": 1722, "input_chars": 2023, "preserved": true, "success": true}
+{"task": "slice", "model": "gemini-4-neon", "mode": "body", "seconds": 29.67, "parsed": true, "tests": "pass", "stop": "stop", "errors": [], "chars": 1437, "input_chars": 1456, "preserved": true, "success": true}
+{"task": "bucket", "model": "gemini-4-neon", "mode": "function", "seconds": 5.08, "parsed": true, "tests": "pass", "stop": "stop", "errors": [], "chars": 226, "input_chars": 527, "preserved": true, "success": true}
+{"task": "exception", "model": "gemini-4-neon", "mode": "body", "seconds": 22.04, "parsed": true, "tests": "fail", "stop": "stop", "errors": [], "chars": 794, "input_chars": 3813, "preserved": true, "success": false}
+{"task": "count", "model": "gemini-4-neon", "mode": "body", "seconds": 33.25, "parsed": true, "tests": "pass", "stop": "stop", "errors": [503], "chars": 843, "input_chars": 2099, "preserved": true, "success": true}

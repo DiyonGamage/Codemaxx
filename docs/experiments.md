@@ -29,3 +29,18 @@ This result makes these particular fixtures useful for measuring whether a harne
 These are small, public exercises or known regressions. Training exposure is possible. The host supplied function locations in the format studies. Neither study measures end-to-end repository navigation. The hosted model names are labels returned by a third party. No local model was used. The experiments do not establish results for any particular parameter count.
 
 See [reproduction instructions](../studies/README.md) and [the research notes](research.md).
+
+## Should the host keep signatures and docstrings?
+
+I compared two prompts with the same relevant definitions from the seven historical defects. In one arm, the model reproduced the entire function. In the other, the host retained the signature and docstring and asked for executable statements. This is an editing study with known function locations. The model did not see the upstream fix or any test source.
+
+| Output required | Cases passing 105 tests and preserving the API and docstrings | Total reply characters |
+|---|---:|---:|
+| Whole functions | 12/14 | 19,858 |
+| Executable bodies | 13/14 | 11,523 |
+
+The body-only replies were 42.0% shorter in aggregate. That result did not hold on every task. For example, on the numeric range fix the Gemini label produced 1,638 characters for bodies and 1,078 for whole functions. All three observed failures involved custom exceptions in two functions. This small experiment gives stronger evidence about reply length than pass rates.
+
+Both arms had six unavailable cells among fourteen initial requests. All twelve missing responses arrived on a separate transport-only retry. The two sweeps may have experienced different serving conditions.
+
+[Gemini rows](../results/regions.jsonl) · [GLM rows](../results/regions_glm.jsonl) · [Gemini retries](../results/regions_retry.jsonl) · [GLM retries](../results/regions_glm_retry.jsonl) · [Protocol](../studies/regions.py)
