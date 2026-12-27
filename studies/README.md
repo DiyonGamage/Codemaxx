@@ -57,3 +57,12 @@ The `claude-shell` arm runs the same seven fixtures in reverse order with Bash g
 python3 studies/exercises.py ../study/exercises --arm claude-shell \
   --model claude-fable-5.2 --output ../study/claude-shell
 ```
+
+The region experiments also have separate files for provider-only retries.
+
+```sh
+python3 studies/recover.py ../study/regions.jsonl ../study/regions_retry.jsonl \
+  regions ../study/iters gemini-4-neon
+python3 studies/recover.py ../study/regions_glm.jsonl ../study/regions_glm_retry.jsonl \
+  regions ../study/iters glm-5.4
+```

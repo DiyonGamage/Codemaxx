@@ -1,0 +1,14 @@
+{"task": "seek", "model": "glm-5.4", "mode": "function", "seconds": 76.82, "parsed": true, "tests": "pass", "stop": "stop", "errors": [], "chars": 184, "input_chars": 541, "preserved": true, "success": true}
+{"task": "seek", "model": "glm-5.4", "mode": "body", "seconds": 70.09, "parsed": true, "tests": "pass", "stop": "stop", "errors": [503], "chars": 173, "input_chars": 586, "preserved": true, "success": true}
+{"task": "range", "model": "glm-5.4", "mode": "body", "seconds": 207.78, "parsed": false, "tests": "unparsed", "stop": "unavailable", "errors": [503, 503, 404], "chars": 0, "input_chars": 1513, "success": false}
+{"task": "range", "model": "glm-5.4", "mode": "function", "seconds": 57.89, "parsed": false, "tests": "unparsed", "stop": "unavailable", "errors": [503, 503, 404], "chars": 0, "input_chars": 1468, "success": false}
+{"task": "chunk", "model": "glm-5.4", "mode": "function", "seconds": 15.44, "parsed": true, "tests": "pass", "stop": "stop", "errors": [], "chars": 1722, "input_chars": 2023, "preserved": true, "success": true}
+{"task": "chunk", "model": "glm-5.4", "mode": "body", "seconds": 42.69, "parsed": false, "tests": "unparsed", "stop": "unavailable", "errors": [503, 503, 404], "chars": 0, "input_chars": 2068, "success": false}
+{"task": "slice", "model": "glm-5.4", "mode": "body", "seconds": 13.3, "parsed": true, "tests": "pass", "stop": "stop", "errors": [], "chars": 1404, "input_chars": 1456, "preserved": true, "success": true}
+{"task": "slice", "model": "glm-5.4", "mode": "function", "seconds": 44.33, "parsed": false, "tests": "unparsed", "stop": "unavailable", "errors": [503, 503, 404], "chars": 0, "input_chars": 1411, "success": false}
+{"task": "bucket", "model": "glm-5.4", "mode": "function", "seconds": 32.76, "parsed": true, "tests": "pass", "stop": "stop", "errors": [503], "chars": 226, "input_chars": 527, "preserved": true, "success": true}
+{"task": "bucket", "model": "glm-5.4", "mode": "body", "seconds": 17.22, "parsed": true, "tests": "pass", "stop": "stop", "errors": [], "chars": 159, "input_chars": 572, "preserved": true, "success": true}
+{"task": "exception", "model": "glm-5.4", "mode": "body", "seconds": 43.5, "parsed": false, "tests": "unparsed", "stop": "unavailable", "errors": [503, 503, 404], "chars": 0, "input_chars": 3813, "success": false}
+{"task": "exception", "model": "glm-5.4", "mode": "function", "seconds": 42.85, "parsed": false, "tests": "unparsed", "stop": "unavailable", "errors": [503, 503, 404], "chars": 0, "input_chars": 3768, "success": false}
+{"task": "count", "model": "glm-5.4", "mode": "function", "seconds": 43.27, "parsed": false, "tests": "unparsed", "stop": "unavailable", "errors": [503, 503, 404], "chars": 0, "input_chars": 2054, "success": false}
+{"task": "count", "model": "glm-5.4", "mode": "body", "seconds": 41.26, "parsed": true, "tests": "pass", "stop": "stop", "errors": [503], "chars": 843, "input_chars": 2099, "preserved": true, "success": true}
