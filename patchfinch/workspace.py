@@ -212,7 +212,7 @@ class Project:
             raise FinchError("Duplicate or case-conflicting file selection")
         for n in names:
             locate(self.root, n, new=n in create)
-        self.base.mkdir()
+        self.base.mkdir(parents=True)
         for name, src, info in inventory(self.root):
             dest = self.base / name
             dest.parent.mkdir(parents=True, exist_ok=True)

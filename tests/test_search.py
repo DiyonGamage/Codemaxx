@@ -1,0 +1,158 @@
+import itertools
+import time
+import unittest
+
+from patchfinch.checks import Verdict
+from patchfinch.client import TransportError
+from patchfinch.context import Edit, materialize
+from patchfinch.engine import Options, Search, merge, split
+
+START = {"x.py": "a = 0\n\nb = 0\n"}
+
+
+def fence(source, label="R1"):
+    return f"```{label}\n{source}\n```"
+
+
+def check(*ids):
+    return Verdict(frozenset(ids), ",".join(ids), (int(bool(ids)),))
+
+
+def independent(state):
+    return check(*(s for s in ("a", "b") if f"{s} = 1" not in state["x.py"]))
+
+
+def replies(*values):
+    iterator = iter(values)
+    return lambda s, u, d: next(iterator)
+
+
+class SearchTests(unittest.TestCase):
+    def solve(self, model, verify=independent, steps=2, probes=8, base=START):
+        return Search(
+            base, {}, "Repair a and b", model, verify, options=Options(steps=steps, probes=probes)
+        ).run()
+
+    def test_broken_together_good_in_parts(self):
+        model = replies(fence("a = 1\n\nb = -1"), fence("a = 0\n\nb = 1"))
+        result = self.solve(model)
+        self.assertTrue(result.passed)
+        self.assertEqual(result.source, "combine")
+        self.assertEqual(result.state, {"x.py": "a = 1\n\nb = 1\n"})
+        self.assertEqual(result.attempts, 2)
+        self.assertEqual(result.checks, 7)
+        self.assertEqual(result.events[-1]["kind"], "confirm")
+        self.assertEqual(result.events[-1]["state"], result.events[-2]["state"])
+
+    def test_probes_disabled(self):
+        model = replies(fence("a = 1\n\nb = -1"), fence("a = 0\n\nb = 1"))
+        result = self.solve(model, probes=0)
+        self.assertEqual(result.status, "exhausted")
+        self.assertEqual(result.checks, 3)
+        self.assertEqual(result.probes, 0)
+
+    def test_coupled_changes_need_both(self):
+        base = {"a.txt": "old\n", "b.txt": "old\n"}
+
+        def verify(st):
+            if st["a.txt"] != st["b.txt"]:
+                return check("integration", "behavior")
+            return check() if st["a.txt"] == "new\n" else check("behavior")
+
+        result = self.solve(replies(fence("new"), fence("new", "R2")), verify, base=base)
+        self.assertTrue(result.passed)
+        self.assertEqual(result.source, "combine")
+        self.assertEqual(result.state, dict.fromkeys(base, "new\n"))
+
+    def test_incompatible_donors_never_forge_a_pass(self):
+        def verify(st):
+            a = "a = 1" in st["x.py"]
+            b = "b = 1" in st["x.py"]
+            if a and b:
+                return check("interaction")
+            if a:
+                return check("b")
+            if b:
+                return check("a")
+            return check("a", "b")
+
+        result = self.solve(replies(fence("a = 1\n\nb = 0"), fence("a = 0\n\nb = 1")), verify)
+        self.assertFalse(result.passed)
+        self.assertIn("combine", [x.get("kind") for x in result.events])
+        self.assertNotIn("interaction", verify(result.state).failed)
+
+    def test_isolate_drops_new_regression(self):
+        base = {"a.txt": "old\n", "b.txt": "good\n"}
+
+        def verify(st):
+            return check(*[k for k, v in st.items() if v != "good\n"])
+
+        result = self.solve(
+            replies(fence("good") + "\n" + fence("bad", "R2")), verify, steps=1, base=base
+        )
+        self.assertTrue(result.passed)
+        self.assertEqual(result.source, "isolate")
+        self.assertEqual(result.state["b.txt"], "good\n")
+
+    def test_probe_ceiling(self):
+        result = self.solve(replies(fence("a = 1\n\nb = -1")), steps=1, probes=1)
+        self.assertEqual(result.checks, 3)
+        self.assertEqual(result.probes, 1)
+        self.assertFalse(result.passed)
+
+    def test_fresh_check_must_agree(self):
+        counts = iter([check("a"), check(), check("flaky")])
+        result = self.solve(replies(fence("a = 1\n\nb = 0")), lambda _: next(counts), steps=1)
+        self.assertFalse(result.passed)
+        self.assertIn({"event": "unstable", "state": result.events[-1]["state"]}, result.events)
+
+    def test_green_baseline_still_requires_a_change(self):
+        result = self.solve(replies(fence(START["x.py"].rstrip())), lambda _: check(), steps=1)
+        self.assertFalse(result.passed)
+        self.assertEqual(result.checks, 1)
+
+    def test_retry_bad_format_and_syntax(self):
+        calls = []
+        answers = iter(["No change", fence("a = ("), fence("a = 1\n\nb = 1")])
+
+        def scripted(system, user, deadline):
+            calls.append(user)
+            return next(answers)
+
+        result = self.solve(scripted, steps=3)
+        self.assertTrue(result.passed)
+        self.assertIn("fence", calls[1].lower())
+        self.assertIn("Syntax failure", calls[2])
+        self.assertEqual(result.checks, 3)
+
+    def test_duplicate_does_not_execute_again(self):
+        result = self.solve(replies(fence("a = 1\n\nb = 0"), fence(START["x.py"].rstrip())))
+        self.assertEqual(result.checks, 2)
+        self.assertIn("duplicate", [e["event"] for e in result.events])
+
+    def test_provider_failure(self):
+        def no_service(*args):
+            raise TransportError("service busy")
+
+        self.assertEqual(self.solve(no_service).status, "unavailable")
+
+    def test_deadline(self):
+        result = Search(
+            START, {}, "repair", replies(), independent, deadline=time.monotonic() - 1
+        ).run()
+        self.assertEqual((result.status, result.checks), ("timeout", 0))
+
+    def test_round_trip_changes(self):
+        variants = ["a\n", "a\nb", "a\nb\nc\n", "", "x\nb\n", "a\na\n", "a\n\nb\n", "λ\r\n"]
+        for a, b in itertools.product(variants, repeat=2):
+            x, y = {"x": a}, {"x": b}
+            self.assertEqual(materialize(x, split(x, y)), y)
+
+    def test_merge_rejects_same_slot_and_overlaps(self):
+        def change(i, j, content):
+            return Edit("a", "", i, j, content)
+
+        a = change(2, 4, "a")
+        for b in (change(2, 4, "b"), change(1, 3, "b"), change(3, 5, "b"), change(2, 2, "x")):
+            self.assertIsNone(merge([a], [b]))
+        self.assertEqual(merge([a], [a]), (a,))
