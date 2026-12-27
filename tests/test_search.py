@@ -177,3 +177,59 @@ class SearchTests(unittest.TestCase):
         self.assertIn("start with a", calls[0])
         self.assertIn("finish b", calls[1])
         self.assertIn("a = 1", calls[1])
+
+
+class FileTurnTests(unittest.TestCase):
+    def test_merged_across_files(self):
+        seen = []
+        answer = iter([fence("after"), fence("after")])
+
+        def fake(system, user, deadline):
+            seen.append(user)
+            return next(answer)
+
+        def verify(st):
+            if st["a.txt"] != st["b.txt"]:
+                return check("incompatible")
+            return check() if st["a.txt"] == "after\n" else check("not done")
+
+        result = Search(
+            dict.fromkeys(["a.txt", "b.txt"], "before\n"),
+            {},
+            "complete the change",
+            fake,
+            verify,
+            options=Options(steps=2, by_file=True),
+        ).run()
+        self.assertTrue(result.passed)
+        self.assertEqual(result.source, "combine")
+        self.assertIn("R1 | a.txt", seen[0])
+        self.assertIn("Read only: b.txt", seen[0])
+        self.assertIn("R1 | b.txt", seen[1])
+        self.assertIn("Read only: a.txt", seen[1])
+
+    def test_show_current_best_sibling(self):
+        seen = []
+
+        def fake(system, user, deadline):
+            seen.append(user)
+            return fence("new")
+
+        result = Search(
+            dict.fromkeys(["a.txt", "b.txt"], "old\n"),
+            {},
+            "replace both",
+            fake,
+            lambda st: check(*(k for k, v in st.items() if v != "new\n")),
+            options=Options(steps=2, by_file=True),
+        ).run()
+        self.assertTrue(result.passed)
+        self.assertIn("Read only: a.txt\nnew", seen[1])
+
+    def test_insufficient_turns(self):
+        from patchfinch.workspace import FinchError
+
+        with self.assertRaisesRegex(FinchError, "turn per editable file"):
+            Search(
+                {"a": "", "b": ""}, {}, "task", None, None, options=Options(by_file=True, steps=1)
+            ).run()

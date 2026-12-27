@@ -24,6 +24,7 @@ class Options:
     mode: str = "auto"
     focus: tuple[str, ...] = ()
     parts: tuple[str, ...] = ()
+    by_file: bool = False
 
 
 @dataclass
@@ -240,6 +241,7 @@ class Search:
             context=self.config.context,
             mode=self.config.mode,
             focus=self.config.focus,
+            file_turn=part if self.config.by_file else None,
         )
         self.attempts += 1
         self.log(
@@ -288,6 +290,8 @@ class Search:
         status = "exhausted"
         reason = "No confirmed repair within the proposal budget."
         try:
+            if self.config.by_file and self.config.steps < len(self.base):
+                raise FinchError("Use --steps to allow at least one turn per editable file")
             if len(self.config.parts) > self.config.steps:
                 raise FinchError("Allow at least one --step per part using --steps.")
             if clean(self.task) != self.task or any(

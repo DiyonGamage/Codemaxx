@@ -81,6 +81,11 @@ def parser():
                 default=32000,
                 help="Maximum input characters",
             )
+            c.add_argument(
+                "--by-file",
+                action="store_true",
+                help="Rotate one editable file per turn. Treat the others as references.",
+            )
             c.add_argument("--mode", choices=["auto", "file", "definition", "body"], default="auto")
             c.add_argument(
                 "--focus",
@@ -201,6 +206,7 @@ def execute(args, cache):
             context=args.context,
             mode=args.mode,
             focus=args.focus,
+            file_turn=0 if args.by_file else None,
         )
         print(SYSTEM + "\n\n" + body)
         return 0
@@ -217,7 +223,13 @@ def execute(args, cache):
         project, args.check, trust=args.trust_check, timeout=args.timeout, deadline=deadline
     )
     cfg = Options(
-        args.steps, args.probes, args.context, args.mode, tuple(args.focus), tuple(args.part)
+        steps=args.steps,
+        probes=args.probes,
+        context=args.context,
+        mode=args.mode,
+        focus=tuple(args.focus),
+        parts=tuple(args.part),
+        by_file=args.by_file,
     )
     search = Search(
         project.original,

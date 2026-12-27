@@ -353,7 +353,16 @@ def select(state, task, feedback, limit, mode="auto", focus=(), calls=frozenset(
     return picked
 
 
-def prompt(state, refs, task, feedback="", *, context=32000, mode="auto", focus=()):
+def prompt(state, refs, task, feedback="", *, context=32000, mode="auto", focus=(), file_turn=None):
+    if file_turn is not None:
+        if focus:
+            raise FinchError("Choose --by-file or --focus, not both")
+        if not state:
+            raise FinchError("No editable files")
+        path = tuple(state)[file_turn % len(state)]
+        refs = {**refs, **{n: s for n, s in state.items() if n != path}}
+        state = {path: state[path]}
+        task += f"\nThis turn edit only {path}. Other files have separate turns."
     note = diagnostic(feedback, max(500, min(4300, context // 6))) if feedback else ""
     header = (
         f"Task\n{task.strip()}\n\nLatest check evidence\n{note or 'No failures reported.'}\n"
