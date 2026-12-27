@@ -104,3 +104,15 @@ The following driver uses the same two hosted answers per triple for both select
 PYTHONPATH=. python3 studies/donors.py ../study/iters ../study/donors --preflight
 PYTHONPATH=. python3 studies/donors.py ../study/iters ../study/donors
 ```
+
+## Requested output budgets
+
+The two budget studies require the environment variables from the live studies. A preflight runs without an API call. The first study uses seven triples of Python defects and the second uses six original pairs of JavaScript modules. The latter requires Node with the built-in test runner and TAP reporter. We used Node 24.22.3. The [comparison plan](plan.md) specifies the allocation and order.
+
+```sh
+PYTHONPATH=. python3 studies/budgets.py ../study/iters ../study/budgets \
+  --model deepseek-v4.1-flash-1017 --preflight
+PYTHONPATH=. python3 studies/node_pairs.py --preflight
+```
+
+Remove `--preflight` to run the Python study at revision `2ff57c2`. For the Node study, replace `--preflight` with `--model "$OPENAI_MODEL" --output ../study/node`. The reference programs only run during preflight.
