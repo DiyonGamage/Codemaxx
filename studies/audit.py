@@ -172,6 +172,32 @@ def budgets():
     print("One and three turns   each 1/7 public, 0/7 full and 6/7 interrupted")
 
 
+def node_pairs():
+    data = read("node")
+    paired = {x["task"] for x in data if x["full"] and x["turns"] == 1} & {
+        x["task"] for x in data if x["full"] and x["turns"] == 2
+    }
+    check(len(paired), 3, "positive Node pairs")
+    for steps, total in [(1, 3617), (2, 3676)]:
+        rows = [r for r in data if r["turns"] == steps]
+        check(len(rows), 6, "Node task count")
+        check(sum(x["full"] for x in rows), 4, "Node passes")
+        check(
+            sum(x.get("chars", 0) for r in rows if r["task"] in paired for x in r["requests"]),
+            total,
+            "paired Node reply sizes",
+        )
+        for row in rows:
+            if row["full"]:
+                check(row["events"][-1]["kind"], "gate-confirm", "confirmation")
+                check(
+                    all(e["state"] == row["state"] and e["passed"] for e in row["events"][-2:]),
+                    True,
+                    "gate verdicts",
+                )
+    print("Node joint and file-scoped turns  4/6 each   3/3 matched")
+
+
 def main():
     format_study(
         ["formats"], {"whole": (6, 7, 8011), "region": (7, 7, 4370), "search": (7, 7, 5498)}
@@ -182,6 +208,7 @@ def main():
     repairs()
     retrieval()
     budgets()
+    node_pairs()
 
 
 if __name__ == "__main__":

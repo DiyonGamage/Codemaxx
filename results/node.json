@@ -1,0 +1,1236 @@
+[
+  {
+    "task": "coverage",
+    "model": "gemini-4-neon",
+    "turns": 1,
+    "cap": 640,
+    "status": "verified",
+    "public": true,
+    "full": true,
+    "seconds": 248.937,
+    "attempts": 1,
+    "source": "model",
+    "state": "1895b3a7cd7b59ac265bd7e9cb92ff976df7c4a2d00029d3fc0245e5219233ad",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 3941,
+        "seconds": 90.354
+      },
+      {
+        "status": 503,
+        "bytes": 3941,
+        "seconds": 90.56
+      },
+      {
+        "status": 200,
+        "bytes": 3941,
+        "seconds": 53.832,
+        "chars": 1221,
+        "truncated": false
+      }
+    ],
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 1.186
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "a.cjs::<file>",
+          "b.cjs::<file>"
+        ],
+        "chars": 3683
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "1895b3a7cd7b59ac265bd7e9cb92ff976df7c4a2d00029d3fc0245e5219233ad",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 1.551
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "1895b3a7cd7b59ac265bd7e9cb92ff976df7c4a2d00029d3fc0245e5219233ad",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 1.39
+      },
+      {
+        "event": "check",
+        "kind": "gate-baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 6,
+        "exits": [
+          1
+        ],
+        "seconds": 2.023
+      },
+      {
+        "event": "check",
+        "kind": "gate",
+        "state": "1895b3a7cd7b59ac265bd7e9cb92ff976df7c4a2d00029d3fc0245e5219233ad",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 1.443
+      },
+      {
+        "event": "check",
+        "kind": "gate-confirm",
+        "state": "1895b3a7cd7b59ac265bd7e9cb92ff976df7c4a2d00029d3fc0245e5219233ad",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.551
+      }
+    ]
+  },
+  {
+    "task": "coverage",
+    "model": "gemini-4-neon",
+    "turns": 2,
+    "cap": 320,
+    "status": "verified",
+    "public": true,
+    "full": true,
+    "seconds": 205.221,
+    "attempts": 2,
+    "source": "model",
+    "state": "92fdbbb295548965c6bc7e0acdd986accfd706484726d4fb2fa86859124edd8c",
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 3952,
+        "seconds": 89.603,
+        "chars": 637,
+        "truncated": false
+      },
+      {
+        "status": 503,
+        "bytes": 4096,
+        "seconds": 0.477
+      },
+      {
+        "status": 503,
+        "bytes": 4096,
+        "seconds": 0.236
+      },
+      {
+        "status": 200,
+        "bytes": 4096,
+        "seconds": 80.646,
+        "chars": 644,
+        "truncated": false
+      }
+    ],
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.545
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "a.cjs::<file>"
+        ],
+        "chars": 3694
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "57c7b781564a0f72498591ef0d477a0fcf7b136dbe8729a77163543e3bd8a8de",
+        "passed": false,
+        "failures": 2,
+        "exits": [
+          1
+        ],
+        "seconds": 0.531
+      },
+      {
+        "event": "retained",
+        "kind": "model",
+        "failures": 2
+      },
+      {
+        "event": "request",
+        "attempt": 2,
+        "regions": [
+          "b.cjs::<file>"
+        ],
+        "chars": 3824
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "92fdbbb295548965c6bc7e0acdd986accfd706484726d4fb2fa86859124edd8c",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.927
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "92fdbbb295548965c6bc7e0acdd986accfd706484726d4fb2fa86859124edd8c",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.554
+      },
+      {
+        "event": "check",
+        "kind": "gate-baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 6,
+        "exits": [
+          1
+        ],
+        "seconds": 0.634
+      },
+      {
+        "event": "check",
+        "kind": "gate",
+        "state": "92fdbbb295548965c6bc7e0acdd986accfd706484726d4fb2fa86859124edd8c",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.591
+      },
+      {
+        "event": "check",
+        "kind": "gate-confirm",
+        "state": "92fdbbb295548965c6bc7e0acdd986accfd706484726d4fb2fa86859124edd8c",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.426
+      }
+    ]
+  },
+  {
+    "task": "paths",
+    "model": "gemini-4-neon",
+    "turns": 1,
+    "cap": 640,
+    "status": "verified",
+    "public": true,
+    "full": true,
+    "seconds": 167.205,
+    "attempts": 1,
+    "source": "model",
+    "state": "c740956d07bdb49b7068cb40121c67731227b286f903a2bd346e3c79b6c65229",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 3943,
+        "seconds": 90.837
+      },
+      {
+        "status": 200,
+        "bytes": 3943,
+        "seconds": 69.495,
+        "chars": 609,
+        "truncated": false
+      }
+    ],
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.54
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "a.cjs::<file>",
+          "b.cjs::<file>"
+        ],
+        "chars": 3681
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "c740956d07bdb49b7068cb40121c67731227b286f903a2bd346e3c79b6c65229",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.48
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "c740956d07bdb49b7068cb40121c67731227b286f903a2bd346e3c79b6c65229",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.649
+      },
+      {
+        "event": "check",
+        "kind": "gate-baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 6,
+        "exits": [
+          1
+        ],
+        "seconds": 1.14
+      },
+      {
+        "event": "check",
+        "kind": "gate",
+        "state": "c740956d07bdb49b7068cb40121c67731227b286f903a2bd346e3c79b6c65229",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.576
+      },
+      {
+        "event": "check",
+        "kind": "gate-confirm",
+        "state": "c740956d07bdb49b7068cb40121c67731227b286f903a2bd346e3c79b6c65229",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.477
+      }
+    ]
+  },
+  {
+    "task": "paths",
+    "model": "gemini-4-neon",
+    "turns": 2,
+    "cap": 320,
+    "status": "timeout",
+    "public": false,
+    "full": false,
+    "seconds": 300.002,
+    "attempts": 2,
+    "source": "model",
+    "state": "d93294f5f5987cc86b099b1689746e2cad6bc311bddce0c7ce6bf2c95a7ae58e",
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 3954,
+        "seconds": 90.954,
+        "chars": 433,
+        "truncated": false
+      },
+      {
+        "status": 503,
+        "bytes": 3891,
+        "seconds": 90.355
+      },
+      {
+        "status": 503,
+        "bytes": 3891,
+        "seconds": 90.842
+      },
+      {
+        "status": 0,
+        "bytes": 3891,
+        "seconds": 21.039
+      }
+    ],
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.274
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "a.cjs::<file>"
+        ],
+        "chars": 3692
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "d93294f5f5987cc86b099b1689746e2cad6bc311bddce0c7ce6bf2c95a7ae58e",
+        "passed": false,
+        "failures": 2,
+        "exits": [
+          1
+        ],
+        "seconds": 0.531
+      },
+      {
+        "event": "retained",
+        "kind": "model",
+        "failures": 2
+      },
+      {
+        "event": "request",
+        "attempt": 2,
+        "regions": [
+          "b.cjs::<file>"
+        ],
+        "chars": 3616
+      }
+    ]
+  },
+  {
+    "task": "credits",
+    "model": "gemini-4-neon",
+    "turns": 1,
+    "cap": 640,
+    "status": "unavailable",
+    "public": false,
+    "full": false,
+    "seconds": 62.721,
+    "attempts": 1,
+    "source": "baseline",
+    "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 4191,
+        "seconds": 0.792
+      },
+      {
+        "status": 503,
+        "bytes": 4191,
+        "seconds": 0.417
+      },
+      {
+        "status": 503,
+        "bytes": 4191,
+        "seconds": 15.443
+      },
+      {
+        "status": 503,
+        "bytes": 4191,
+        "seconds": 0.478
+      }
+    ],
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.586
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "a.cjs::<file>",
+          "b.cjs::<file>"
+        ],
+        "chars": 3930
+      }
+    ]
+  },
+  {
+    "task": "credits",
+    "model": "gemini-4-neon",
+    "turns": 2,
+    "cap": 320,
+    "status": "verified",
+    "public": true,
+    "full": true,
+    "seconds": 54.44,
+    "attempts": 2,
+    "source": "model",
+    "state": "44677dc86fbfadc5cb010bc5f11f0e7888bbe7e6693ce902dfc59391fc84ac69",
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 4203,
+        "seconds": 25.0,
+        "chars": 773,
+        "truncated": false
+      },
+      {
+        "status": 200,
+        "bytes": 4483,
+        "seconds": 26.083,
+        "chars": 835,
+        "truncated": false
+      }
+    ],
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.717
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "a.cjs::<file>"
+        ],
+        "chars": 3942
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "2778d1547bf1caf283acb053619e68e8f3b59d94e451aa380c7cea58c6b3407a",
+        "passed": false,
+        "failures": 2,
+        "exits": [
+          1
+        ],
+        "seconds": 0.806
+      },
+      {
+        "event": "retained",
+        "kind": "model",
+        "failures": 2
+      },
+      {
+        "event": "request",
+        "attempt": 2,
+        "regions": [
+          "b.cjs::<file>"
+        ],
+        "chars": 4207
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "44677dc86fbfadc5cb010bc5f11f0e7888bbe7e6693ce902dfc59391fc84ac69",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.434
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "44677dc86fbfadc5cb010bc5f11f0e7888bbe7e6693ce902dfc59391fc84ac69",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.427
+      },
+      {
+        "event": "check",
+        "kind": "gate-baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 6,
+        "exits": [
+          1
+        ],
+        "seconds": 0.326
+      },
+      {
+        "event": "check",
+        "kind": "gate",
+        "state": "44677dc86fbfadc5cb010bc5f11f0e7888bbe7e6693ce902dfc59391fc84ac69",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.374
+      },
+      {
+        "event": "check",
+        "kind": "gate-confirm",
+        "state": "44677dc86fbfadc5cb010bc5f11f0e7888bbe7e6693ce902dfc59391fc84ac69",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.272
+      }
+    ]
+  },
+  {
+    "task": "aliases",
+    "model": "gemini-4-neon",
+    "turns": 1,
+    "cap": 640,
+    "status": "verified",
+    "public": true,
+    "full": true,
+    "seconds": 65.159,
+    "attempts": 1,
+    "source": "model",
+    "state": "d2e6f40b5953f553827c653deeebd69d12b79598509736994ebd6c7b2a8c615b",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 4153,
+        "seconds": 0.152
+      },
+      {
+        "status": 503,
+        "bytes": 4153,
+        "seconds": 0.204
+      },
+      {
+        "status": 200,
+        "bytes": 4153,
+        "seconds": 32.232,
+        "chars": 1317,
+        "truncated": false
+      }
+    ],
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.324
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "a.cjs::<file>",
+          "b.cjs::<file>"
+        ],
+        "chars": 3893
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "d2e6f40b5953f553827c653deeebd69d12b79598509736994ebd6c7b2a8c615b",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.631
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "d2e6f40b5953f553827c653deeebd69d12b79598509736994ebd6c7b2a8c615b",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.382
+      },
+      {
+        "event": "check",
+        "kind": "gate-baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 6,
+        "exits": [
+          1
+        ],
+        "seconds": 0.375
+      },
+      {
+        "event": "check",
+        "kind": "gate",
+        "state": "d2e6f40b5953f553827c653deeebd69d12b79598509736994ebd6c7b2a8c615b",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.425
+      },
+      {
+        "event": "check",
+        "kind": "gate-confirm",
+        "state": "d2e6f40b5953f553827c653deeebd69d12b79598509736994ebd6c7b2a8c615b",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.43
+      }
+    ]
+  },
+  {
+    "task": "aliases",
+    "model": "gemini-4-neon",
+    "turns": 2,
+    "cap": 320,
+    "status": "verified",
+    "public": true,
+    "full": true,
+    "seconds": 130.772,
+    "attempts": 2,
+    "source": "model",
+    "state": "3c414ad3b184dfc26b46ca71cf781d5726e64e0c18a677c69778e7235468021f",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 4165,
+        "seconds": 0.622
+      },
+      {
+        "status": 503,
+        "bytes": 4165,
+        "seconds": 15.582
+      },
+      {
+        "status": 503,
+        "bytes": 4165,
+        "seconds": 0.945
+      },
+      {
+        "status": 200,
+        "bytes": 4165,
+        "seconds": 31.228,
+        "chars": 956,
+        "truncated": false
+      },
+      {
+        "status": 503,
+        "bytes": 4651,
+        "seconds": 0.341
+      },
+      {
+        "status": 200,
+        "bytes": 4651,
+        "seconds": 17.657,
+        "chars": 411,
+        "truncated": false
+      }
+    ],
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.433
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "a.cjs::<file>"
+        ],
+        "chars": 3905
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "900c981c5b7b2603a001908051eb7d507d4d4f063287bca301b5686fd7c283b6",
+        "passed": false,
+        "failures": 2,
+        "exits": [
+          1
+        ],
+        "seconds": 0.505
+      },
+      {
+        "event": "retained",
+        "kind": "model",
+        "failures": 2
+      },
+      {
+        "event": "request",
+        "attempt": 2,
+        "regions": [
+          "b.cjs::<file>"
+        ],
+        "chars": 4353
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "3c414ad3b184dfc26b46ca71cf781d5726e64e0c18a677c69778e7235468021f",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.524
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "3c414ad3b184dfc26b46ca71cf781d5726e64e0c18a677c69778e7235468021f",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.538
+      },
+      {
+        "event": "check",
+        "kind": "gate-baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 6,
+        "exits": [
+          1
+        ],
+        "seconds": 0.703
+      },
+      {
+        "event": "check",
+        "kind": "gate",
+        "state": "3c414ad3b184dfc26b46ca71cf781d5726e64e0c18a677c69778e7235468021f",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.844
+      },
+      {
+        "event": "check",
+        "kind": "gate-confirm",
+        "state": "3c414ad3b184dfc26b46ca71cf781d5726e64e0c18a677c69778e7235468021f",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.842
+      }
+    ]
+  },
+  {
+    "task": "rollover",
+    "model": "gemini-4-neon",
+    "turns": 1,
+    "cap": 640,
+    "status": "unavailable",
+    "public": false,
+    "full": false,
+    "seconds": 50.73,
+    "attempts": 1,
+    "source": "baseline",
+    "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 4107,
+        "seconds": 0.36
+      },
+      {
+        "status": 503,
+        "bytes": 4107,
+        "seconds": 3.964
+      },
+      {
+        "status": 503,
+        "bytes": 4107,
+        "seconds": 0.304
+      },
+      {
+        "status": 503,
+        "bytes": 4107,
+        "seconds": 0.715
+      }
+    ],
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.376
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "a.cjs::<file>",
+          "b.cjs::<file>"
+        ],
+        "chars": 3847
+      }
+    ]
+  },
+  {
+    "task": "rollover",
+    "model": "gemini-4-neon",
+    "turns": 2,
+    "cap": 320,
+    "status": "unavailable",
+    "public": false,
+    "full": false,
+    "seconds": 61.464,
+    "attempts": 1,
+    "source": "baseline",
+    "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 4119,
+        "seconds": 0.261
+      },
+      {
+        "status": 503,
+        "bytes": 4119,
+        "seconds": 0.208
+      },
+      {
+        "status": 503,
+        "bytes": 4119,
+        "seconds": 15.39
+      },
+      {
+        "status": 503,
+        "bytes": 4119,
+        "seconds": 0.15
+      }
+    ],
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.453
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "a.cjs::<file>"
+        ],
+        "chars": 3859
+      }
+    ]
+  },
+  {
+    "task": "runs",
+    "model": "gemini-4-neon",
+    "turns": 1,
+    "cap": 640,
+    "status": "verified",
+    "public": true,
+    "full": true,
+    "seconds": 34.234,
+    "attempts": 1,
+    "source": "model",
+    "state": "0c3a3de49ac6423034e76c5239738c626cfbde32c5189daad9b58ae36f1be4ef",
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 4028,
+        "seconds": 29.769,
+        "chars": 1079,
+        "truncated": false
+      }
+    ],
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.684
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "a.cjs::<file>",
+          "b.cjs::<file>"
+        ],
+        "chars": 3769
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "0c3a3de49ac6423034e76c5239738c626cfbde32c5189daad9b58ae36f1be4ef",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.796
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "0c3a3de49ac6423034e76c5239738c626cfbde32c5189daad9b58ae36f1be4ef",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.8
+      },
+      {
+        "event": "check",
+        "kind": "gate-baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 6,
+        "exits": [
+          1
+        ],
+        "seconds": 0.487
+      },
+      {
+        "event": "check",
+        "kind": "gate",
+        "state": "0c3a3de49ac6423034e76c5239738c626cfbde32c5189daad9b58ae36f1be4ef",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.882
+      },
+      {
+        "event": "check",
+        "kind": "gate-confirm",
+        "state": "0c3a3de49ac6423034e76c5239738c626cfbde32c5189daad9b58ae36f1be4ef",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.809
+      }
+    ]
+  },
+  {
+    "task": "runs",
+    "model": "gemini-4-neon",
+    "turns": 2,
+    "cap": 320,
+    "status": "verified",
+    "public": true,
+    "full": true,
+    "seconds": 103.602,
+    "attempts": 2,
+    "source": "model",
+    "state": "f923635227f85a7ea7c3e6e41eac820bfc107dd64f9546d0eb71cd0edc418422",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 4039,
+        "seconds": 0.35
+      },
+      {
+        "status": 503,
+        "bytes": 4039,
+        "seconds": 0.241
+      },
+      {
+        "status": 503,
+        "bytes": 4039,
+        "seconds": 15.224
+      },
+      {
+        "status": 200,
+        "bytes": 4039,
+        "seconds": 11.951,
+        "chars": 264,
+        "truncated": false
+      },
+      {
+        "status": 200,
+        "bytes": 3797,
+        "seconds": 27.247,
+        "chars": 764,
+        "truncated": false
+      }
+    ],
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.799
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "a.cjs::<file>"
+        ],
+        "chars": 3780
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "405e2ec13b6d916c53de6698d472587aee20ed5291c42432f1fee0f9498fd67d",
+        "passed": false,
+        "failures": 2,
+        "exits": [
+          1
+        ],
+        "seconds": 0.593
+      },
+      {
+        "event": "retained",
+        "kind": "model",
+        "failures": 2
+      },
+      {
+        "event": "request",
+        "attempt": 2,
+        "regions": [
+          "b.cjs::<file>"
+        ],
+        "chars": 3538
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "f923635227f85a7ea7c3e6e41eac820bfc107dd64f9546d0eb71cd0edc418422",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.479
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "f923635227f85a7ea7c3e6e41eac820bfc107dd64f9546d0eb71cd0edc418422",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.376
+      },
+      {
+        "event": "check",
+        "kind": "gate-baseline",
+        "state": "6b4eb37c0549230fc69a3ce512ae2ad524342c2cd1aceffbaab78fd65d684b0b",
+        "passed": false,
+        "failures": 6,
+        "exits": [
+          1
+        ],
+        "seconds": 0.424
+      },
+      {
+        "event": "check",
+        "kind": "gate",
+        "state": "f923635227f85a7ea7c3e6e41eac820bfc107dd64f9546d0eb71cd0edc418422",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.434
+      },
+      {
+        "event": "check",
+        "kind": "gate-confirm",
+        "state": "f923635227f85a7ea7c3e6e41eac820bfc107dd64f9546d0eb71cd0edc418422",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.478
+      }
+    ]
+  }
+]

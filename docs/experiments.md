@@ -122,3 +122,23 @@ The two public passes were on different triples and both included the custom exc
 Across both arms, the endpoint returned five HTTP 200 responses, twenty HTTP 503 responses and ten requests with no completed response before the limit. **No pair completed on both sides.** This study cannot tell us which strategy works better. It did expose a practical need for [resuming partial work](guide.md#4-review-resume-and-install) and explicit opt-in fallback. Neither feature was used in these measurements.
 
 [All fourteen outcomes and request histories](../results/budgets.json)
+
+## Should the model edit one file at a time?
+
+Six [original JavaScript tasks](../studies/pipelines.py) each require two CommonJS modules. The host supplies three public tests, then stages six separate edge cases only after confirming the public result. Both arms must pass each suite twice on fresh copies. One arm can edit both modules with a 640-token output request. The other has two 320-token requests, one editable file per turn. The order alternates. Both have 300 seconds per task and the same hosted `gemini-4-neon` label. See [the plan](../studies/plan.md#two-file-node-tasks) and [driver](../studies/node_pairs.py) at revision `2bdb6f7`.
+
+| Task | Joint | One file per turn |
+|---|---|---|
+| Interval coverage | Pass | Pass |
+| Escaped keys | Pass | Timeout |
+| Credits and settlement | Unavailable | Pass |
+| Alias resolution | Pass | Pass |
+| Counter rollover | Unavailable | Unavailable |
+| Unicode run-length slices | Pass | Pass |
+| **All scheduled** | **4/6** | **4/6** |
+
+Both arms passed all three cases where both finished. On those cases the joint arm used 3,617 reply characters, and the split arm used 3,676. File-scoped turns can keep each request small, but here they gave no reduction in total output. The joint arm encountered thirteen HTTP 503 responses. The split arm encountered fifteen plus one interrupted request. In the timeout case the first turn reduced the public failure count from three to two. The second turn did not finish.
+
+Every public pass survived the independent gate in this small study. All eight successful runs selected a direct model proposal. The default stays joint editing. Use `--by-file` when a single file fits and several together would exceed the reply budget, or when a model repeatedly rewrites unrelated files.
+
+[All twelve outcomes, checkpoints and request sizes](../results/node.json)
