@@ -1,0 +1,5 @@
+{"model": "glm-5.4", "task": "slug", "mode": "search", "stop": "stop", "errors": [], "seconds": 19.97, "chars": 369, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "glm-5.4", "task": "slug", "mode": "region", "stop": "stop", "errors": [], "seconds": 28.2, "chars": 439, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "gemini-4-neon", "task": "slug", "mode": "whole", "stop": "stop", "errors": [], "seconds": 16.79, "chars": 1046, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "glm-5.4", "task": "ledger", "mode": "region", "stop": "unavailable", "errors": [503, 503, 404], "seconds": 59.62, "chars": 0, "parsed": false, "preserved": false, "tests": "unparsed", "success": false}
+{"model": "gemini-4-neon", "task": "ledger", "mode": "region", "stop": "stop", "errors": [503], "seconds": 50.31, "chars": 563, "parsed": true, "preserved": true, "tests": "pass", "success": true}
