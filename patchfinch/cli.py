@@ -15,6 +15,7 @@ from .checks import Gate, Verifier
 from .client import Client
 from .context import SYSTEM, prompt
 from .engine import Options, Search
+from .locate import suggest
 from .receipt import replay, save
 from .workspace import FinchError, Project, clean
 
@@ -36,6 +37,7 @@ def parser():
     p.add_argument("--version", action="version", version=__version__)
     cmds = p.add_subparsers(dest="action", required=True)
     for action, title in [
+        ("locate", "Rank likely files locally without running code"),
         ("fix", "Generate a patch and check it twice"),
         ("inspect", "Preview model input without a network call or a check"),
         ("replay", "Check a saved patch without a model"),
@@ -50,6 +52,11 @@ def parser():
             )
             continue
         c.add_argument("-C", "--project", type=Path, default=Path.cwd())
+        if action == "locate":
+            c.add_argument("task")
+            c.add_argument("--limit", type=integer(1, 100), default=8)
+            c.add_argument("--json", action="store_true")
+            continue
         c.add_argument(
             "--edit",
             action="append",
@@ -176,6 +183,17 @@ def progress(event):
 
 def execute(args, cache):
     start = time.monotonic()
+    if args.action == "locate":
+        result = suggest(args.project, args.task, args.limit)
+        if args.json:
+            print(json.dumps(result))
+        else:
+            print(f"{result['indexed']} files indexed locally · {result['skipped']} skipped")
+            for row in result["matches"]:
+                print(f"{row['path']}:{row['line']}  {', '.join(row['terms'])}")
+            if not result["matches"]:
+                print("No matches. Try a function or filename.")
+        return 0
     if args.action == "demo":
         from .demo import demo
 
