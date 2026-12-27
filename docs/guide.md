@@ -52,11 +52,15 @@ An optional `--gate` is a single external Python unittest module or a Node test 
 | `--context` | 32,000 | Input characters per proposal, including system text and evidence. |
 | `--probes` | 8 | Additional candidates to try locally across the run. Zero disables isolation and combination. |
 | `--deadline` | 420 s | Overall repair deadline including snapshot time, requests, retries and verification. Local setup and cleanup can overrun it. |
-| `--request-timeout` | 120 s | Per-request ceiling. A local wall-clock expiry ends the search. |
+| `--request-timeout` | 120 s | Per-request ceiling. A local wall-clock expiry ends the search unless model fallback is enabled. |
 | `--timeout` | 30 s | Limit per check in each fresh workspace. |
 | `--retries` | 3 | Additional attempts for retryable HTTP and connection failures. |
 
-An upper bound on HTTP calls is `steps × (retries + 1)`. The host honors valid Retry-After responses and otherwise backs off. It never changes models on its own. An interrupted client cannot guarantee cancellation at the provider.
+An upper bound on HTTP calls is `steps × (retries + 1)`. The host honors valid Retry-After responses and otherwise backs off. The default uses only the requested model.
+
+For an unreliable service, add `--fallback-model SECONDARY --retries 1` to allow one alternate on the same API root. Repeat the option for additional approved labels and budget at least one retry per label. Retryable transport failures, local request timeouts and temporary HTTP errors can advance to the next label. The order wraps if retries remain. The last working label goes first on the next proposal. Authentication failures and malformed successful responses end the run. The receipt lists the requested label for each call.
+
+Check the cost and data policies of every label before enabling fallback. The provider can continue processing a request after a timeout. A retry can incur another charge. For controlled comparisons, keep one label per run.
 
 The model receives labeled code regions. It can return replacements for one or more of them. PatchFinch checks for repeated source states, syntax errors and malformed replies. It ranks partial repairs by new failing test identities first, then remaining failures. It prefers a changed candidate on a tie and uses edit size to break further ties. A failed attempt can still contribute disjoint line changes to a later candidate. Every combination must run through the checks. Different errors collapsed into a generic check ID can obscure progress.
 

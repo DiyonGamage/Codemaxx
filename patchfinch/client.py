@@ -84,6 +84,8 @@ class Client:
     retries: int = 3
     timeout: float = 120
     protocol: str = "chat"
+    fallbacks: tuple[str, ...] = ()
+    preferred: int = field(default=0, init=False)
     requests: list = field(default_factory=list, init=False)
 
     def __post_init__(self):
@@ -97,12 +99,16 @@ class Client:
             or "\\" in self.base
         ):
             raise FinchError("Set OPENAI_BASE_URL to a trusted HTTPS API root without credentials")
-        if (
-            not self.model.strip()
-            or clean(self.model) != self.model
-            or not self.model.isprintable()
+        self.models = (self.model, *self.fallbacks)
+        if any(
+            not label.strip() or clean(label) != label or not label.isprintable()
+            for label in self.models
         ):
-            raise FinchError("Set OPENAI_MODEL or pass --model")
+            raise FinchError("Set OPENAI_MODEL or pass a valid --model and fallback names")
+        if len(set(self.models)) != len(self.models):
+            raise FinchError("Choose distinct provider model names")
+        if len(self.fallbacks) > self.retries:
+            raise FinchError("Use --retries to allow at least one attempt for each fallback model")
         if not os.environ.get("OPENAI_API_KEY"):
             raise FinchError("Set OPENAI_API_KEY in the environment")
         if self.protocol not in ("chat", "messages"):
@@ -112,7 +118,6 @@ class Client:
 
     def __call__(self, system, user, deadline):
         request = dict(
-            model=self.model,
             stream=False,
             temperature=0,
             max_tokens=self.tokens,
@@ -122,7 +127,6 @@ class Client:
             request["system"] = system
         else:
             request["messages"].insert(0, dict(role="system", content=system))
-        payload = json.dumps(request, ensure_ascii=False).encode()
         key = os.environ.get("OPENAI_API_KEY")
         status = 0
         for attempt in range(self.retries + 1):
@@ -130,13 +134,22 @@ class Client:
             left = deadline - start
             if left <= 0:
                 raise Deadline("Task deadline reached before request")
-            event = dict(status=0, bytes=len(payload))
+            index = (self.preferred + attempt) % len(self.models)
+            label = self.models[index]
+            request["model"] = label
+            payload = json.dumps(request, ensure_ascii=False).encode()
+            event = dict(model=label, status=0, bytes=len(payload))
             self.requests.append(event)
             timeout = min(self.timeout, left)
             try:
                 status, headers, data = bounded_call(
-                    lambda t=timeout: fetch(self.endpoint, payload, key, t), timeout
+                    lambda t=timeout, body=payload: fetch(self.endpoint, body, key, t), timeout
                 )
+            except Deadline:
+                event["timed_out"] = True
+                if not self.fallbacks or attempt == self.retries:
+                    raise
+                status, headers, data = 0, None, None
             finally:
                 event["seconds"] = round(time.monotonic() - start, 3)
             event["status"] = status
@@ -152,6 +165,7 @@ class Client:
                         answer = choice["message"]["content"]
                         truncated = choice.get("finish_reason") == "length"
                     if isinstance(answer, str) and answer.strip():
+                        self.preferred = index
                         event["chars"] = len(answer)
                         event["truncated"] = truncated
                         return answer

@@ -81,3 +81,55 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(request["system"], "instructions")
         self.assertEqual(request["messages"], [dict(role="user", content="ticket")])
         self.assertTrue(client.requests[0]["truncated"])
+
+    @patch("patchfinch.client.time.sleep")
+    @patch("patchfinch.client.fetch")
+    def test_fallback_stays_on_endpoint_and_remembers_success(self, fetch, sleep):
+        import json
+
+        api = Client("https://provider.invalid/v1", "first", fallbacks=("second",))
+        ok = (200, None, {"choices": [{"message": {"content": "response"}}]})
+        fetch.side_effect = [(503, {"Retry-After": "2"}, None), ok, ok]
+        api("s", "t", self.deadline)
+        api("s", "part two", self.deadline)
+        self.assertEqual(
+            [json.loads(c.args[1])["model"] for c in fetch.call_args_list],
+            ["first", "second", "second"],
+        )
+        self.assertEqual({c.args[0] for c in fetch.call_args_list}, {api.endpoint})
+        self.assertEqual([r["model"] for r in api.requests], ["first", "second", "second"])
+        sleep.assert_called_once_with(2)
+
+    @patch("patchfinch.client.time.sleep")
+    @patch("patchfinch.client.bounded_call")
+    def test_timeout_only_switches_if_opted_in(self, call, sleep):
+        call.side_effect = [
+            Deadline("limit"),
+            Deadline("limit"),
+            (200, None, {"choices": [{"message": {"content": "ok"}}]}),
+        ]
+        with self.assertRaises(Deadline):
+            self.api("system", "task", self.deadline)
+        api = Client("https://provider.invalid/v1", "a", fallbacks=("b",))
+        self.assertEqual(api("system", "task", self.deadline), "ok")
+        self.assertTrue(api.requests[0]["timed_out"])
+        self.assertEqual(api.requests[1]["model"], "b")
+        sleep.assert_called_once_with(5)
+
+    @patch("patchfinch.client.time.sleep")
+    @patch("patchfinch.client.fetch")
+    def test_fallback_bounded_and_no_auth_retry(self, fetch, sleep):
+        api = Client("https://provider.invalid/v1", "a", retries=2, fallbacks=("b", "c"))
+        fetch.return_value = (503, None, None)
+        with self.assertRaises(TransportError):
+            api("system", "task", self.deadline)
+        self.assertEqual([r["model"] for r in api.requests], ["a", "b", "c"])
+        fetch.return_value = (403, None, None)
+        with self.assertRaises(TransportError):
+            api("system", "task", self.deadline)
+        self.assertEqual(len(api.requests), 4)
+
+    def test_invalid_fallbacks(self):
+        for values in [("a",), ("b", "c"), ("",), ("unit-credential",)]:
+            with self.assertRaises(FinchError):
+                Client("https://provider.invalid/v1", "a", retries=1, fallbacks=values)

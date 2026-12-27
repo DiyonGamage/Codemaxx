@@ -69,6 +69,7 @@ Replay needs no provider. It checks the original snapshot, reconstructs the cand
 | The model overwrites a sibling file | Use `--by-file` to rotate edit access while keeping the other selected files visible. |
 | The reply keeps addressing the same requirement | Repeat `--part` with the priorities in turn order. |
 | A proposal fixes one bug and introduces another | Allow a few extra test runs with `--probes 8` to isolate changes and combine compatible edits. |
+| A model is frequently unavailable | Set `--fallback-model` to an approved label on the same service. Retries stay within the configured budget. |
 | The provider times out after partial progress | Use `fix --resume RUN` with the same task, authorizations and gate. The previous patch is checked again. |
 | Visible tests pass on an incomplete solution | Provide a separate `--gate` suite. A rejection ends the run without sending the failure back to the model. |
 

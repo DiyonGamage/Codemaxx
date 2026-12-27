@@ -146,6 +146,13 @@ def parser():
             )
             c.add_argument("--model", default=os.getenv("OPENAI_MODEL", ""))
             c.add_argument(
+                "--fallback-model",
+                action="append",
+                default=[],
+                metavar="MODEL",
+                help="Permit a same-provider model on transient errors within --retries (repeatable)",
+            )
+            c.add_argument(
                 "--part",
                 action="append",
                 default=[],
@@ -242,6 +249,7 @@ def execute(args, cache):
         args.retries,
         args.request_timeout,
         args.protocol,
+        fallbacks=tuple(args.fallback_model),
     )
     verifier = Verifier(
         project, args.check, trust=args.trust_check, timeout=args.timeout, deadline=deadline
