@@ -92,3 +92,31 @@ class RegionTests(unittest.TestCase):
         for kwargs in (dict(focus=["not_here"]), dict(context=80)):
             with self.assertRaises(FinchError):
                 prompt({"x.py": "pass"}, {}, "do it", **kwargs)
+
+
+class RetrievalTests(unittest.TestCase):
+    def test_calls_and_traceback(self):
+        source = """def first(seq): return seq[0]
+def last(seq): return seq[-1]
+
+class Label:
+    def __init__(self, value):
+        self.value = value
+    def __eq__(self, rhs):
+        return False
+    def __hash__(self):
+        return 0
+"""
+        refs = {"demo.py": "assert hash(Label('a')) == hash(Label('b'))"}
+        slots, _ = prompt(
+            {"m.py": source},
+            refs,
+            "Repair Label equality and hashing",
+            "Traceback (most recent call last):",
+            mode="body",
+        )
+        names = {s.name for s in slots.values()}
+        self.assertIn("Label.__hash__", names)
+        self.assertIn("Label.__eq__", names)
+        self.assertNotIn("last", names)
+        self.assertNotIn("first", names)

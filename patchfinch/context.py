@@ -151,15 +151,63 @@ def decode(reply, slots, state):
     return edits
 
 
-def ranked_functions(path, text, task, feedback, mode):
+# Evidence from public Python tests and standard data model operations.
+DUNDER = {
+    "__eq__": {"equal", "equals", "equality", "assertequal"},
+    "__hash__": {"hash", "hashing", "hashable"},
+    "__contains__": {"membership", "contains", "assertin"},
+    "__getitem__": {"slice", "slicing", "indexing", "subscript"},
+    "__len__": {"length", "len"},
+    "__iter__": {"iteration", "iter", "iterator"},
+    "__next__": {"next", "iteration"},
+    "__bool__": {"bool", "truthiness", "falsy", "falsey"},
+    "__repr__": {"repr", "representation"},
+    "__str__": {"str", "string"},
+    "__enter__": {"contextmanager", "enter"},
+    "__exit__": {"contextmanager", "exit"},
+}
+
+
+def called_symbols(refs):
+    names = set()
+    for path, text in refs.items():
+        if not path.endswith(".py"):
+            continue
+        try:
+            root = ast.parse(text)
+        except (SyntaxError, ValueError, RecursionError):
+            continue
+        for term in ast.walk(root):
+            if isinstance(term, ast.Call):
+                fn = term.func
+                if isinstance(fn, ast.Name):
+                    names.add(fn.id.lower())
+                elif isinstance(fn, ast.Attribute):
+                    names.add(fn.attr.lower())
+    return names
+
+
+def ranked_functions(path, text, task, feedback, mode, calls=frozenset()):
     try:
         tree = ast.parse(text)
     except (SyntaxError, ValueError):
         return []
     lines = text.splitlines(keepends=True)
     keywords = words(task)
-    errorwords = words(feedback)
-    title = task.lower() + "\n" + feedback.lower()
+    # Traceback boilerplate ("most recent call last") is not a symbol reference.
+    errorwords = words(feedback) - {
+        "first",
+        "last",
+        "most",
+        "line",
+        "recent",
+        "call",
+        "traceback",
+        "file",
+    }
+    title = task.lower()
+    terms = keywords | calls
+
     locations = [int(n) for n in re.findall(re.escape(path) + r'(?:", line |:)(\d+)', feedback)]
     out = []
 
@@ -171,12 +219,25 @@ def ranked_functions(path, text, task, feedback, mode):
                 continue
             name = parent + node.name
             start, end = node.lineno - 1, node.end_lineno
-            symbols = words(name)
+            symbols = words(name) - COMMON
             score = 8 * len(keywords & symbols) + 4 * len(errorwords & symbols)
             if re.search(r"(?<!\w)" + re.escape(node.name.lower()) + r"(?!\w)", title):
                 score += 50
-            if parent and parent[:-1].lower() in title:
-                score += 14
+            method = node.name.lower()
+            if method in calls:
+                score += 21
+            if parent:
+                owner = parent[:-1].lower()
+                related = owner in keywords or owner in calls
+                if related:
+                    score += 14
+                    if method == "__init__" and owner in calls:
+                        score += 23
+                    if DUNDER.get(method, set()) & terms:
+                        score += 38
+                    if words(method) & keywords:
+                        score += 12
+
             if any(start < line <= end for line in locations):
                 score += 90
             block = "".join(lines[start:end])
@@ -228,11 +289,13 @@ def window(text, query, budget):
     return ("".join(output) or text[:budget])[:budget]
 
 
-def select(state, task, feedback, limit, mode="auto", focus=()):
+def select(state, task, feedback, limit, mode="auto", focus=(), calls=frozenset()):
     choices = []
     for path, content in state.items():
         slots = (
-            ranked_functions(path, content, task, feedback, mode) if path.endswith(".py") else []
+            ranked_functions(path, content, task, feedback, mode, calls)
+            if path.endswith(".py")
+            else []
         )
         whole = Slot(path, "<file>", 0, len(content.splitlines()), "", "file", content.rstrip("\n"))
         if focus:
@@ -253,8 +316,9 @@ def select(state, task, feedback, limit, mode="auto", focus=()):
         for key in focus:
             if not any(key in (s.name, s.key) for s in choices):
                 raise FinchError(f"Unknown focus {key!r}. Check the qualified Python name.")
+    choices.sort(key=lambda s: -s.score)
     picked = {}
-    for slot in sorted(choices, key=lambda x: -x.score):
+    for slot in choices:
         label = f"R{len(picked) + 1}"
         cost = len(slot.describe(label)) + 4
         if len(picked) >= 8 or cost > limit:
@@ -267,7 +331,7 @@ def select(state, task, feedback, limit, mode="auto", focus=()):
             picked
             and slot.kind != "file"
             and not focus
-            and slot.score < max(6, choices[0].score * 0.07)
+            and slot.score < max(10, choices[0].score * 0.16)
         ):
             continue
         picked[label] = slot
@@ -290,7 +354,7 @@ def prompt(state, refs, task, feedback="", *, context=32000, mode="auto", focus=
     if space < 512:
         raise FinchError("Task and evidence exceed --context")
     reserve = min(space // 2, sum(len(s) + len(n) + 30 for n, s in refs.items()))
-    slots = select(state, task, feedback, space - reserve, mode, focus)
+    slots = select(state, task, feedback, space - reserve, mode, focus, called_symbols(refs))
     content = header + "\nEditable regions\n" + "\n\n".join(s.describe(k) for k, s in slots.items())
     for i, (name, text) in enumerate(refs.items()):
         title = f"\n\nRead only: {name}\n"
