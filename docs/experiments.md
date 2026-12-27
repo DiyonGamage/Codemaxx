@@ -59,3 +59,34 @@ All 8,001 merges produced the exact bytes expected for the union of those fixes.
 PatchFinch rejects two distinct changes that compete for the same source span. Even with disjoint spans, two changes can break each other. The [interaction tests](../tests/test_search.py) exercise both directions, including two individually helpful edits that fail when combined. The harness checks the combined code before selecting it.
 
 [Summary](../results/combine/summary.json) · [Per-output checks](../results/combine/verification.jsonl) · [Exhaustive driver](../studies/combine.py)
+
+## What happens when the function location is unknown?
+
+The [long-file study](../studies/repair.py) restored each historical bug in turn. PatchFinch received one short new test, the task and permission to edit `more_itertools/more.py`. It had to choose among definitions in a 173 KiB file with a 12,000-character context limit. The rest of the 105-test upstream suite stayed outside the repair workspace. The hosted label was `deepseek-v4.1-flash-1017`. The cap was 900 requested output tokens per turn, up to three turns and six local probes.
+
+| Defect | Initial ranking | With public call sites and Python operation hints |
+|---|---|---|
+| Falsey validator | Pass | Pass |
+| Chunk size | Pass | Pass |
+| Batch limit | Pass | Pass |
+| Falsey exceptions | Public only | Public only |
+| Huge range | HTTP 503 | HTTP 503 |
+| Relative seeking | Pass | Pass |
+| Reverse slicing | Public only | Pass |
+| **Upstream passes** | **4/7** | **5/7** |
+
+The [initial version](../results/repair-v1.json) selected eight of the nine affected definitions. The [revised version](../results/repair-v2.json) selected all nine. The improvement in selection was the addition of `numeric_range.__hash__`. Neither range request returned code. The improvement in passes was on **a different task**, slicing. Each version asked the service for a new solution, so the ranking change alone cannot explain that improvement. Every available response passed the public test on its first attempt.
+
+These are development results. The new ranking rules were informed by this same set of cases. The range issue is a reminder that a useful prompt can still lead to no usable response. The two public-only exception repairs show why small, focused tests need broader regression coverage.
+
+## Did live answers complement each other?
+
+The [paired proposal study](../studies/donors.py) asked two hosted models to fix each of seven triples of defects. The two selection methods saw identical replies. One could test complete replies only. The other could also try individual changes or combine compatible changes.
+
+* Seven of fourteen requests yielded usable replies. Both replies arrived for three triples, one reply for one triple, neither reply for three triples.
+* Both selectors passed the public checks for **4/7** triples and the full suite for **2/7**. For the four triples with any response, the first usable proposal always passed the public checks.
+* The search used **zero extra probes**. It had no occasion to combine partial answers. The two hidden failures exposed cases that the public examples did not distinguish.
+
+This study found no measurable advantage for recombination. The 966 controlled passes above demonstrate that the implementation can merge independent edits when suitable inputs exist. They cannot predict how often two generated patches supply those inputs.
+
+[All trials, both selectors and provider failures](../results/donors.json)

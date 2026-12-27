@@ -36,3 +36,24 @@ I repeated all seven Claude Code tasks in reverse order with general Bash access
 A separate one-function diagnostic with the same setting returned a Bash tool invocation as plain text. The client exited successfully and never changed the file. This demonstrates a gateway or tool-protocol compatibility problem. The evidence does not establish the cause of each individual missed edit. I would not use this **1/7** sensitivity result to rank the clients.
 
 [Secondary records](../results/claude-shell.json) · [Relay and CLI invocation](../studies/claude_client.py)
+
+## Second suite with alternating client order
+
+For a second test I used [seven new exercises](../studies/crossover.py), alternating which client ran first. Both used the same Messages endpoint, model label and 420-second allowance. There were 103 tests, of which 31 were withheld. The PatchFinch client at `de76cf9` requested text. Claude Code used streaming and tool calls. The same endpoint still leaves major differences in the work the gateway must perform.
+
+| Exercise | PatchFinch | Claude Code |
+|---|---|---|
+| Prism | HTTP 503, no patch | File unchanged |
+| Word search | Pass | File unchanged |
+| Alphametics | Pass | File unchanged |
+| Bank account | Pass | Pass |
+| React | Pass | Time limit exceeded, final file passes |
+| Zipper | Pass | File unchanged |
+| Two bucket | Pass | File unchanged |
+| **Passed within deadline** | **6/7** | **1/7** |
+
+Claude Code’s React file passed all tests after the process timed out. Counting that file alone would raise its total to **2/7**. Excluding both the Prism and React pairs leaves five pairs with completed requests, scoring 5/5 for PatchFinch and 1/5 for Claude Code. The five unchanged files coincided with nominally successful CLI exits. That makes this a useful observation about this gateway’s compatibility and a poor estimate of general client quality.
+
+PatchFinch received six HTTP 200 and twelve HTTP 503 responses. Claude Code received twenty-five HTTP 200 and twenty HTTP 503 responses. Median elapsed times were 77.43 and 69.17 seconds respectively, including jobs that returned without edits. There is no evidence here for a general latency advantage. Do not pool these tasks with the primary seven.
+
+[All fourteen records](../results/crossover.json) · [Registered procedure](../studies/plan.md#alternating-second-suite)
