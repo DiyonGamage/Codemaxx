@@ -84,6 +84,8 @@ def prepare(directory, files, deltas, bugs):
         p = directory / name
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(data)
+        if name == TARGET:
+            p.chmod(0o755)
     for key in bugs:
         subprocess.run(
             ["git", "apply", "-R", "--whitespace=nowarn"],
