@@ -160,3 +160,21 @@ In both matched pairs the first proposal failed one public check and the second 
 This shows why retaining a regressing partial answer can be useful. It does **not** show that forcing a split improves performance. These cases were designed to make partial edits interact. The ordinary joint arm solved all three, used fresh replies and ran later under different gateway conditions. Use a joint edit when it fits. The earlier unforced [live study](#did-live-answers-complement-each-other) had no extra solves from combination.
 
 [Matched replay and response hashes](../results/migrations.json) · [Independent joint arms](../results/migrations-joint.json) · [Reproduction](../studies/README.md#coupled-migration-stress-test)
+
+## Can the installed command repair a larger library and replay it?
+
+I installed the wheel in a clean Python 3.11 environment and tested five [hand-selected Click regressions](../studies/click_cases.py). Each task started from the parent of the upstream fix. The harness knew which file to edit. It selected the regions itself. One public example and three external test methods covered a narrow slice of behavior. I checked that the original failed the public example and the upstream fix passed both suites. The full Click test suite was outside the scope of this smoke test.
+
+| Upstream change | Label returning the candidate | Result after offline replay |
+|---|---|---|
+| [Indexed terminal colors](https://github.com/pallets/click/commit/07c909f23f0f83b5ca137c167b9a134d66201f67) | GLM | Verified and reproduced |
+| [Abbreviations in help](https://github.com/pallets/click/commit/f67c2bb6c2f055c1c7a57cd46c3697fc26a7742e) | Claude Fable | Verified and reproduced |
+| [Help option order](https://github.com/pallets/click/commit/047adef258fc25566163ffc3efd14effc0ef7352) | Gemini Neon | Verified and reproduced |
+| [Sentinel identity](https://github.com/pallets/click/commit/f58ca3e81424a35626c8a475eb59ab95589008ce) | Gemini Neon | Verified and reproduced |
+| [Environment variable error hint](https://github.com/pallets/click/commit/c53d3732b98c764932e146c007146ad402acb229) | GLM | Two syntax failures, no installation |
+
+**Four of five** repairs passed both suites twice and installed byte for byte on independent replay. The first two used fallback labels following gateway errors. The failure on the error hint occurred despite ranking the intended method first. The harness caught both invalid proposals before executing them. The runs used the installed package from `132bf51`, the [recorded limits](../studies/plan.md#installed-cli-on-click-regressions) and bearer-authenticated Chat Completions.
+
+The new syntax diagnostic in `5d519f7` includes the Python version, line, column and a bounded excerpt when available. The separate follow-up on the failed case passed immediately using Gemini Neon. Because the first reply parsed, the new diagnostic was never used. This follow-up does not change the original 4/5 or demonstrate a benefit from the diagnostic.
+
+[Original five records](../results/click.json) · [Single follow-up](../results/click-followup.json)

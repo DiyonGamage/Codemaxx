@@ -253,6 +253,23 @@ def gate_replay():
     print("External acceptance  11/14 installs   2 public false positives rejected")
 
 
+def click_repairs():
+    rows = read("click")
+    check(len(rows), 5, "Click cases")
+    check(sum(r["replayed"] for r in rows), 4, "reproduced Click cases")
+    for r in rows:
+        check(r["status"] == "verified", r["replayed"], "Click acceptance")
+    missed = next(r for r in rows if not r["replayed"])
+    check(sum(e["event"] == "syntax" for e in missed["events"]), 2, "Click syntax errors")
+    later = read("click-followup")
+    check(
+        (later["task"], later["attempts"], later["replayed"]),
+        (missed["task"], 1, True),
+        "Click diagnostic",
+    )
+    print("Click   4/5 installed and replayed   one follow-up reported separately")
+
+
 def main():
     format_study(
         ["formats"], {"whole": (6, 7, 8011), "region": (7, 7, 4370), "search": (7, 7, 5498)}
@@ -266,6 +283,7 @@ def main():
     node_pairs()
     migrations()
     gate_replay()
+    click_repairs()
 
 
 if __name__ == "__main__":

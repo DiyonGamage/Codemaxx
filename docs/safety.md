@@ -4,7 +4,7 @@ PatchFinch executes tests on generated code. Use a disposable worker with no sen
 
 ## What leaves the machine
 
-Only `fix` uses an inference service. It sends a task, selected source regions, read-only excerpts, recent failure evidence and any priorities to the HTTPS API root you configure. Resuming a run can send the restored patch as part of the source. The default Chat Completions route appends `/chat/completions`. The Messages route appends `/messages`. Both use a bearer credential from `OPENAI_API_KEY` and reject HTTP redirects. Verify the host and its policies before sharing code.
+Only `fix` uses an inference service. It sends a task, selected source regions, read-only excerpts, recent failure evidence and any priorities to the HTTPS API root you configure. After a syntax error the next prompt can contain a short excerpt of the rejected line. A fallback model can receive that feedback. Resuming a run can send the restored patch as part of the source. The default Chat Completions route appends `/chat/completions`. The Messages route appends `/messages`. Both use a bearer credential from `OPENAI_API_KEY` and reject HTTP redirects. Verify the host and its policies before sharing code.
 
 An omitted file may still influence or appear in failure output. For example, a test can print a configuration file. The harness removes recognizable credentials from diagnostics and rejects some sensitive text and paths. These are heuristics. They cannot identify every secret. Remove sensitive data from the entire test project, avoid secrets in commands and use a dedicated limited key. Never commit a key or paste one into a command argument. Rotate a key after accidental disclosure.
 
