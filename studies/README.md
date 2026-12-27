@@ -146,3 +146,5 @@ PYTHONPATH=. python3 studies/migrations.py --output ../study/migrations
 ```
 
 The second command uses the three model labels listed in [the experiment plan](plan.md#coupled-migrations-with-identical-responses) and your configured provider. The control replays available replies without additional calls. Its elapsed time excludes inference, so the timings are incomparable.
+
+For the separate one-turn joint reference, run `PYTHONPATH=. python3 studies/migrations.py --joint --output ../study/migrations-joint`. This sends new requests. It does not use the replay control.

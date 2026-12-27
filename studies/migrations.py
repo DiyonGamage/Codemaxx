@@ -125,7 +125,7 @@ def summarize(r):
     )
 
 
-def run(case, preflight):
+def run(case, preflight, joint=False):
     with tempfile.TemporaryDirectory() as td:
         path = Path(td)
         root = path / "app"
@@ -155,11 +155,11 @@ def run(case, preflight):
             "Migrate writer.encode and reader.decode together. Keep their signatures. "
             "Readers only need to support the new format. Do not mutate inputs. " + case.spec
         )
-        options = Options(steps=2, by_file=True, probes=8, context=12000)
+        options = Options(steps=1 if joint else 2, by_file=not joint, probes=8, context=12000)
         client = Client(
             os.environ["OPENAI_BASE_URL"],
             "gemini-4-neon",
-            512,
+            1024 if joint else 512,
             3,
             100,
             fallbacks=("glm-5.4", "claude-fable-5.2"),
@@ -211,6 +211,7 @@ def run(case, preflight):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--preflight", action="store_true")
+    ap.add_argument("--joint", action="store_true", help="One answer with both modules editable")
     ap.add_argument("--output", type=Path)
     args = ap.parse_args()
     if not args.preflight:
@@ -226,7 +227,7 @@ def main():
         if dest.exists():
             continue
         print("start", case.name, flush=True)
-        row = run(case, False)
+        row = run(case, False, args.joint)
         dest.write_text(json.dumps(row, indent=2) + "\n")
         print(
             case.name,
