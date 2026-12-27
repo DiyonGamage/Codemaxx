@@ -206,8 +206,7 @@ def ranked_functions(path, text, task, feedback, mode, calls=frozenset()):
         "file",
     }
     title = task.lower()
-    terms = keywords | calls
-
+    sentences = [words(part) for part in re.split(r"[.!?]\s+|\n", task)]
     locations = [int(n) for n in re.findall(re.escape(path) + r'(?:", line |:)(\d+)', feedback)]
     out = []
 
@@ -219,7 +218,7 @@ def ranked_functions(path, text, task, feedback, mode, calls=frozenset()):
                 continue
             name = parent + node.name
             start, end = node.lineno - 1, node.end_lineno
-            symbols = words(name) - COMMON
+            symbols = words(node.name) - COMMON
             score = 8 * len(keywords & symbols) + 4 * len(errorwords & symbols)
             if re.search(r"(?<!\w)" + re.escape(node.name.lower()) + r"(?!\w)", title):
                 score += 50
@@ -230,13 +229,26 @@ def ranked_functions(path, text, task, feedback, mode, calls=frozenset()):
                 owner = parent[:-1].lower()
                 related = owner in keywords or owner in calls
                 if related:
-                    score += 14
+                    score += 28
+                    # Scope natural language cues to the clause about this class.
+                    # A request to hash one object should not boost every hash method.
+                    clause = set().union(*(s for s in sentences if owner in s)) or keywords
+                    parameters = {a.arg.lower() for a in (*node.args.args, *node.args.kwonlyargs)}
+                    score += 12 * min(2, len((parameters - {"self", "cls"}) & clause))
                     if method == "__init__" and owner in calls:
                         score += 23
-                    if DUNDER.get(method, set()) & terms:
-                        score += 38
-                    if words(method) & keywords:
+                    hints = DUNDER.get(method, set())
+                    if hints & clause:
+                        score += 40
+                    elif hints & calls:
+                        score += 10
+                    if words(method) & clause:
                         score += 12
+                    if any(
+                        w.endswith("ing") and (w[:-3] in symbols or w[:-3] + "e" in symbols)
+                        for w in clause
+                    ):
+                        score += 14
 
             if any(start < line <= end for line in locations):
                 score += 90
