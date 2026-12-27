@@ -1,0 +1,588 @@
+[
+  {
+    "task": "alphametics",
+    "tests": 10,
+    "withheld": 3,
+    "changed": false,
+    "public": false,
+    "full": false,
+    "sha256": "2d83880e39e4383aa668bbd1b939a4de53be82c66aa2f54c2dba631bb2ea4d0a",
+    "order": 2,
+    "arm": "claude",
+    "model": "claude-fable-5.2",
+    "stop": "success",
+    "seconds": 53.5,
+    "turns": 2,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 5179,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 9654,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 9654,
+        "tools": 3
+      }
+    ],
+    "denials": 0
+  },
+  {
+    "task": "alphametics",
+    "tests": 10,
+    "withheld": 3,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "969daa089ef31f0ccdcc4bb31a52c1a3fb9758b29b028354f3af80ff9ab04e96",
+    "order": 2,
+    "arm": "finch",
+    "model": "claude-fable-5.2",
+    "stop": "success",
+    "turns": 1,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 7904,
+        "seconds": 15.21
+      },
+      {
+        "status": 200,
+        "bytes": 7904,
+        "seconds": 45.836,
+        "chars": 2474,
+        "truncated": false
+      }
+    ],
+    "verifications": 3,
+    "source": "model",
+    "seconds": 77.43
+  },
+  {
+    "task": "bank-account",
+    "tests": 16,
+    "withheld": 5,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "0c869d4586106e14c62c99dd65fa2927f4918bb505691eba360aadae068d3350",
+    "order": 3,
+    "arm": "claude",
+    "model": "claude-fable-5.2",
+    "stop": "success",
+    "seconds": 68.1,
+    "turns": 5,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 7947,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 7947,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 12044,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 14543,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 17202,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 19246,
+        "tools": 3
+      }
+    ],
+    "denials": 1
+  },
+  {
+    "task": "bank-account",
+    "tests": 16,
+    "withheld": 5,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "93dc112f14123b590d5bafb9db8243b52ce0a85e5bdb41cd8158128286b7a3c6",
+    "order": 3,
+    "arm": "finch",
+    "model": "claude-fable-5.2",
+    "stop": "success",
+    "turns": 1,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 10916,
+        "seconds": 5.015,
+        "chars": 1389,
+        "truncated": false
+      }
+    ],
+    "verifications": 3,
+    "source": "model",
+    "seconds": 5.85
+  },
+  {
+    "task": "prism",
+    "tests": 14,
+    "withheld": 4,
+    "changed": false,
+    "public": false,
+    "full": false,
+    "sha256": "9a673640d1c52a46be97cb2faee326ba1181829d66f0c6d5143e8e03183646a2",
+    "order": 0,
+    "arm": "claude",
+    "model": "claude-fable-5.2",
+    "stop": "success",
+    "seconds": 66.36,
+    "turns": 2,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 6262,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 6262,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 22050,
+        "tools": 3
+      }
+    ],
+    "denials": 0
+  },
+  {
+    "task": "prism",
+    "tests": 14,
+    "withheld": 4,
+    "changed": false,
+    "public": false,
+    "full": false,
+    "sha256": "9a673640d1c52a46be97cb2faee326ba1181829d66f0c6d5143e8e03183646a2",
+    "order": 0,
+    "arm": "finch",
+    "model": "claude-fable-5.2",
+    "stop": "unavailable",
+    "turns": 1,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 20642,
+        "seconds": 15.315
+      },
+      {
+        "status": 503,
+        "bytes": 20642,
+        "seconds": 16.144
+      },
+      {
+        "status": 503,
+        "bytes": 20642,
+        "seconds": 1.169
+      },
+      {
+        "status": 503,
+        "bytes": 20642,
+        "seconds": 90.897
+      }
+    ],
+    "verifications": 1,
+    "source": "baseline",
+    "seconds": 169.56
+  },
+  {
+    "task": "react",
+    "tests": 14,
+    "withheld": 4,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "b6c705fb44fa043ee735cdb6eee5b7de584b766caed6eb02d4db3951a2a88140",
+    "order": 4,
+    "arm": "claude",
+    "model": "claude-fable-5.2",
+    "stop": "timeout",
+    "seconds": 420.2,
+    "turns": null,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 5226,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 11877,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 11877,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 11877,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 11877,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 11877,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 16924,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 17532,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 23248,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 23248,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 23248,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 25538,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 25538,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 29151,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 34874,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 35870,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 36281,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 36281,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 36281,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 36281,
+        "tools": 3
+      }
+    ],
+    "denials": null
+  },
+  {
+    "task": "react",
+    "tests": 14,
+    "withheld": 4,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "a461f09778fcfab80b237731ec0bff0f99bb397176990f71149c06bf180dd114",
+    "order": 4,
+    "arm": "finch",
+    "model": "claude-fable-5.2",
+    "stop": "success",
+    "turns": 1,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 10758,
+        "seconds": 0.346
+      },
+      {
+        "status": 503,
+        "bytes": 10758,
+        "seconds": 15.658
+      },
+      {
+        "status": 200,
+        "bytes": 10758,
+        "seconds": 33.408,
+        "chars": 2106,
+        "truncated": false
+      }
+    ],
+    "verifications": 3,
+    "source": "model",
+    "seconds": 81.98
+  },
+  {
+    "task": "two-bucket",
+    "tests": 11,
+    "withheld": 3,
+    "changed": false,
+    "public": false,
+    "full": false,
+    "sha256": "6ed45b4d895c2e1ff15732719df5c832f1b67a610b069f71c1c0c8c528da1dd4",
+    "order": 6,
+    "arm": "claude",
+    "model": "claude-fable-5.2",
+    "stop": "success",
+    "seconds": 128.43,
+    "turns": 3,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 7965,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 7965,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 10361,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 10361,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 10361,
+        "tools": 3
+      }
+    ],
+    "denials": 0
+  },
+  {
+    "task": "two-bucket",
+    "tests": 11,
+    "withheld": 3,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "653e6b1408c7c3c25a9c6097fb534d53cd008f4087bf2c243e95c7f9354dc1f8",
+    "order": 6,
+    "arm": "finch",
+    "model": "claude-fable-5.2",
+    "stop": "success",
+    "turns": 1,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 8961,
+        "seconds": 54.214,
+        "chars": 2203,
+        "truncated": false
+      }
+    ],
+    "verifications": 3,
+    "source": "model",
+    "seconds": 55.44
+  },
+  {
+    "task": "word-search",
+    "tests": 24,
+    "withheld": 8,
+    "changed": false,
+    "public": false,
+    "full": false,
+    "sha256": "2c57e6458344b273ffc7e9e4d07726cc1c09c3ab215dab92a60f40b4b8947a7b",
+    "order": 1,
+    "arm": "claude",
+    "model": "claude-fable-5.2",
+    "stop": "success",
+    "seconds": 95.78,
+    "turns": 2,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 5028,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 5028,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 5028,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 14901,
+        "tools": 3
+      }
+    ],
+    "denials": 0
+  },
+  {
+    "task": "word-search",
+    "tests": 24,
+    "withheld": 8,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "d7d112404482680af69668023fd38e7cce4400ebf54fbf9b67e6cb794f278366",
+    "order": 1,
+    "arm": "finch",
+    "model": "claude-fable-5.2",
+    "stop": "success",
+    "turns": 1,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 13576,
+        "seconds": 0.579
+      },
+      {
+        "status": 503,
+        "bytes": 13576,
+        "seconds": 0.593
+      },
+      {
+        "status": 200,
+        "bytes": 13576,
+        "seconds": 17.901,
+        "chars": 1567,
+        "truncated": false
+      }
+    ],
+    "verifications": 3,
+    "source": "model",
+    "seconds": 53.64
+  },
+  {
+    "task": "zipper",
+    "tests": 14,
+    "withheld": 4,
+    "changed": false,
+    "public": false,
+    "full": false,
+    "sha256": "66276107d448f53a12509da6f503280e0dca4a6bbd9d690a774fb0972a55f926",
+    "order": 5,
+    "arm": "claude",
+    "model": "claude-fable-5.2",
+    "stop": "success",
+    "seconds": 69.17,
+    "turns": 3,
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 5900,
+        "tools": 3
+      },
+      {
+        "status": 503,
+        "bytes": 14184,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 14184,
+        "tools": 3
+      },
+      {
+        "status": 200,
+        "bytes": 18065,
+        "tools": 3
+      }
+    ],
+    "denials": 1
+  },
+  {
+    "task": "zipper",
+    "tests": 14,
+    "withheld": 4,
+    "changed": true,
+    "public": true,
+    "full": true,
+    "sha256": "52a1500250cab373c46edb6c3b982e50dfadbeb7aa68ab38be35298d5ddc6137",
+    "order": 5,
+    "arm": "finch",
+    "model": "claude-fable-5.2",
+    "stop": "success",
+    "turns": 1,
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 13064,
+        "seconds": 0.46
+      },
+      {
+        "status": 503,
+        "bytes": 13064,
+        "seconds": 15.406
+      },
+      {
+        "status": 503,
+        "bytes": 13064,
+        "seconds": 0.608
+      },
+      {
+        "status": 200,
+        "bytes": 13064,
+        "seconds": 23.271,
+        "chars": 1412,
+        "truncated": false
+      }
+    ],
+    "verifications": 3,
+    "source": "model",
+    "seconds": 86.21
+  }
+]

@@ -1,0 +1,1094 @@
+[
+  {
+    "task": [
+      "bucket",
+      "slice",
+      "exception"
+    ],
+    "inputs": [
+      {
+        "model": "glm-5.4",
+        "cap": 640,
+        "seconds": 63.52,
+        "requests": [
+          {
+            "status": 200,
+            "bytes": 9289,
+            "seconds": 63.518,
+            "chars": 1818,
+            "truncated": false
+          }
+        ],
+        "received": true,
+        "regions": [
+          "one",
+          "only",
+          "peekable.__getitem__",
+          "bucket.__init__",
+          "peekable._get_slice",
+          "peekable.__init__",
+          "bucket.__contains__",
+          "peekable.peek"
+        ],
+        "prompt_sha256": "3e80e57372b24216a6cdf82d5b6013d51d87563be4353eda6dc6ff0e1f8165fb",
+        "patch_state": "9a3eac740043129fda06cf35e9056bb99c73c0ebd3edded87d3b2b78942fe959"
+      },
+      {
+        "model": "gemini-4-neon",
+        "cap": 640,
+        "seconds": 188.82,
+        "requests": [
+          {
+            "status": 503,
+            "bytes": 9295,
+            "seconds": 0.888
+          },
+          {
+            "status": 503,
+            "bytes": 9295,
+            "seconds": 0.787
+          },
+          {
+            "status": 503,
+            "bytes": 9295,
+            "seconds": 90.831
+          },
+          {
+            "status": 200,
+            "bytes": 9295,
+            "seconds": 63.298,
+            "chars": 2118,
+            "truncated": false
+          }
+        ],
+        "received": true,
+        "regions": [
+          "one",
+          "only",
+          "peekable.__getitem__",
+          "bucket.__init__",
+          "peekable._get_slice",
+          "peekable.__init__",
+          "bucket.__contains__",
+          "peekable.peek"
+        ],
+        "prompt_sha256": "fbbaec205162ecdc4ea79cf7859673a41881d89978d881d9e38e0bdf83664bf9",
+        "patch_state": "c4fa06355f6c4625e79d78f697c3cefbd7fdb497436a9686bbaa6c887bc02f9e"
+      }
+    ],
+    "arms": {
+      "whole": {
+        "verified": true,
+        "source": "donor-0",
+        "upstream": false,
+        "success": false,
+        "failed": [
+          "OneTests.test_too_long_does_not_evaluate_repr",
+          "OnlyTests.test_too_long_does_not_evaluate_repr"
+        ],
+        "probes": 0,
+        "checks": 3,
+        "state": "9a3eac740043129fda06cf35e9056bb99c73c0ebd3edded87d3b2b78942fe959",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "0e8e6679794fb55ea70d2cbc9e5e4efdfb51e875a686f72c893e6d8eb8b22d04",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 0.442
+          },
+          {
+            "event": "check",
+            "kind": "donor-0",
+            "state": "9a3eac740043129fda06cf35e9056bb99c73c0ebd3edded87d3b2b78942fe959",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.643
+          },
+          {
+            "event": "check",
+            "kind": "confirm",
+            "state": "9a3eac740043129fda06cf35e9056bb99c73c0ebd3edded87d3b2b78942fe959",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.448
+          }
+        ]
+      },
+      "search": {
+        "verified": true,
+        "source": "donor-0",
+        "upstream": false,
+        "success": false,
+        "failed": [
+          "OneTests.test_too_long_does_not_evaluate_repr",
+          "OnlyTests.test_too_long_does_not_evaluate_repr"
+        ],
+        "probes": 0,
+        "checks": 3,
+        "state": "9a3eac740043129fda06cf35e9056bb99c73c0ebd3edded87d3b2b78942fe959",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "0e8e6679794fb55ea70d2cbc9e5e4efdfb51e875a686f72c893e6d8eb8b22d04",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 0.288
+          },
+          {
+            "event": "check",
+            "kind": "donor-0",
+            "state": "9a3eac740043129fda06cf35e9056bb99c73c0ebd3edded87d3b2b78942fe959",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.225
+          },
+          {
+            "event": "check",
+            "kind": "confirm",
+            "state": "9a3eac740043129fda06cf35e9056bb99c73c0ebd3edded87d3b2b78942fe959",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.173
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": [
+      "chunk",
+      "range",
+      "bucket"
+    ],
+    "inputs": [
+      {
+        "model": "glm-5.4",
+        "cap": 640,
+        "seconds": 34.03,
+        "requests": [
+          {
+            "status": 200,
+            "bytes": 9474,
+            "seconds": 34.034,
+            "chars": 1838,
+            "truncated": false
+          }
+        ],
+        "received": true,
+        "regions": [
+          "chunked_even",
+          "numeric_range.__eq__",
+          "numeric_range.__hash__",
+          "bucket.__init__",
+          "numeric_range.__init__",
+          "bucket.__iter__",
+          "numeric_range.__iter__",
+          "numeric_range._index_near"
+        ],
+        "prompt_sha256": "debb0d8fc1e557f087207a955309b077f2fb142a9828c4d3a9d37a4c5185762d",
+        "patch_state": "aba61f430f42b14bf661db0e16da68ed41166264ced050f5005e288a6718595e"
+      },
+      {
+        "model": "gemini-4-neon",
+        "cap": 640,
+        "seconds": 50.71,
+        "requests": [
+          {
+            "status": 503,
+            "bytes": 9480,
+            "seconds": 0.177
+          },
+          {
+            "status": 200,
+            "bytes": 9480,
+            "seconds": 35.532,
+            "chars": 2162,
+            "truncated": false
+          }
+        ],
+        "received": true,
+        "regions": [
+          "chunked_even",
+          "numeric_range.__eq__",
+          "numeric_range.__hash__",
+          "bucket.__init__",
+          "numeric_range.__init__",
+          "bucket.__iter__",
+          "numeric_range.__iter__",
+          "numeric_range._index_near"
+        ],
+        "prompt_sha256": "c8dd93d7acdb5a87383f67f947115ab0d7c14e28e3c1f9532eb5000ce47ed1cc",
+        "patch_state": "aba61f430f42b14bf661db0e16da68ed41166264ced050f5005e288a6718595e"
+      }
+    ],
+    "arms": {
+      "whole": {
+        "verified": true,
+        "source": "donor-0",
+        "upstream": true,
+        "success": true,
+        "failed": [],
+        "probes": 0,
+        "checks": 3,
+        "state": "aba61f430f42b14bf661db0e16da68ed41166264ced050f5005e288a6718595e",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "b144c585ca2e99ac786b144d97e5879e7ef3a9d2065b983e615306b8e8200afb",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 1.831
+          },
+          {
+            "event": "check",
+            "kind": "donor-0",
+            "state": "aba61f430f42b14bf661db0e16da68ed41166264ced050f5005e288a6718595e",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.917
+          },
+          {
+            "event": "check",
+            "kind": "confirm",
+            "state": "aba61f430f42b14bf661db0e16da68ed41166264ced050f5005e288a6718595e",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.761
+          }
+        ]
+      },
+      "search": {
+        "verified": true,
+        "source": "donor-0",
+        "upstream": true,
+        "success": true,
+        "failed": [],
+        "probes": 0,
+        "checks": 3,
+        "state": "aba61f430f42b14bf661db0e16da68ed41166264ced050f5005e288a6718595e",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "b144c585ca2e99ac786b144d97e5879e7ef3a9d2065b983e615306b8e8200afb",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 0.336
+          },
+          {
+            "event": "check",
+            "kind": "donor-0",
+            "state": "aba61f430f42b14bf661db0e16da68ed41166264ced050f5005e288a6718595e",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.326
+          },
+          {
+            "event": "check",
+            "kind": "confirm",
+            "state": "aba61f430f42b14bf661db0e16da68ed41166264ced050f5005e288a6718595e",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.46
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": [
+      "count",
+      "seek",
+      "chunk"
+    ],
+    "inputs": [
+      {
+        "model": "gemini-4-neon",
+        "cap": 640,
+        "seconds": 82.75,
+        "requests": [
+          {
+            "status": 503,
+            "bytes": 8415,
+            "seconds": 0.767
+          },
+          {
+            "status": 200,
+            "bytes": 8415,
+            "seconds": 66.975,
+            "chars": 2039,
+            "truncated": false
+          }
+        ],
+        "received": true,
+        "regions": [
+          "chunked_even",
+          "seekable.relative_seek",
+          "constrained_batches",
+          "seekable.seek",
+          "numeric_range.count",
+          "seekable.__init__",
+          "seekable.__next__",
+          "seekable.__iter__"
+        ],
+        "prompt_sha256": "d637b9b5191ae6066b4737066bbd9030f4a5bfe382bedfd331a15f922641a283",
+        "patch_state": "ee82fd0922067541e7fb2a5db82b6c06998592c71d27870992167280a0bea201"
+      },
+      {
+        "model": "glm-5.4",
+        "cap": 640,
+        "seconds": 137.08,
+        "requests": [
+          {
+            "status": 503,
+            "bytes": 8409,
+            "seconds": 0.545
+          },
+          {
+            "status": 503,
+            "bytes": 8409,
+            "seconds": 0.555
+          },
+          {
+            "status": 503,
+            "bytes": 8409,
+            "seconds": 0.22
+          },
+          {
+            "status": 503,
+            "bytes": 8409,
+            "seconds": 90.753
+          }
+        ],
+        "received": false,
+        "regions": [
+          "chunked_even",
+          "seekable.relative_seek",
+          "constrained_batches",
+          "seekable.seek",
+          "numeric_range.count",
+          "seekable.__init__",
+          "seekable.__next__",
+          "seekable.__iter__"
+        ],
+        "prompt_sha256": "4e24229d3a3188f81635217291415627575d8a1f8845a364a79c5b7508266ff8"
+      }
+    ],
+    "arms": {
+      "whole": {
+        "verified": true,
+        "source": "donor-0",
+        "upstream": true,
+        "success": true,
+        "failed": [],
+        "probes": 0,
+        "checks": 3,
+        "state": "ee82fd0922067541e7fb2a5db82b6c06998592c71d27870992167280a0bea201",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "d93de4fa597077ffd3da5c16457b58854903fef79f25352836d5704cb45e6179",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 0.279
+          },
+          {
+            "event": "check",
+            "kind": "donor-0",
+            "state": "ee82fd0922067541e7fb2a5db82b6c06998592c71d27870992167280a0bea201",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.377
+          },
+          {
+            "event": "check",
+            "kind": "confirm",
+            "state": "ee82fd0922067541e7fb2a5db82b6c06998592c71d27870992167280a0bea201",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.271
+          }
+        ]
+      },
+      "search": {
+        "verified": true,
+        "source": "donor-0",
+        "upstream": true,
+        "success": true,
+        "failed": [],
+        "probes": 0,
+        "checks": 3,
+        "state": "ee82fd0922067541e7fb2a5db82b6c06998592c71d27870992167280a0bea201",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "d93de4fa597077ffd3da5c16457b58854903fef79f25352836d5704cb45e6179",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 0.401
+          },
+          {
+            "event": "check",
+            "kind": "donor-0",
+            "state": "ee82fd0922067541e7fb2a5db82b6c06998592c71d27870992167280a0bea201",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.274
+          },
+          {
+            "event": "check",
+            "kind": "confirm",
+            "state": "ee82fd0922067541e7fb2a5db82b6c06998592c71d27870992167280a0bea201",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.239
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": [
+      "exception",
+      "count",
+      "seek"
+    ],
+    "inputs": [
+      {
+        "model": "glm-5.4",
+        "cap": 640,
+        "seconds": 229.9,
+        "requests": [
+          {
+            "status": 503,
+            "bytes": 9246,
+            "seconds": 91.188
+          },
+          {
+            "status": 503,
+            "bytes": 9246,
+            "seconds": 0.71
+          },
+          {
+            "status": 0,
+            "bytes": 9246,
+            "seconds": 120.003
+          }
+        ],
+        "received": false,
+        "regions": [
+          "one",
+          "seekable.relative_seek",
+          "constrained_batches",
+          "seekable.seek",
+          "only",
+          "numeric_range.count",
+          "seekable.__init__",
+          "seekable.peek"
+        ],
+        "prompt_sha256": "64776997a73ee424f059661ba28ac5470cd3711b04866cee1876b261b158be25"
+      },
+      {
+        "model": "gemini-4-neon",
+        "cap": 640,
+        "seconds": 155.39,
+        "requests": [
+          {
+            "status": 503,
+            "bytes": 9252,
+            "seconds": 0.434
+          },
+          {
+            "status": 503,
+            "bytes": 9252,
+            "seconds": 90.235
+          },
+          {
+            "status": 503,
+            "bytes": 9252,
+            "seconds": 15.919
+          },
+          {
+            "status": 503,
+            "bytes": 9252,
+            "seconds": 15.796
+          }
+        ],
+        "received": false,
+        "regions": [
+          "one",
+          "seekable.relative_seek",
+          "constrained_batches",
+          "seekable.seek",
+          "only",
+          "numeric_range.count",
+          "seekable.__init__",
+          "seekable.peek"
+        ],
+        "prompt_sha256": "813e2d493fad361df5140418205aad8e0f9b9b7ee6006f244138652ffe179fd1"
+      }
+    ],
+    "arms": {
+      "whole": {
+        "verified": false,
+        "source": "baseline",
+        "upstream": false,
+        "success": false,
+        "failed": [
+          "ConstrainedBatchesTests.test_nonpositive_max_count",
+          "OneTests.test_falsy_custom_exception",
+          "OneTests.test_too_long_does_not_evaluate_repr",
+          "OnlyTests.test_falsy_custom_exception",
+          "OnlyTests.test_too_long_does_not_evaluate_repr",
+          "SeekableTest.test_relative_seek_past_end"
+        ],
+        "probes": 0,
+        "checks": 1,
+        "state": "b2cd6344fbe67ea4d8fa904a17260e2de4617e021e711ff157f87cd0fc9fd93b",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "b2cd6344fbe67ea4d8fa904a17260e2de4617e021e711ff157f87cd0fc9fd93b",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 1.663
+          }
+        ]
+      },
+      "search": {
+        "verified": false,
+        "source": "baseline",
+        "upstream": false,
+        "success": false,
+        "failed": [
+          "ConstrainedBatchesTests.test_nonpositive_max_count",
+          "OneTests.test_falsy_custom_exception",
+          "OneTests.test_too_long_does_not_evaluate_repr",
+          "OnlyTests.test_falsy_custom_exception",
+          "OnlyTests.test_too_long_does_not_evaluate_repr",
+          "SeekableTest.test_relative_seek_past_end"
+        ],
+        "probes": 0,
+        "checks": 1,
+        "state": "b2cd6344fbe67ea4d8fa904a17260e2de4617e021e711ff157f87cd0fc9fd93b",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "b2cd6344fbe67ea4d8fa904a17260e2de4617e021e711ff157f87cd0fc9fd93b",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 2.134
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": [
+      "range",
+      "bucket",
+      "slice"
+    ],
+    "inputs": [
+      {
+        "model": "gemini-4-neon",
+        "cap": 640,
+        "seconds": 300.01,
+        "requests": [
+          {
+            "status": 503,
+            "bytes": 8187,
+            "seconds": 90.643
+          },
+          {
+            "status": 503,
+            "bytes": 8187,
+            "seconds": 90.312
+          },
+          {
+            "status": 503,
+            "bytes": 8187,
+            "seconds": 90.277
+          },
+          {
+            "status": 0,
+            "bytes": 8187,
+            "seconds": 19.773
+          }
+        ],
+        "received": false,
+        "regions": [
+          "numeric_range.__eq__",
+          "numeric_range.__hash__",
+          "peekable.__getitem__",
+          "bucket.__init__",
+          "peekable._get_slice",
+          "numeric_range.__init__",
+          "peekable.__init__",
+          "numeric_range._before_stop"
+        ],
+        "prompt_sha256": "06d3e7063f605ea8f716b658fb2dd9492fd46a3c598b0f6ac12a71c5177f93fc"
+      },
+      {
+        "model": "glm-5.4",
+        "cap": 640,
+        "seconds": 120.0,
+        "requests": [
+          {
+            "status": 0,
+            "bytes": 8181,
+            "seconds": 120.003
+          }
+        ],
+        "received": false,
+        "regions": [
+          "numeric_range.__eq__",
+          "numeric_range.__hash__",
+          "peekable.__getitem__",
+          "bucket.__init__",
+          "peekable._get_slice",
+          "numeric_range.__init__",
+          "peekable.__init__",
+          "numeric_range._before_stop"
+        ],
+        "prompt_sha256": "192b8974d251a229f0f4a9307f634a47618cfdf1ead7c071498762ba542f9442"
+      }
+    ],
+    "arms": {
+      "whole": {
+        "verified": false,
+        "source": "baseline",
+        "upstream": false,
+        "success": false,
+        "failed": [
+          "BucketTests.test_falsey_validator_is_honoured",
+          "NumericRangeTests.test_eq_above_maxsize",
+          "NumericRangeTests.test_hash_above_maxsize",
+          "PeekableTests.test_slicing_negative_step_omitted_stop",
+          "PeekableTests.test_slicing_negative_step_omitted_stop_read_bound"
+        ],
+        "probes": 0,
+        "checks": 1,
+        "state": "f0f5126a35de1280a52e27a8a0f40d66da65c563eaae47e6e14707389e1bf859",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "f0f5126a35de1280a52e27a8a0f40d66da65c563eaae47e6e14707389e1bf859",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 0.385
+          }
+        ]
+      },
+      "search": {
+        "verified": false,
+        "source": "baseline",
+        "upstream": false,
+        "success": false,
+        "failed": [
+          "BucketTests.test_falsey_validator_is_honoured",
+          "NumericRangeTests.test_eq_above_maxsize",
+          "NumericRangeTests.test_hash_above_maxsize",
+          "PeekableTests.test_slicing_negative_step_omitted_stop",
+          "PeekableTests.test_slicing_negative_step_omitted_stop_read_bound"
+        ],
+        "probes": 0,
+        "checks": 1,
+        "state": "f0f5126a35de1280a52e27a8a0f40d66da65c563eaae47e6e14707389e1bf859",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "f0f5126a35de1280a52e27a8a0f40d66da65c563eaae47e6e14707389e1bf859",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 0.271
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": [
+      "seek",
+      "chunk",
+      "range"
+    ],
+    "inputs": [
+      {
+        "model": "gemini-4-neon",
+        "cap": 640,
+        "seconds": 76.93,
+        "requests": [
+          {
+            "status": 503,
+            "bytes": 8896,
+            "seconds": 15.337
+          },
+          {
+            "status": 503,
+            "bytes": 8896,
+            "seconds": 0.196
+          },
+          {
+            "status": 503,
+            "bytes": 8896,
+            "seconds": 1.101
+          },
+          {
+            "status": 503,
+            "bytes": 8896,
+            "seconds": 15.291
+          }
+        ],
+        "received": false,
+        "regions": [
+          "chunked_even",
+          "numeric_range.__eq__",
+          "seekable.relative_seek",
+          "seekable.seek",
+          "numeric_range.__hash__",
+          "numeric_range.__init__",
+          "seekable.__init__",
+          "seekable.__next__"
+        ],
+        "prompt_sha256": "b50eb0364c9373f34261e3105a385c7c4f50e82f0f246372eb9967eb3cf6adb8"
+      },
+      {
+        "model": "glm-5.4",
+        "cap": 640,
+        "seconds": 140.5,
+        "requests": [
+          {
+            "status": 503,
+            "bytes": 8890,
+            "seconds": 90.953
+          },
+          {
+            "status": 503,
+            "bytes": 8890,
+            "seconds": 0.612
+          },
+          {
+            "status": 503,
+            "bytes": 8890,
+            "seconds": 0.76
+          },
+          {
+            "status": 503,
+            "bytes": 8890,
+            "seconds": 15.167
+          }
+        ],
+        "received": false,
+        "regions": [
+          "chunked_even",
+          "numeric_range.__eq__",
+          "seekable.relative_seek",
+          "seekable.seek",
+          "numeric_range.__hash__",
+          "numeric_range.__init__",
+          "seekable.__init__",
+          "seekable.__next__"
+        ],
+        "prompt_sha256": "eb6975d79623acfd380e3947abfc4119cf2edea32034c737c126762558d1b13d"
+      }
+    ],
+    "arms": {
+      "whole": {
+        "verified": false,
+        "source": "baseline",
+        "upstream": false,
+        "success": false,
+        "failed": [
+          "ChunkedEvenTests.test_negative_chunk_size",
+          "ChunkedEvenTests.test_zero_chunk_size",
+          "NumericRangeTests.test_eq_above_maxsize",
+          "NumericRangeTests.test_hash_above_maxsize",
+          "SeekableTest.test_relative_seek_past_end"
+        ],
+        "probes": 0,
+        "checks": 1,
+        "state": "c86c63b3fde7d3f4405f901923d0b60d61e7e6ba687886c60de16af34bda0364",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "c86c63b3fde7d3f4405f901923d0b60d61e7e6ba687886c60de16af34bda0364",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 0.326
+          }
+        ]
+      },
+      "search": {
+        "verified": false,
+        "source": "baseline",
+        "upstream": false,
+        "success": false,
+        "failed": [
+          "ChunkedEvenTests.test_negative_chunk_size",
+          "ChunkedEvenTests.test_zero_chunk_size",
+          "NumericRangeTests.test_eq_above_maxsize",
+          "NumericRangeTests.test_hash_above_maxsize",
+          "SeekableTest.test_relative_seek_past_end"
+        ],
+        "probes": 0,
+        "checks": 1,
+        "state": "c86c63b3fde7d3f4405f901923d0b60d61e7e6ba687886c60de16af34bda0364",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "c86c63b3fde7d3f4405f901923d0b60d61e7e6ba687886c60de16af34bda0364",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 0.224
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": [
+      "slice",
+      "exception",
+      "count"
+    ],
+    "inputs": [
+      {
+        "model": "gemini-4-neon",
+        "cap": 640,
+        "seconds": 57.91,
+        "requests": [
+          {
+            "status": 200,
+            "bytes": 10387,
+            "seconds": 57.906,
+            "chars": 2702,
+            "truncated": false
+          }
+        ],
+        "received": true,
+        "regions": [
+          "one",
+          "constrained_batches",
+          "only",
+          "peekable.__getitem__",
+          "numeric_range.count",
+          "peekable._get_slice",
+          "peekable.__init__",
+          "peekable.peek"
+        ],
+        "prompt_sha256": "0ff060930acc8d807be80c818390a0643b6240bef64e27ef8f63b08e201903ac",
+        "patch_state": "e8baf2fc8f897ad41c05a76d08f02e005fd90a45cf2b00375768443a1b926188"
+      },
+      {
+        "model": "glm-5.4",
+        "cap": 640,
+        "seconds": 76.07,
+        "requests": [
+          {
+            "status": 200,
+            "bytes": 10381,
+            "seconds": 76.073,
+            "chars": 2474,
+            "truncated": false
+          }
+        ],
+        "received": true,
+        "regions": [
+          "one",
+          "constrained_batches",
+          "only",
+          "peekable.__getitem__",
+          "numeric_range.count",
+          "peekable._get_slice",
+          "peekable.__init__",
+          "peekable.peek"
+        ],
+        "prompt_sha256": "e76fd2cf664672676a4d3e0f6cbdfc3796c705c33f1c0a04cd2589bee3314de4",
+        "patch_state": "cae14fceb38fe589ca74cb6df34f0e3c53dab9c5b8fcd2872332db3b9fc08c02"
+      }
+    ],
+    "arms": {
+      "whole": {
+        "verified": true,
+        "source": "donor-0",
+        "upstream": false,
+        "success": false,
+        "failed": [
+          "OneTests.test_too_long_does_not_evaluate_repr",
+          "OnlyTests.test_too_long_does_not_evaluate_repr"
+        ],
+        "probes": 0,
+        "checks": 3,
+        "state": "e8baf2fc8f897ad41c05a76d08f02e005fd90a45cf2b00375768443a1b926188",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "c809a08008c70b936f454c9dfd79963a96be87ee490ee882a1425dfc81d17450",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 0.403
+          },
+          {
+            "event": "check",
+            "kind": "donor-0",
+            "state": "e8baf2fc8f897ad41c05a76d08f02e005fd90a45cf2b00375768443a1b926188",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.283
+          },
+          {
+            "event": "check",
+            "kind": "confirm",
+            "state": "e8baf2fc8f897ad41c05a76d08f02e005fd90a45cf2b00375768443a1b926188",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.323
+          }
+        ]
+      },
+      "search": {
+        "verified": true,
+        "source": "donor-0",
+        "upstream": false,
+        "success": false,
+        "failed": [
+          "OneTests.test_too_long_does_not_evaluate_repr",
+          "OnlyTests.test_too_long_does_not_evaluate_repr"
+        ],
+        "probes": 0,
+        "checks": 3,
+        "state": "e8baf2fc8f897ad41c05a76d08f02e005fd90a45cf2b00375768443a1b926188",
+        "events": [
+          {
+            "event": "check",
+            "kind": "baseline",
+            "state": "c809a08008c70b936f454c9dfd79963a96be87ee490ee882a1425dfc81d17450",
+            "passed": false,
+            "failures": 3,
+            "exits": [
+              1
+            ],
+            "seconds": 0.276
+          },
+          {
+            "event": "check",
+            "kind": "donor-0",
+            "state": "e8baf2fc8f897ad41c05a76d08f02e005fd90a45cf2b00375768443a1b926188",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.333
+          },
+          {
+            "event": "check",
+            "kind": "confirm",
+            "state": "e8baf2fc8f897ad41c05a76d08f02e005fd90a45cf2b00375768443a1b926188",
+            "passed": true,
+            "failures": 0,
+            "exits": [
+              0
+            ],
+            "seconds": 0.177
+          }
+        ]
+      }
+    }
+  }
+]
