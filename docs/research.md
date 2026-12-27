@@ -53,3 +53,17 @@ Each link points to the source revision sampled. The last column describes a pos
 4. How well does a coding client work when the provider is overloaded? Report API failures, wall time and completed comparisons separately. A queue rejection says nothing about reasoning ability.
 
 The project uses independent implementations of the ideas above. Third-party benchmarks are fetched separately at pinned revisions. Their own licenses apply.
+
+## What the CI files actually did
+
+I took the first workflow named `ci`, `test`, `tests`, `checks`, `ci-all`, `ci-pr`, `continuous-integration` or `test-and-build` from each sampled repository that had one. The [20 matching files](../results/workflows.jsonl) include the path and Git revision for replication. After dropping full-line comments I searched the YAML text for the following markers.
+
+| Marker | Files out of 20 |
+|---|---:|
+| `matrix:` | 16 |
+| `permissions:` | 15 |
+| `timeout-minutes:` | 15 |
+| `workflow_dispatch` | 9 |
+| `actions/upload-artifact@` | 9 |
+
+Of 258 external `uses:` references matched by a text scan, 182 had full 40-character hexadecimal pins. References can repeat. The scan cannot tell whether a job ran or how well the CI detected failures. PatchFinch can use a read-only test matrix with bounded runtime and no model key on pull requests.

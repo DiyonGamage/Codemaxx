@@ -1,0 +1,40 @@
+# Reproduce the studies
+
+Use Linux, Python 3.11+, Git and bubblewrap with user namespaces enabled. The recorded runs used Debian 13 with `/usr/bin/python3` 3.13 for isolated checks. Run from the root of this repository. Put data and generated code in a separate scratch directory.
+
+```sh
+mkdir -p ../study
+git clone https://github.com/DiyonGamage/LFRX.git ../study/lfrx
+git -C ../study/lfrx checkout --detach d162d0724943b45367e8408f336f6f712a14fb60
+git clone https://github.com/exercism/python.git ../study/exercises
+git -C ../study/exercises checkout --detach 21db81a6072fafbf9986f10a8abd6c64613cbff8
+git clone https://github.com/more-itertools/more-itertools.git ../study/iters
+python3 studies/exercises.py ../study/exercises
+python3 studies/iterators.py ../study/iters ../study/isolation.jsonl
+```
+
+The first Python command checks the visible and full suites against the reference implementations and the unfinished starters. The second prepares every combination of seven upstream fixes in more-itertools at `dee080e`. It reverses only the implementation changes, then runs 105 tests from the eight affected unittest classes. Each JSON row includes failing test names, with repetitions for subtests. A matching row means each toggled defect caused at least one failure in its corresponding test class and no other class failed. This is a controlled diagnostic of independent errors. No model is involved. You may see Git warnings about executable bits in the temporary fixture.
+
+## Live studies
+
+These commands spend provider quota. Set `OPENAI_BASE_URL` to a trusted HTTPS API ending in `/v1`. Provide `OPENAI_API_KEY` through a private environment variable. The models in the examples are provider labels used during the study. Substituting another model produces a different experiment. Use fresh output directories when rerunning. Outputs already present are skipped.
+
+```sh
+python3 studies/formats.py ../study/lfrx ../study/formats.jsonl glm-5.4 gemini-4-neon
+python3 studies/regions.py ../study/iters ../study/regions.jsonl gemini-4-neon
+```
+
+The format study embeds each LFRX exercise between unrelated helpers. Each model has one answer per format with a 768-token requested output cap. Each edited file is checked against two public and eight withheld tests. Success also requires preserving the supplied surrounding text. The model gets the issue and source. The runner executes the tests. The exact search format is a simplified prompt experiment, with none of Aider’s matching heuristics or retry machinery.
+
+The region study supplies the same known affected functions to each arm. One prompt requests full functions. The other requests only executable bodies and lets the host retain signatures and docstrings. It measures editing after perfect localization. Both arms use the same 105 checks. The preservation check compares parsed arguments and docstrings. Transport failures are recorded separately. Outputs are measured in characters because provider token accounting can include undisclosed context.
+
+## Claude Code arm
+
+Read the [comparison plan](plan.md). Set `CLAUDE_BIN` to the path of the standalone Claude Code 2.1.358 Linux executable. The same provider must expose Anthropic Messages with bearer authentication. The runner uses an offline namespace with an isolated home. A host-side relay forwards only Messages requests for the specified model. Only the relay sees the credential. The benchmark directory is disposable. Run untrusted code on a dedicated worker.
+
+```sh
+python3 studies/exercises.py ../study/exercises --arm claude \
+  --model claude-fable-5.2 --output ../study/claude
+```
+
+The relay sets a user agent, supplies authentication, enforces a request ceiling and forwards the client’s native payload. It does not translate or answer model requests. Local output includes candidate source and may need review before sharing. Results only apply to these tasks and the endpoint at the time of the trial.
