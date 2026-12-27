@@ -57,3 +57,16 @@ Claude Code’s React file passed all tests after the process timed out. Countin
 PatchFinch received six HTTP 200 and twelve HTTP 503 responses. Claude Code received twenty-five HTTP 200 and twenty HTTP 503 responses. Median elapsed times were 77.43 and 69.17 seconds respectively, including jobs that returned without edits. There is no evidence here for a general latency advantage. Do not pool these tasks with the primary seven.
 
 [All fourteen records](../results/crossover.json) · [Registered procedure](../studies/plan.md#alternating-second-suite)
+
+## Did the final replay check catch the false positives?
+
+After implementing separate gate suites, I [reconstructed](../studies/gate_replay.py) the 14 original answer files by their recorded SHA-256 hashes. I ran each through the new offline replay command's verification and installation path in disposable projects. The first run used only the public checks. The second added the withheld methods as an external gate. This is a retrospective test of the verifier. The original client scores stay fixed.
+
+| Stored answers | Public checks would install | With external gate |
+|---|---:|---:|
+| PatchFinch | 7/7 | 6/7 |
+| Claude Code | 6/7 | 5/7 |
+
+Both POV files passed the public checks but failed the gate. Claude Code’s POV process had already timed out in the primary run. Its SGF file failed the public checks. All eleven fully correct files installed byte for byte. Both rejected POV files left their working trees unchanged. These outcomes show that the gate enforced this particular split correctly. It cannot identify behavior absent from the tests.
+
+[Replay records and original answer hashes](../results/gate-replay.json)

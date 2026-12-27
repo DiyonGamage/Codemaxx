@@ -148,3 +148,18 @@ PYTHONPATH=. python3 studies/migrations.py --output ../study/migrations
 The second command uses the three model labels listed in [the experiment plan](plan.md#coupled-migrations-with-identical-responses) and your configured provider. The control replays available replies without additional calls. Its elapsed time excludes inference, so the timings are incomparable.
 
 For the separate one-turn joint reference, run `PYTHONPATH=. python3 studies/migrations.py --joint --output ../study/migrations-joint`. This sends new requests. It does not use the replay control.
+
+## Replay original answer files
+
+Keep both original output directories from the primary client benchmark. Run `PYTHONPATH=. python3 studies/gate_replay.py ../study/exercises ../study/finch ../study/claude ../study/gate-replay.json` on those directories. The runner checks each saved source file against its hash, splits out the originally withheld test methods and tries both public-only and gated installations in fresh workspaces. The public [results](../results/gate-replay.json) include the hashes and outcomes. Raw generated sources are excluded. New provider calls will produce different answers.
+
+## Installed CLI and Click
+
+Use the Click clone from the history study. Install the wheel into a fresh virtual environment and activate it. Run the preflight before spending provider quota.
+
+```sh
+python3 studies/click_cases.py ../study/lookup-click --preflight
+python3 studies/click_cases.py ../study/lookup-click --output ../study/click
+```
+
+The second command invokes the installed `patchfinch` executable, checks that `fix` leaves source alone and invokes `replay --apply` on verified results. The [plan](plan.md#installed-cli-on-click-regressions) lists the hosted labels, limits and scope. Each exercise uses a parent source tree, one public method and a separate three-method suite. Only the preflight uses upstream fixed bytes.

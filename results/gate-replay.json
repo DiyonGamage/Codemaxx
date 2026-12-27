@@ -1,0 +1,100 @@
+[
+  {
+    "task": "dominoes",
+    "arm": "finch",
+    "sha256": "1914e010c863cb47fa518c992009f180858b422d1e2db73df67cc2e981b692b5",
+    "public": "installed",
+    "gated": "installed"
+  },
+  {
+    "task": "satellite",
+    "arm": "finch",
+    "sha256": "019288ee9cc05915177a15f650cb0bde74f4f6372cc6f2be1db5c05d0a5f819a",
+    "public": "installed",
+    "gated": "installed"
+  },
+  {
+    "task": "book-store",
+    "arm": "finch",
+    "sha256": "77840580fd03ef7c145400fa472b10fdbefaf8d0387d87d5d527a1cf2cb0366b",
+    "public": "installed",
+    "gated": "installed"
+  },
+  {
+    "task": "sgf-parsing",
+    "arm": "finch",
+    "sha256": "542a9e42264d8c34a72b375e57b76ea815560bec8a038a4437ca9c13d3bfe467",
+    "public": "installed",
+    "gated": "installed"
+  },
+  {
+    "task": "paasio",
+    "arm": "finch",
+    "sha256": "c3c2ee38cc0d1b94317fde2a433c5fe0cf9b5d204e9d48e4f3246e3ba211b40a",
+    "public": "installed",
+    "gated": "installed"
+  },
+  {
+    "task": "rest-api",
+    "arm": "finch",
+    "sha256": "58b360cb728d272854a6c594af56392859077766566c4ea949c6d2fe861a92d6",
+    "public": "installed",
+    "gated": "installed"
+  },
+  {
+    "task": "pov",
+    "arm": "finch",
+    "sha256": "e476e023805d782ad7c7e8dd11eb2a712352628e0aa041fd6cf8fd80073ff03e",
+    "public": "installed",
+    "gated": "gate rejected"
+  },
+  {
+    "task": "dominoes",
+    "arm": "claude",
+    "sha256": "b057c11941430c27af22cc114ed5b022fc3b718d5ea551794b593dffdd08a0e0",
+    "public": "installed",
+    "gated": "installed"
+  },
+  {
+    "task": "satellite",
+    "arm": "claude",
+    "sha256": "291bfcdbbd4fb01caa941265dd135a8dc20e693b755058040b6b18a68dac074a",
+    "public": "installed",
+    "gated": "installed"
+  },
+  {
+    "task": "book-store",
+    "arm": "claude",
+    "sha256": "96e490b8c74325ff4e66f4f6df7c8b35fb759a1bd0e12c11b1938536bdc68bbc",
+    "public": "installed",
+    "gated": "installed"
+  },
+  {
+    "task": "sgf-parsing",
+    "arm": "claude",
+    "sha256": "0573ee8e87cec21e0d6c7dca4f3eb7f5cd76e210585b2d18b66b9fd42201fa10",
+    "public": "public rejected",
+    "gated": "public rejected"
+  },
+  {
+    "task": "paasio",
+    "arm": "claude",
+    "sha256": "9ce54cd829d627af1071881582282f43d4a91dc832690b6d03c761367b017ef5",
+    "public": "installed",
+    "gated": "installed"
+  },
+  {
+    "task": "rest-api",
+    "arm": "claude",
+    "sha256": "90046f3d2af20b79af9158a0e89f859e4203f1e90a2170ea66abf9a48d26c186",
+    "public": "installed",
+    "gated": "installed"
+  },
+  {
+    "task": "pov",
+    "arm": "claude",
+    "sha256": "39c2d8e270f6bbbec26ef65845144ef2c62e7ab3ca7193a365f0d4f5ebebab58",
+    "public": "installed",
+    "gated": "gate rejected"
+  }
+]

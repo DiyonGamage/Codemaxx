@@ -198,6 +198,61 @@ def node_pairs():
     print("Node joint and file-scoped turns  4/6 each   3/3 matched")
 
 
+def migrations():
+    rows = read("migrations")
+    check(len(rows), 3, "migration cases")
+    check(sum(r["separate"] is not None for r in rows), 2, "matched replies")
+    for row in rows:
+        live = row["search"]
+        other = row["separate"]
+        if other is None:
+            check(live["status"], "unavailable", "missing migration replies")
+            continue
+        check(
+            (live["status"], live["source"], live["probes"]),
+            ("verified", "combine", 1),
+            "combined result",
+        )
+        check((len(row["replies"]), other["status"]), (2, "exhausted"), "paired result")
+
+        def states(arm):
+            return [
+                (e["state"], e["failures"])
+                for e in arm["events"]
+                if e.get("kind") == "model" and e["event"] == "check"
+            ]
+
+        check(states(other), states(live), "same candidates")
+        check([n for _, n in states(live)], [1, 2], "individual failure counts")
+        check(
+            [e["kind"] for e in live["events"][-5:]],
+            ["combine", "confirm", "gate-baseline", "gate", "gate-confirm"],
+            "external verification",
+        )
+    check(
+        [r["search"]["status"] for r in read("migrations-joint")],
+        ["verified"] * 3,
+        "joint reference",
+    )
+    print("Coupled migrations  2 matched saves   1 unavailable   3/3 joint")
+
+
+def gate_replay():
+    rows = read("gate-replay")
+    check(len(rows), 14, "primary answer replays")
+    for name in ("finch", "claude"):
+        original = {r["task"]: r for r in read(name)}
+        for r in rows:
+            if r["arm"] != name:
+                continue
+            expected = original[r["task"]]
+            check(r["sha256"], expected["sha256"], "answer identity")
+            check(r["public"] == "installed", expected["public"], "public result")
+            check(r["gated"] == "installed", expected["full"], "gate result")
+    check(sum(r["gated"] == "gate rejected" for r in rows), 2, "rejected false positives")
+    print("External acceptance  11/14 installs   2 public false positives rejected")
+
+
 def main():
     format_study(
         ["formats"], {"whole": (6, 7, 8011), "region": (7, 7, 4370), "search": (7, 7, 5498)}
@@ -209,6 +264,8 @@ def main():
     retrieval()
     budgets()
     node_pairs()
+    migrations()
+    gate_replay()
 
 
 if __name__ == "__main__":

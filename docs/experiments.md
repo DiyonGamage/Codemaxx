@@ -142,3 +142,21 @@ Both arms passed all three cases where both finished. On those cases the joint a
 Every public pass survived the independent gate in this small study. All eight successful runs selected a direct model proposal. The default stays joint editing. Use `--by-file` when a single file fits and several together would exceed the reply budget, or when a model repeatedly rewrites unrelated files.
 
 [All twelve outcomes, checkpoints and request sizes](../results/node.json)
+
+## Can real replies repair a coupled writer and reader?
+
+Consider a timestamp stream. The writer used to return `[10, 13, 12]`. The new format requires `[10, 3, -1]`. The writer must now encode differences, and the reader must accumulate them. The original writer and reader round-trip correctly. Replacing either one in isolation breaks that round trip.
+
+I designed [three migration tasks](../studies/migrations.py) like this. Each has two public checks and twelve external tests. One turn can edit the writer, the second the reader. The control uses the same ranking and probes but skips combination. It replays exactly the same hosted responses from memory, checking prompt equality before each replay. A separate joint arm can return both files in one fresh answer. The two-turn arm requests up to 512 tokens per answer and the joint arm up to 1,024. Both allow provider fallback. See [the plan](../studies/plan.md#coupled-migrations-with-identical-responses).
+
+| Representation | Two turns, combination enabled | Identical replies, combination disabled | Fresh joint answer |
+|---|---|---|---|
+| Run-length pairs | Pass, combined | Budget exhausted | Pass |
+| Timestamp deltas | Pass, combined | Budget exhausted | Pass |
+| UTF-8 length prefixes | Provider unavailable | No replies to replay | Pass |
+
+In both matched pairs the first proposal failed one public check and the second failed two. The host kept both as possible sources. One additional combination probe produced a candidate that passed both checks and all twelve external tests twice. Without combination the same replies produced no verified change. The timestamps case used a writer from the GLM label and a reader from the Claude Fable label. Both run-length replies used the Gemini label.
+
+This shows why retaining a regressing partial answer can be useful. It does **not** show that forcing a split improves performance. These cases were designed to make partial edits interact. The ordinary joint arm solved all three, used fresh replies and ran later under different gateway conditions. Use a joint edit when it fits. The earlier unforced [live study](#did-live-answers-complement-each-other) had no extra solves from combination.
+
+[Matched replay and response hashes](../results/migrations.json) · [Independent joint arms](../results/migrations-joint.json) · [Reproduction](../studies/README.md#coupled-migration-stress-test)

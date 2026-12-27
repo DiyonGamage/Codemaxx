@@ -1,0 +1,356 @@
+[
+  {
+    "task": "deltas",
+    "requests": [
+      {
+        "model": "gemini-4-neon",
+        "status": 200,
+        "bytes": 2231,
+        "seconds": 5.798,
+        "chars": 352,
+        "truncated": false
+      }
+    ],
+    "replies": [
+      {
+        "prompt": "9e2982e2b7fefd6285bc8e0d26a7f0c7257df114053803b9884b8e6089c5d3bc",
+        "answer": "00bc8260ed692bec63c3b3c4dce36f77992e8348c8ef7052e5513a9ffb2dd36b"
+      }
+    ],
+    "search": {
+      "status": "verified",
+      "source": "model",
+      "checks": 6,
+      "probes": 0,
+      "attempts": 1,
+      "seconds": 7.143,
+      "state": "1e25a7d7f3f27ef27b9fc0ffc6a58980649d5894bc9a0c6f557174feea2e747b",
+      "events": [
+        {
+          "event": "check",
+          "kind": "baseline",
+          "state": "151148d4b7d981d5077b092e683177ffc9d1568fb4fb3ac8f694d226a33ad0af",
+          "passed": false,
+          "failures": 1,
+          "exits": [
+            1
+          ],
+          "seconds": 0.286
+        },
+        {
+          "event": "request",
+          "attempt": 1,
+          "regions": [
+            "writer.py::<file>",
+            "reader.py::<file>"
+          ],
+          "chars": 2018
+        },
+        {
+          "event": "check",
+          "kind": "model",
+          "state": "1e25a7d7f3f27ef27b9fc0ffc6a58980649d5894bc9a0c6f557174feea2e747b",
+          "passed": true,
+          "failures": 0,
+          "exits": [
+            0
+          ],
+          "seconds": 0.146
+        },
+        {
+          "event": "check",
+          "kind": "confirm",
+          "state": "1e25a7d7f3f27ef27b9fc0ffc6a58980649d5894bc9a0c6f557174feea2e747b",
+          "passed": true,
+          "failures": 0,
+          "exits": [
+            0
+          ],
+          "seconds": 0.224
+        },
+        {
+          "event": "check",
+          "kind": "gate-baseline",
+          "state": "151148d4b7d981d5077b092e683177ffc9d1568fb4fb3ac8f694d226a33ad0af",
+          "passed": false,
+          "failures": 4,
+          "exits": [
+            1
+          ],
+          "seconds": 0.275
+        },
+        {
+          "event": "check",
+          "kind": "gate",
+          "state": "1e25a7d7f3f27ef27b9fc0ffc6a58980649d5894bc9a0c6f557174feea2e747b",
+          "passed": true,
+          "failures": 0,
+          "exits": [
+            0
+          ],
+          "seconds": 0.18
+        },
+        {
+          "event": "check",
+          "kind": "gate-confirm",
+          "state": "1e25a7d7f3f27ef27b9fc0ffc6a58980649d5894bc9a0c6f557174feea2e747b",
+          "passed": true,
+          "failures": 0,
+          "exits": [
+            0
+          ],
+          "seconds": 0.228
+        }
+      ]
+    },
+    "separate": null
+  },
+  {
+    "task": "framing",
+    "requests": [
+      {
+        "model": "gemini-4-neon",
+        "status": 503,
+        "bytes": 2211,
+        "seconds": 0.403
+      },
+      {
+        "model": "glm-5.4",
+        "status": 503,
+        "bytes": 2205,
+        "seconds": 0.459
+      },
+      {
+        "model": "claude-fable-5.2",
+        "status": 503,
+        "bytes": 2214,
+        "seconds": 0.244
+      },
+      {
+        "model": "gemini-4-neon",
+        "status": 200,
+        "bytes": 2211,
+        "seconds": 14.143,
+        "chars": 464,
+        "truncated": false
+      }
+    ],
+    "replies": [
+      {
+        "prompt": "333d8a5f84917aa2ba43b56231c4be5b49fd2d775ffcdb4f36ef6a92922a6c91",
+        "answer": "bfa6f84f9be69857c765947545e7cfbd4d0fb9097acd03072cc7e8acc8c5abdc"
+      }
+    ],
+    "search": {
+      "status": "verified",
+      "source": "model",
+      "checks": 6,
+      "probes": 0,
+      "attempts": 1,
+      "seconds": 61.626,
+      "state": "d88c8c8fedd9013390ed67e7ee1b55257c99f83c0d5b46b68dc8817c90abf11e",
+      "events": [
+        {
+          "event": "check",
+          "kind": "baseline",
+          "state": "151148d4b7d981d5077b092e683177ffc9d1568fb4fb3ac8f694d226a33ad0af",
+          "passed": false,
+          "failures": 1,
+          "exits": [
+            1
+          ],
+          "seconds": 0.117
+        },
+        {
+          "event": "request",
+          "attempt": 1,
+          "regions": [
+            "writer.py::<file>",
+            "reader.py::<file>"
+          ],
+          "chars": 1982
+        },
+        {
+          "event": "check",
+          "kind": "model",
+          "state": "d88c8c8fedd9013390ed67e7ee1b55257c99f83c0d5b46b68dc8817c90abf11e",
+          "passed": true,
+          "failures": 0,
+          "exits": [
+            0
+          ],
+          "seconds": 0.227
+        },
+        {
+          "event": "check",
+          "kind": "confirm",
+          "state": "d88c8c8fedd9013390ed67e7ee1b55257c99f83c0d5b46b68dc8817c90abf11e",
+          "passed": true,
+          "failures": 0,
+          "exits": [
+            0
+          ],
+          "seconds": 0.232
+        },
+        {
+          "event": "check",
+          "kind": "gate-baseline",
+          "state": "151148d4b7d981d5077b092e683177ffc9d1568fb4fb3ac8f694d226a33ad0af",
+          "passed": false,
+          "failures": 7,
+          "exits": [
+            1
+          ],
+          "seconds": 0.23
+        },
+        {
+          "event": "check",
+          "kind": "gate",
+          "state": "d88c8c8fedd9013390ed67e7ee1b55257c99f83c0d5b46b68dc8817c90abf11e",
+          "passed": true,
+          "failures": 0,
+          "exits": [
+            0
+          ],
+          "seconds": 0.383
+        },
+        {
+          "event": "check",
+          "kind": "gate-confirm",
+          "state": "d88c8c8fedd9013390ed67e7ee1b55257c99f83c0d5b46b68dc8817c90abf11e",
+          "passed": true,
+          "failures": 0,
+          "exits": [
+            0
+          ],
+          "seconds": 0.173
+        }
+      ]
+    },
+    "separate": null
+  },
+  {
+    "task": "runs",
+    "requests": [
+      {
+        "model": "gemini-4-neon",
+        "status": 503,
+        "bytes": 2211,
+        "seconds": 15.26
+      },
+      {
+        "model": "glm-5.4",
+        "status": 503,
+        "bytes": 2205,
+        "seconds": 15.206
+      },
+      {
+        "model": "claude-fable-5.2",
+        "status": 503,
+        "bytes": 2214,
+        "seconds": 0.895
+      },
+      {
+        "model": "gemini-4-neon",
+        "status": 200,
+        "bytes": 2211,
+        "seconds": 10.23,
+        "chars": 354,
+        "truncated": false
+      }
+    ],
+    "replies": [
+      {
+        "prompt": "48aadca94d29cdd6699356f3e9f56bbeecf7436f16f0592d67eeaacfc51399d3",
+        "answer": "edd1e8bfbab7338202924e5c092a7c19267b262d889718e0e6c7a38a88ce0b2d"
+      }
+    ],
+    "search": {
+      "status": "verified",
+      "source": "model",
+      "checks": 6,
+      "probes": 0,
+      "attempts": 1,
+      "seconds": 88.035,
+      "state": "f8ab7e45f6cd12d60d5801a0bf7eeb750fbc1f91635ea75fe91920569dd55961",
+      "events": [
+        {
+          "event": "check",
+          "kind": "baseline",
+          "state": "151148d4b7d981d5077b092e683177ffc9d1568fb4fb3ac8f694d226a33ad0af",
+          "passed": false,
+          "failures": 1,
+          "exits": [
+            1
+          ],
+          "seconds": 0.45
+        },
+        {
+          "event": "request",
+          "attempt": 1,
+          "regions": [
+            "writer.py::<file>",
+            "reader.py::<file>"
+          ],
+          "chars": 1997
+        },
+        {
+          "event": "check",
+          "kind": "model",
+          "state": "f8ab7e45f6cd12d60d5801a0bf7eeb750fbc1f91635ea75fe91920569dd55961",
+          "passed": true,
+          "failures": 0,
+          "exits": [
+            0
+          ],
+          "seconds": 0.119
+        },
+        {
+          "event": "check",
+          "kind": "confirm",
+          "state": "f8ab7e45f6cd12d60d5801a0bf7eeb750fbc1f91635ea75fe91920569dd55961",
+          "passed": true,
+          "failures": 0,
+          "exits": [
+            0
+          ],
+          "seconds": 0.218
+        },
+        {
+          "event": "check",
+          "kind": "gate-baseline",
+          "state": "151148d4b7d981d5077b092e683177ffc9d1568fb4fb3ac8f694d226a33ad0af",
+          "passed": false,
+          "failures": 6,
+          "exits": [
+            1
+          ],
+          "seconds": 0.18
+        },
+        {
+          "event": "check",
+          "kind": "gate",
+          "state": "f8ab7e45f6cd12d60d5801a0bf7eeb750fbc1f91635ea75fe91920569dd55961",
+          "passed": true,
+          "failures": 0,
+          "exits": [
+            0
+          ],
+          "seconds": 0.238
+        },
+        {
+          "event": "check",
+          "kind": "gate-confirm",
+          "state": "f8ab7e45f6cd12d60d5801a0bf7eeb750fbc1f91635ea75fe91920569dd55961",
+          "passed": true,
+          "failures": 0,
+          "exits": [
+            0
+          ],
+          "seconds": 0.17
+        }
+      ]
+    },
+    "separate": null
+  }
+]
