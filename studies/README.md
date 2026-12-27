@@ -135,3 +135,14 @@ PYTHONPATH=. python3 studies/history.py ../study ../study/ranks.jsonl
 ## Patch reconstruction stress test
 
 Run `PYTHONPATH=. python3 studies/roundtrip.py` with Git available. The seeded test generates 10,000 pairs of changes to independent files and checks that applying extracted line edits recovers the intended bytes of the UTF-8 text in either merge order. It then exercises 144 saved patch reconstructions, including new files, spaces and Unicode in paths, missing final newlines, BOMs and CRLF. All cases passed in the development environment. These checks exercise data handling without testing a model.
+
+## Coupled migration stress test
+
+Three Python writer/reader pairs have a working round trip and an outdated serialized representation. The preflight checks each starter, a deliberately incomplete writer-only solution and the complete reference. The live run makes at most two proposal turns per task. It removes variable unittest timing lines from the feedback before prompting in both arms. A control can reuse each exact reply only when its input strings match. Model text stays in memory. The records include hashes and request histories.
+
+```sh
+PYTHONPATH=. python3 studies/migrations.py --preflight
+PYTHONPATH=. python3 studies/migrations.py --output ../study/migrations
+```
+
+The second command uses the three model labels listed in [the experiment plan](plan.md#coupled-migrations-with-identical-responses) and your configured provider. The control replays available replies without additional calls. Its elapsed time excludes inference, so the timings are incomparable.
