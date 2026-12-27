@@ -1,0 +1,24 @@
+{"model": "glm-5.4", "task": "ranges", "mode": "whole", "stop": "stop", "errors": [503], "seconds": 26.43, "chars": 990, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "gemini-4-neon", "task": "ranges", "mode": "search", "stop": "stop", "errors": [503], "seconds": 21.08, "chars": 765, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "glm-5.4", "task": "ranges", "mode": "search", "stop": "stop", "errors": [], "seconds": 23.19, "chars": 734, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "gemini-4-neon", "task": "ranges", "mode": "region", "stop": "stop", "errors": [], "seconds": 13.08, "chars": 525, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "glm-5.4", "task": "ranges", "mode": "region", "stop": "stop", "errors": [], "seconds": 24.95, "chars": 508, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "gemini-4-neon", "task": "ranges", "mode": "whole", "stop": "stop", "errors": [503], "seconds": 20.42, "chars": 972, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "glm-5.4", "task": "slug", "mode": "search", "stop": "unavailable", "errors": [503, 503, 404], "seconds": 42.76, "chars": 0, "parsed": false, "preserved": false, "tests": "unparsed", "success": false}
+{"model": "gemini-4-neon", "task": "slug", "mode": "region", "stop": "stop", "errors": [], "seconds": 18.02, "chars": 112, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "glm-5.4", "task": "slug", "mode": "region", "stop": "unavailable", "errors": [503, 503, 404], "seconds": 58.81, "chars": 0, "parsed": false, "preserved": false, "tests": "unparsed", "success": false}
+{"model": "gemini-4-neon", "task": "slug", "mode": "whole", "stop": "unavailable", "errors": [503, 503, 404], "seconds": 44.18, "chars": 0, "parsed": false, "preserved": false, "tests": "unparsed", "success": false}
+{"model": "glm-5.4", "task": "slug", "mode": "whole", "stop": "stop", "errors": [], "seconds": 25.8, "chars": 587, "parsed": true, "preserved": false, "tests": "fail", "success": false}
+{"model": "gemini-4-neon", "task": "slug", "mode": "search", "stop": "stop", "errors": [], "seconds": 18.91, "chars": 471, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "glm-5.4", "task": "ledger", "mode": "region", "stop": "unavailable", "errors": [503, 503, 404], "seconds": 28.07, "chars": 0, "parsed": false, "preserved": false, "tests": "unparsed", "success": false}
+{"model": "gemini-4-neon", "task": "ledger", "mode": "whole", "stop": "stop", "errors": [], "seconds": 20.7, "chars": 1025, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "glm-5.4", "task": "ledger", "mode": "whole", "stop": "stop", "errors": [503], "seconds": 44.72, "chars": 1001, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "gemini-4-neon", "task": "ledger", "mode": "search", "stop": "stop", "errors": [503], "seconds": 31.39, "chars": 792, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "glm-5.4", "task": "ledger", "mode": "search", "stop": "stop", "errors": [503], "seconds": 38.05, "chars": 800, "parsed": false, "preserved": false, "tests": "unparsed", "success": false}
+{"model": "gemini-4-neon", "task": "ledger", "mode": "region", "stop": "unavailable", "errors": [503, 503, 404], "seconds": 43.01, "chars": 0, "parsed": false, "preserved": false, "tests": "unparsed", "success": false}
+{"model": "glm-5.4", "task": "versions", "mode": "whole", "stop": "stop", "errors": [], "seconds": 15.73, "chars": 1757, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "gemini-4-neon", "task": "versions", "mode": "search", "stop": "stop", "errors": [503], "seconds": 30.63, "chars": 1179, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "glm-5.4", "task": "versions", "mode": "search", "stop": "stop", "errors": [], "seconds": 13.27, "chars": 1188, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "gemini-4-neon", "task": "versions", "mode": "region", "stop": "stop", "errors": [], "seconds": 15.99, "chars": 1068, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "glm-5.4", "task": "versions", "mode": "region", "stop": "stop", "errors": [], "seconds": 20.36, "chars": 1155, "parsed": true, "preserved": true, "tests": "pass", "success": true}
+{"model": "gemini-4-neon", "task": "versions", "mode": "whole", "stop": "stop", "errors": [], "seconds": 24.81, "chars": 1634, "parsed": true, "preserved": true, "tests": "pass", "success": true}
