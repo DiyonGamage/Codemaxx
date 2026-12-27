@@ -90,3 +90,20 @@ The [paired proposal study](../studies/donors.py) asked two hosted models to fix
 This study found no measurable advantage for recombination. The 966 controlled passes above demonstrate that the implementation can merge independent edits when suitable inputs exist. They cannot predict how often two generated patches supply those inputs.
 
 [All trials, both selectors and provider failures](../results/donors.json)
+
+## Can a short title locate a likely file?
+
+I froze the [file ranker](../patchfinch/locate.py) at `d2b4e79` and used [the prespecified selection](../studies/plan.md#local-file-suggestions) to find single-file changes in three repositories. Only Python files under `src` were eligible. For each change the input was a short commit title and the *parent* tree. No diff or post-change source was used for retrieval. The reference method sorts by the number of identifier matches. PatchFinch weights uncommon words with BM25 and gives extra weight to declarations and filenames.
+
+| Project | Files per search | Queries | Raw first | PatchFinch first | Raw top 3 | PatchFinch top 3 |
+|---|---:|---:|---:|---:|---:|---:|
+| [Click](https://github.com/pallets/click/tree/fb0a8e1a6283e5267478120a6cc0a01909fff3b0) | 16–17 | 50 | 24 | 31 | 38 | 41 |
+| [Flask](https://github.com/pallets/flask/tree/49943b5a94413a530761350f04e896f76e8d620e) | 22–24 | 36 | 10 | 14 | 16 | 20 |
+| [pytest](https://github.com/pytest-dev/pytest/tree/b252dc21da10c669486b2ace7b052a6b049b7e4b) | 80–81 | 50 | 20 | 33 | 31 | 40 |
+| **Total** | | **136** | **54** | **78** | **85** | **101** |
+
+PatchFinch placed the changed file first in **57.4%** of queries, compared with **39.7%** for raw counts. It gained 37 first-place matches and lost 13. Both methods missed the top spot for 45 queries. Asking for three suggestions raised PatchFinch coverage to **74.3%**. No model requests were needed.
+
+These are related commits in just three projects. A commit title can name the function more precisely than an issue description. Filtering to implementation modules in a known source directory makes this easier than searching the whole checkout. The file actually changed is a useful proxy, and other suggestions may also be relevant. This measures file selection, without measuring code generation. The local command leaves the choice of what to share to the user.
+
+[All 136 ranks](../results/history.jsonl) · [Selection and scoring](../studies/history.py)

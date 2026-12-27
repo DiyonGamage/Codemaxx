@@ -116,3 +116,16 @@ PYTHONPATH=. python3 studies/node_pairs.py --preflight
 ```
 
 Remove `--preflight` to run the Python study at revision `2ff57c2`. For the Node study, replace `--preflight` with `--model "$OPENAI_MODEL" --output ../study/node`. The reference programs only run during preflight.
+
+## Local retrieval from Git history
+
+No provider access is required. The driver reads Git objects and never executes source from the three projects. Each clone needs the 800 most recent commits at the given tip and their parents. Use complete histories when the tips have moved.
+
+```sh
+git clone --no-checkout https://github.com/pallets/click.git ../study/lookup-click
+git clone --no-checkout https://github.com/pallets/flask.git ../study/lookup-flask
+git clone --no-checkout https://github.com/pytest-dev/pytest.git ../study/lookup-pytest
+PYTHONPATH=. python3 studies/history.py ../study ../study/ranks.jsonl
+```
+
+[The pinned tips](history.py) and [selection rules](plan.md#local-file-suggestions) define the cases. The runner considers eligible Python sources under `src`, tokenizes the parent versions and stores the target file and ranks. It writes no source or commit messages to the output.
