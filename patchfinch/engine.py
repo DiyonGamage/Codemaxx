@@ -8,7 +8,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from .checks import Deadline, Verdict, identity
+from .checks import Deadline, Gate, Verdict, identity
 from .client import TransportError
 from .context import SYSTEM, BadReply, Edit, decode, materialize, prompt
 from .workspace import FinchError, clean
@@ -151,6 +151,11 @@ class Search:
     def test(self, state, source):
         self.remaining()
         result = self.verify(state)
+        self.record_check(state, source, result)
+        self.remaining()
+        return result
+
+    def record_check(self, state, source, result):
         self.checks += 1
         self.log(
             "check",
@@ -161,8 +166,6 @@ class Search:
             exits=list(result.exits),
             seconds=result.duration,
         )
-        self.remaining()
-        return result
 
     def attempt(self, state, source, *, extra=False):
         self.remaining()
@@ -276,7 +279,11 @@ class Search:
             note += "\nFailures did not decrease. Reconsider the cause or a different region."
         return note.strip()
 
-    def run(self):
+    def gate_record(self, kind, verdict):
+        state = self.base if kind == "gate-baseline" else self.confirmed.state
+        self.record_check(state, kind, verdict)
+
+    def run(self, gate: Gate | None = None):
         start = time.monotonic()
         status = "exhausted"
         reason = "No confirmed repair within the proposal budget."
@@ -299,6 +306,12 @@ class Search:
                         "verified",
                         "All checks passed twice on the same changed source.",
                     )
+                    if gate:
+                        if gate.evaluate(self.confirmed.state, self.gate_record):
+                            reason = "Public checks and the separate gate suite each passed twice."
+                        else:
+                            status = "rejected"
+                            reason = "The separate gate suite rejected the patch. Review the diff."
                     break
                 feedback = note + "\n" + self.best().verdict.feedback
         except Deadline as exc:

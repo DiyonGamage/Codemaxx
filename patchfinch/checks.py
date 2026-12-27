@@ -15,7 +15,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from .workspace import FinchError, Project, clean, digest
+from .workspace import File, FinchError, Project, clean, digest
 
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 FAILED = (
@@ -23,7 +23,9 @@ FAILED = (
     re.compile(r"^(?:FAILED|ERROR)\s+(\S+::[^\n]+?)(?: - |$)"),
     re.compile(r"^\s*(?:not ok \d+ - |✗ |× |FAIL\s+)([^\n]+)"),
 )
-NO_TESTS = re.compile(r"(?im)^(?:Ran 0 tests? in |no tests ran\b|no test files found\b|# tests 0$)")
+NO_TESTS = re.compile(
+    r"(?im)^(?:Ran 0 tests? in |no tests ran\b|no test files found\b|(?:#|ℹ) tests 0$)"
+)
 
 
 class Deadline(FinchError):
@@ -213,7 +215,7 @@ def test_count(output):
     counts = re.findall(r"(?m)^Ran (\d+) tests? in ", output)
     if counts:
         return sum(map(int, counts))
-    tap = re.findall(r"(?m)^# tests (\d+)\s*$", output)
+    tap = re.findall(r"(?m)^(?:#|ℹ) tests (\d+)\s*$", output)
     if tap:
         return sum(map(int, tap))
     return None
@@ -229,6 +231,7 @@ class Verifier:
         self.timeout = timeout
         self.deadline = deadline
         self.minimum = {}
+        self.fixture = None
 
     def __call__(self, state):
         start = time.monotonic()
@@ -239,6 +242,10 @@ class Verifier:
             with tempfile.TemporaryDirectory(prefix="finch-check-") as td:
                 work = Path(td) / "project"
                 self.project.stage(state, work)
+                if self.fixture:
+                    name, data = self.fixture
+                    with (work / name).open("xb") as f:
+                        f.write(data)
                 left = self.deadline - time.monotonic()
                 if left <= 0:
                     raise Deadline("Task deadline reached")
@@ -254,6 +261,8 @@ class Verifier:
                 if not status and expected and (count or 0) < expected:
                     ids.add(f"{i}:test-count")
                     out += f"\nExpected at least {expected} checks, observed {count or 0}."
+                if self.fixture and not count:
+                    ids.add(f"{i}:no-count")
                 failed.update(ids)
                 if ids:
                     messages.append(f"Check {i} exited {status}\n{diagnostic(out)}")
@@ -263,3 +272,41 @@ class Verifier:
             tuple(exits),
             round(time.monotonic() - start, 3),
         )
+
+
+class Gate(Verifier):
+    """A separate suite unavailable to the repair loop, even as failure feedback."""
+
+    def __init__(self, project: Project, path: Path, **kwargs):
+        path = path.resolve(strict=True)
+        if path.is_relative_to(project.root):
+            raise FinchError("Keep the gate suite outside the project directory")
+        name = "_patchfinch_gate" + path.suffix
+        if path.suffix == ".py":
+            runtime = f'"{Path(sys.executable).as_posix()}"' if kwargs.get("trust") else "python3"
+            command = runtime + " -m unittest -q _patchfinch_gate"
+        elif path.suffix in (".js", ".cjs", ".mjs"):
+            command = "node --test --test-reporter=tap " + name
+        else:
+            raise FinchError("Use a unittest .py or node:test .js, .cjs or .mjs gate")
+        if (
+            name.casefold() in {n.casefold() for n in project.files}
+            or (project.base / name).exists()
+        ):
+            raise FinchError("Project conflicts with reserved gate filename " + name)
+        data = File.read(path.parent, path.name).raw
+        super().__init__(project, [command], **kwargs)
+        self.fixture = name, data
+        self.signature = {"suite": digest(data), "type": path.suffix}
+
+    def evaluate(self, state, record):
+        for label, version in (
+            ("gate-baseline", self.project.original),
+            ("gate", state),
+            ("gate-confirm", state),
+        ):
+            verdict = self(version)
+            record(label, verdict)
+            if label != "gate-baseline" and not verdict.passed:
+                return False
+        return True

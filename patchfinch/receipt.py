@@ -9,11 +9,13 @@ import tempfile
 from pathlib import Path
 
 from . import __version__
-from .checks import Verifier, identity
+from .checks import Gate, Verifier, identity
 from .workspace import File, FinchError, Project, digest, relative
 
 
-def save(project: Project, result, checks, *, model, requests, trust=False, protocol="chat"):
+def save(
+    project: Project, result, checks, *, model, requests, trust=False, protocol="chat", gate=None
+):
     base = project.root / ".patchfinch"
     if base.is_symlink() or getattr(base, "is_junction", lambda: False)():
         raise FinchError("Run directory must not be a link")
@@ -36,6 +38,7 @@ def save(project: Project, result, checks, *, model, requests, trust=False, prot
         "source": result.source,
         "model": model,
         "protocol": protocol,
+        "gate": gate.signature if gate else None,
         "checks": list(checks),
         "trusted": trust,
         "seconds": result.seconds,
@@ -69,6 +72,7 @@ def replay(
     trust=False,
     timeout=30,
     apply=False,
+    gate_path=None,
 ):
     """Re-verify with an explicit file allowlist and caller-supplied commands."""
     if (folder / "report.json").stat().st_size > 4_000_000 or (
@@ -87,6 +91,9 @@ def replay(
     project = Project(root, cache, edit, create=create)
     if report.get("project") != project.version:
         raise FinchError("This project differs from the run's source snapshot")
+    gate = Gate(project, gate_path, trust=trust, timeout=timeout) if gate_path else None
+    if report.get("gate") is not None and (not gate or gate.signature != report["gate"]):
+        raise FinchError("Replay requires the same external --gate suite")
     approved = set(project.files)
     files = report["files"]
     if not isinstance(files, dict) or not files or not set(files) <= approved:
@@ -127,6 +134,8 @@ def replay(
     verify(project.original)
     if not all(verify(state).passed for _ in range(2)):
         raise FinchError("Replayed candidate did not pass twice")
+    if gate and not gate.evaluate(state, lambda *_: None):
+        raise FinchError("Replayed candidate failed the separate gate suite")
     if apply:
         project.install(state)
     return state

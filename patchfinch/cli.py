@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from . import __version__
-from .checks import Verifier
+from .checks import Gate, Verifier
 from .client import Client
 from .context import SYSTEM, prompt
 from .engine import Options, Search
@@ -97,6 +97,12 @@ def parser():
                 metavar="COMMAND",
                 help="Verifier command without shell syntax (repeatable)",
             )
+            c.add_argument(
+                "--gate",
+                type=Path,
+                metavar="FILE",
+                help="Require a separate external unittest or node:test suite before acceptance",
+            )
             c.add_argument("--timeout", type=integer(1, 3600), default=30, help="Seconds per check")
             c.add_argument(
                 "--apply",
@@ -180,6 +186,7 @@ def execute(args, cache):
             trust=args.trust_check,
             timeout=args.timeout,
             apply=args.apply,
+            gate_path=args.gate,
         )
         print("Verified twice" + (" and applied." if args.apply else "."))
         return 0
@@ -222,7 +229,12 @@ def execute(args, cache):
         deadline=deadline,
         progress=None if args.json else progress,
     )
-    result = search.run()
+    gate = (
+        Gate(project, args.gate, trust=args.trust_check, timeout=args.timeout, deadline=deadline)
+        if args.gate
+        else None
+    )
+    result = search.run(gate)
     folder = save(
         project,
         result,
@@ -230,6 +242,7 @@ def execute(args, cache):
         model=args.model,
         protocol=args.protocol,
         requests=client.requests,
+        gate=gate,
         trust=args.trust_check,
     )
     if args.apply and result.passed:
@@ -250,7 +263,9 @@ def execute(args, cache):
         print(result.reason)
         print("Applied." if summary["applied"] else "Working files unchanged.")
         print("Run directory", folder)
-    return {"verified": 0, "exhausted": 1, "timeout": 3, "unavailable": 3}[result.status]
+    return {"verified": 0, "rejected": 1, "exhausted": 1, "timeout": 3, "unavailable": 3}[
+        result.status
+    ]
 
 
 def main(argv=None):
