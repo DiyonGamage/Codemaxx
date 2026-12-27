@@ -4,13 +4,13 @@ A private loopback listener inside bubblewrap can only reach the host's Unix
 socket. The host forwards Messages POSTs unchanged to the configured API.
 No test source or model text is persisted by the forwarder.
 """
+
 from __future__ import annotations
 
 import http.server
 import json
 import os
 import shutil
-import socket
 import socketserver
 import subprocess
 import tempfile
@@ -82,8 +82,11 @@ class Messages(http.server.BaseHTTPRequestHandler):
         if len(self.server.log) > 24:
             self.send_error(400, "Benchmark request limit")
             return
-        headers = {k: v for k, v in self.headers.items()
-                   if k.lower() in {"anthropic-version", "anthropic-beta", "content-type", "accept"}}
+        headers = {
+            k: v
+            for k, v in self.headers.items()
+            if k.lower() in {"anthropic-version", "anthropic-beta", "content-type", "accept"}
+        }
         headers["Authorization"] = "Bearer " + os.environ["OPENAI_API_KEY"]
         headers["User-Agent"] = "PatchFinch-evaluation"
         url = self.server.base + self.path.removeprefix("/v1")
@@ -124,24 +127,82 @@ def claude(project: Path, task: str, model: str, timeout: int, *, full_shell=Fal
             server.model, server.base, server.log = model, base, []
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
-            env = dict(HOME="/tmp/home", PATH="/usr/bin:/bin", LANG="C.UTF-8",
-                       CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
-                       DISABLE_AUTOUPDATER="1", ANTHROPIC_API_KEY="placeholder",
-                       PYTHONDONTWRITEBYTECODE="1")
-            cmd = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
-                   "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib",
-                   "--symlink", "usr/lib64", "/lib64", "--symlink", "usr/bin", "/bin",
-                   "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--dir", "/tmp/home",
-                   "--ro-bind", sock, "/relay", "--ro-bind", str(Path(binary).resolve()), "/claude",
-                   "--bind", str(project.resolve()), "/work", "--chdir", "/work"]
+            env = dict(
+                HOME="/tmp/home",
+                PATH="/usr/bin:/bin",
+                LANG="C.UTF-8",
+                CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
+                DISABLE_AUTOUPDATER="1",
+                ANTHROPIC_API_KEY="placeholder",
+                PYTHONDONTWRITEBYTECODE="1",
+            )
+            cmd = [
+                "bwrap",
+                "--unshare-all",
+                "--die-with-parent",
+                "--new-session",
+                "--clearenv",
+                "--ro-bind",
+                "/usr",
+                "/usr",
+                "--symlink",
+                "usr/lib",
+                "/lib",
+                "--symlink",
+                "usr/lib64",
+                "/lib64",
+                "--symlink",
+                "usr/bin",
+                "/bin",
+                "--proc",
+                "/proc",
+                "--dev",
+                "/dev",
+                "--tmpfs",
+                "/tmp",
+                "--dir",
+                "/tmp/home",
+                "--ro-bind",
+                sock,
+                "/relay",
+                "--ro-bind",
+                str(Path(binary).resolve()),
+                "/claude",
+                "--bind",
+                str(project.resolve()),
+                "/work",
+                "--chdir",
+                "/work",
+            ]
             for k, v in env.items():
                 cmd += ["--setenv", k, v]
-            cmd += ["/usr/bin/python3", "-I", "-c", INSIDE, "/claude", "-p", "--bare",
-                    "--no-session-persistence", "--strict-mcp-config", "--model", model,
-                    "--output-format", "json", "--permission-mode", "dontAsk", "--tools",
-                    "Read,Edit,Write,Glob,Grep,Bash", "--allowedTools",
-                    ("Read,Edit,Write,Glob,Grep,Bash" if full_shell else
-                     "Read,Edit,Write,Glob,Grep,Bash(python3 -m unittest:*)"), "--", task]
+            cmd += [
+                "/usr/bin/python3",
+                "-I",
+                "-c",
+                INSIDE,
+                "/claude",
+                "-p",
+                "--bare",
+                "--no-session-persistence",
+                "--strict-mcp-config",
+                "--model",
+                model,
+                "--output-format",
+                "json",
+                "--permission-mode",
+                "dontAsk",
+                "--tools",
+                "Read,Edit,Write,Glob,Grep,Bash",
+                "--allowedTools",
+                (
+                    "Read,Edit,Write,Glob,Grep,Bash"
+                    if full_shell
+                    else "Read,Edit,Write,Glob,Grep,Bash(python3 -m unittest:*)"
+                ),
+                "--",
+                task,
+            ]
             t = time.monotonic()
             try:
                 run = subprocess.run(cmd, text=True, timeout=timeout, capture_output=True)
@@ -154,7 +215,13 @@ def claude(project: Path, task: str, model: str, timeout: int, *, full_shell=Fal
                 reason, result = "timeout", {}
             finally:
                 server.shutdown()
-            details = {"stop": reason, "seconds": round(time.monotonic()-t, 2),
-                       "turns": result.get("num_turns"), "requests": server.log,
-                       "denials": len(result.get("permission_denials", [])) if reason == "success" else None}
+            details = {
+                "stop": reason,
+                "seconds": round(time.monotonic() - t, 2),
+                "turns": result.get("num_turns"),
+                "requests": server.log,
+                "denials": len(result.get("permission_denials", []))
+                if reason == "success"
+                else None,
+            }
             return details, result.get("result", "")

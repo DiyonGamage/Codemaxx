@@ -1,4 +1,5 @@
 """Controlled edit-format study using four public LFRX tasks. See studies/README.md."""
+
 import argparse
 import json
 import os
@@ -52,13 +53,25 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def generate(model, prompt):
-    payload = {"model": model, "messages": [{"role": "user", "content": prompt}],
-               "max_tokens": 768, "stream": False, "temperature": 0}
+    payload = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "max_tokens": 768,
+        "stream": False,
+        "temperature": 0,
+    }
     url = os.environ["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions"
     if not url.startswith("https://"):
         raise ValueError("Use an HTTPS provider")
-    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={
-        "User-Agent": "PatchFinch-evaluation", "Authorization": "Bearer " + os.environ["OPENAI_API_KEY"], "Content-Type": "application/json"})
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode(),
+        headers={
+            "User-Agent": "PatchFinch-evaluation",
+            "Authorization": "Bearer " + os.environ["OPENAI_API_KEY"],
+            "Content-Type": "application/json",
+        },
+    )
     failures = []
     for delay in (0, 8, 19, 35, 60):
         time.sleep(delay)
@@ -97,12 +110,43 @@ def grade(root, name, code):
         (p / "solution.py").write_text(code)
         (p / "test_public.py").write_bytes((root / "tasks" / name / "test_public.py").read_bytes())
         (p / "hidden.py").write_bytes((root / "hidden.py").read_bytes())
-        cmd = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
-               "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib",
-               "--symlink", "usr/lib64", "/lib64", "--dev", "/dev", "--proc", "/proc",
-               "--ro-bind", td, "/work", "--chdir", "/work", "/usr/bin/prlimit",
-               "--cpu=4", "--as=536870912", "--nproc=32", "--", "/usr/bin/python3", "-B",
-               "-m", "unittest", "-q", "test_public", "hidden." + name.title()]
+        cmd = [
+            "bwrap",
+            "--unshare-all",
+            "--die-with-parent",
+            "--new-session",
+            "--clearenv",
+            "--ro-bind",
+            "/usr",
+            "/usr",
+            "--symlink",
+            "usr/lib",
+            "/lib",
+            "--symlink",
+            "usr/lib64",
+            "/lib64",
+            "--dev",
+            "/dev",
+            "--proc",
+            "/proc",
+            "--ro-bind",
+            td,
+            "/work",
+            "--chdir",
+            "/work",
+            "/usr/bin/prlimit",
+            "--cpu=4",
+            "--as=536870912",
+            "--nproc=32",
+            "--",
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "unittest",
+            "-q",
+            "test_public",
+            "hidden." + name.title(),
+        ]
         try:
             r = subprocess.run(cmd, timeout=10, capture_output=True)
         except subprocess.TimeoutExpired:
@@ -153,9 +197,19 @@ solution.py
                 code = apply(text, body, source, mode)
                 preserved = bool(code and code.startswith(BEFORE) and code.endswith(AFTER))
                 status = grade(root, name, code) if code else "unparsed"
-                row = dict(model=model, task=name, mode=mode, stop=stop, errors=failures,
-                           seconds=elapsed, chars=len(text), parsed=bool(code), preserved=preserved,
-                           tests=status, success=status == "pass" and preserved)
+                row = dict(
+                    model=model,
+                    task=name,
+                    mode=mode,
+                    stop=stop,
+                    errors=failures,
+                    seconds=elapsed,
+                    chars=len(text),
+                    parsed=bool(code),
+                    preserved=preserved,
+                    tests=status,
+                    success=status == "pass" and preserved,
+                )
                 print(row, flush=True)
                 with args.output.open("a") as out:
                     print(json.dumps(row), file=out)
