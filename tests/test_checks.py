@@ -82,3 +82,28 @@ assert [i for _,i in socket.if_nameindex()]==['lo']
     def test_never_downgrade(self, _):
         with self.assertRaises(FinchError):
             execute(self.root, ["true"], 1, False)
+
+    def test_zero_exit_but_fewer_tests(self):
+        (self.root / "lib.py").write_text("x = 1")
+        p = Project(self.root, self.tmp, ["lib.py"])
+        v = Verifier(p, ["runner"])
+        with patch(
+            "patchfinch.checks.execute",
+            side_effect=[
+                (1, "Ran 7 tests in 0.1s"),
+                (0, "Ran 2 tests in 0.1s"),
+                (0, ""),
+                (0, "Ran 7 tests in 0.1s"),
+            ],
+        ):
+            self.assertFalse(v(p.original).passed)
+            self.assertFalse(v({"lib.py": "x = 2"}).passed)
+            self.assertFalse(v({"lib.py": "x = 3"}).passed)
+            self.assertTrue(v({"lib.py": "x = 4"}).passed)
+
+    @unittest.skipUnless(
+        shutil.which("node") and os.environ.get("FINCH_SANDBOX_TESTS"), "Node and bubblewrap opt-in"
+    )
+    def test_node(self):
+        code, out = execute(self.root, ["node", "-e", "console.log(2+2)"], 10, False)
+        self.assertEqual((code, out.strip()), (0, "4"))

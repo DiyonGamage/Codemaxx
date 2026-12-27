@@ -5,6 +5,7 @@ from __future__ import annotations
 import codecs
 import difflib
 import hashlib
+import ntpath
 import os
 import re
 import shutil
@@ -70,9 +71,16 @@ def permitted(name: str) -> bool:
     return name.lower() not in IGNORE and not PRIVATE.search(name)
 
 
+def windows_device(name: str) -> bool:
+    if hasattr(ntpath, "isreserved"):
+        return ntpath.isreserved(name)
+    return PureWindowsPath(name).is_reserved()
+
+
 def relative(name: str) -> str:
     if (
         not name.isprintable()
+        or clean(name) != name
         or "\\" in name
         or ":" in name
         or PureWindowsPath(name).drive
@@ -80,7 +88,8 @@ def relative(name: str) -> str:
             p in {"", ".", ".."}
             or p.endswith((" ", "."))
             or not permitted(p)
-            or PureWindowsPath(p).is_reserved()
+            or windows_device(p)
+            or re.search(r'[<>"|?*]', p)
             for p in name.split("/")
         )
     ):

@@ -99,6 +99,11 @@ def sandbox(work: Path, argv: list[str], timeout: float) -> list[str]:
             args += ["--symlink", os.readlink(name), name]
         elif os.path.isdir(name):
             args += ["--ro-bind", name, name]
+    if argv[0] == "node" and (node := shutil.which("node")):
+        # Expose just the executable when Node lives under a version manager.
+        binary = Path(node).resolve()
+        if not binary.is_relative_to("/usr"):
+            args += ["--ro-bind", str(binary), "/runtime/node"]
     args += [
         "--dev",
         "/dev",
@@ -118,7 +123,7 @@ def sandbox(work: Path, argv: list[str], timeout: float) -> list[str]:
         "/tmp/home",
         "--setenv",
         "PATH",
-        "/usr/local/bin:/usr/bin:/bin",
+        "/runtime:/usr/local/bin:/usr/bin:/bin",
         "--setenv",
         "LANG",
         "C.UTF-8",
@@ -204,6 +209,16 @@ def identity(state: dict[str, str]):
     )
 
 
+def test_count(output):
+    counts = re.findall(r"(?m)^Ran (\d+) tests? in ", output)
+    if counts:
+        return sum(map(int, counts))
+    tap = re.findall(r"(?m)^# tests (\d+)\s*$", output)
+    if tap:
+        return sum(map(int, tap))
+    return None
+
+
 class Verifier:
     def __init__(self, project: Project, checks, *, trust=False, timeout=30, deadline=float("inf")):
         self.project = project
@@ -213,6 +228,7 @@ class Verifier:
         self.trust = trust
         self.timeout = timeout
         self.deadline = deadline
+        self.minimum = {}
 
     def __call__(self, state):
         start = time.monotonic()
@@ -231,6 +247,13 @@ class Verifier:
                     raise Deadline("Task deadline reached during verification")
                 exits.append(status)
                 ids = failures(out, status, i)
+                count = test_count(out)
+                if state == self.project.original and count is not None:
+                    self.minimum.setdefault(i, count)
+                expected = self.minimum.get(i, 0)
+                if not status and expected and (count or 0) < expected:
+                    ids.add(f"{i}:test-count")
+                    out += f"\nExpected at least {expected} checks, observed {count or 0}."
                 failed.update(ids)
                 if ids:
                     messages.append(f"Check {i} exited {status}\n{diagnostic(out)}")

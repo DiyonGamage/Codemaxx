@@ -14,7 +14,7 @@ import urllib.request
 from dataclasses import dataclass, field
 
 from .checks import Deadline
-from .workspace import FinchError
+from .workspace import FinchError, clean
 
 
 class TransportError(FinchError):
@@ -94,7 +94,11 @@ class Client:
             or "\\" in self.base
         ):
             raise FinchError("Set OPENAI_BASE_URL to a trusted HTTPS API root without credentials")
-        if not self.model.strip():
+        if (
+            not self.model.strip()
+            or clean(self.model) != self.model
+            or not self.model.isprintable()
+        ):
             raise FinchError("Set OPENAI_MODEL or pass --model")
         if not os.environ.get("OPENAI_API_KEY"):
             raise FinchError("Set OPENAI_API_KEY in the environment")
