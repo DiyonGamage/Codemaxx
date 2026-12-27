@@ -107,3 +107,18 @@ PatchFinch placed the changed file first in **57.4%** of queries, compared with 
 These are related commits in just three projects. A commit title can name the function more precisely than an issue description. Filtering to implementation modules in a known source directory makes this easier than searching the whole checkout. The file actually changed is a useful proxy, and other suggestions may also be relevant. This measures file selection, without measuring code generation. The local command leaves the choice of what to share to the user.
 
 [All 136 ranks](../results/history.jsonl) · [Selection and scoring](../studies/history.py)
+
+## Should a fixed output allowance be split across turns?
+
+The [seven triples](../studies/budgets.py) each combine three historical defects in the same Python module. The [plan](../studies/plan.md#output-budget-allocation) compared one request for up to 1,536 output tokens with up to three requests for 512 each, prioritizing a different defect per turn. Both used the hosted `deepseek-v4.1-flash-1017` label at PatchFinch revision `2ff57c2`. These are requested caps. There was no independent measurement of generated tokens.
+
+| Arm | Scheduled | Public pass | All 105 tests | Timed out | Other provider failure |
+|---|---:|---:|---:|---:|---:|
+| One longer turn | 7 | 1 | 0 | 5 | 1 |
+| Three priority turns | 7 | 1 | 0 | 5 | 1 |
+
+The two public passes were on different triples and both included the custom exception task. Both programs failed upstream tests. In the three-turn arm, two other runs retained partial changes before a later request failed. The runner graded only installed outputs. The unchanged starters in failed runs count against completion.
+
+Across both arms, the endpoint returned five HTTP 200 responses, twenty HTTP 503 responses and ten requests with no completed response before the limit. **No pair completed on both sides.** This study cannot tell us which strategy works better. It did expose a practical need for [resuming partial work](guide.md#4-review-resume-and-install) and explicit opt-in fallback. Neither feature was used in these measurements.
+
+[All fourteen outcomes and request histories](../results/budgets.json)

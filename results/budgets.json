@@ -1,0 +1,964 @@
+[
+  {
+    "task": "seek+chunk+bucket",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 1,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 1536,
+    "seconds": 121.18,
+    "changed": false,
+    "full": false,
+    "sha256": "e9f518476c2b3c3d09ef65c983208e3814c41baf942b55fe6ecab261f8694e39",
+    "status": "timeout",
+    "requests": [
+      {
+        "status": 0,
+        "bytes": 7267,
+        "seconds": 120.002
+      }
+    ],
+    "attempts": 1,
+    "verifications": 1,
+    "probes": 0,
+    "source": "baseline",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "67340122f72fcc1cffd70079eb55d24a5d28b8f9b5a7c14e98c7eb1a6bbf5c70",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.558
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::chunked_even",
+          "more_itertools/more.py::seekable.relative_seek",
+          "more_itertools/more.py::seekable.seek",
+          "more_itertools/more.py::bucket.__init__",
+          "more_itertools/more.py::seekable.__init__",
+          "more_itertools/more.py::bucket.__iter__",
+          "more_itertools/more.py::seekable.__next__",
+          "more_itertools/more.py::seekable.__iter__"
+        ],
+        "chars": 6873
+      }
+    ]
+  },
+  {
+    "task": "seek+chunk+bucket",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 3,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 512,
+    "seconds": 121.15,
+    "changed": false,
+    "full": false,
+    "sha256": "e9f518476c2b3c3d09ef65c983208e3814c41baf942b55fe6ecab261f8694e39",
+    "status": "timeout",
+    "requests": [
+      {
+        "status": 0,
+        "bytes": 7437,
+        "seconds": 120.013
+      }
+    ],
+    "attempts": 1,
+    "verifications": 1,
+    "probes": 0,
+    "source": "baseline",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "67340122f72fcc1cffd70079eb55d24a5d28b8f9b5a7c14e98c7eb1a6bbf5c70",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.28
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::chunked_even",
+          "more_itertools/more.py::seekable.relative_seek",
+          "more_itertools/more.py::seekable.seek",
+          "more_itertools/more.py::bucket.__init__",
+          "more_itertools/more.py::seekable.__init__",
+          "more_itertools/more.py::bucket.__iter__",
+          "more_itertools/more.py::seekable.__next__",
+          "more_itertools/more.py::seekable.__iter__"
+        ],
+        "chars": 7043
+      }
+    ]
+  },
+  {
+    "task": "chunk+range+slice",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 1,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 1536,
+    "seconds": 121.88,
+    "changed": false,
+    "full": false,
+    "sha256": "80c2bd562da5c3e3018d36c85076dc38b4c0730871856f04eb78486bb87e074c",
+    "status": "timeout",
+    "requests": [
+      {
+        "status": 0,
+        "bytes": 9830,
+        "seconds": 120.004
+      }
+    ],
+    "attempts": 1,
+    "verifications": 1,
+    "probes": 0,
+    "source": "baseline",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "af59f3ac99287ab173e5adff7f4263560e848a50e0c8f41be1e0db854e4ba033",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.568
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::chunked_even",
+          "more_itertools/more.py::numeric_range.__eq__",
+          "more_itertools/more.py::numeric_range.__hash__",
+          "more_itertools/more.py::peekable.__getitem__",
+          "more_itertools/more.py::peekable._get_slice",
+          "more_itertools/more.py::numeric_range.__init__",
+          "more_itertools/more.py::peekable.__init__",
+          "more_itertools/more.py::numeric_range.__iter__"
+        ],
+        "chars": 9370
+      }
+    ]
+  },
+  {
+    "task": "chunk+range+slice",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 3,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 512,
+    "seconds": 199.11,
+    "changed": false,
+    "full": false,
+    "sha256": "80c2bd562da5c3e3018d36c85076dc38b4c0730871856f04eb78486bb87e074c",
+    "status": "timeout",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 10011,
+        "seconds": 0.186
+      },
+      {
+        "status": 503,
+        "bytes": 10011,
+        "seconds": 0.189
+      },
+      {
+        "status": 200,
+        "bytes": 10011,
+        "seconds": 47.115,
+        "chars": 1151,
+        "truncated": false
+      },
+      {
+        "status": 0,
+        "bytes": 9547,
+        "seconds": 120.004
+      }
+    ],
+    "attempts": 2,
+    "verifications": 2,
+    "probes": 0,
+    "source": "model",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "af59f3ac99287ab173e5adff7f4263560e848a50e0c8f41be1e0db854e4ba033",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.275
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::chunked_even",
+          "more_itertools/more.py::numeric_range.__eq__",
+          "more_itertools/more.py::numeric_range.__hash__",
+          "more_itertools/more.py::peekable.__getitem__",
+          "more_itertools/more.py::peekable._get_slice",
+          "more_itertools/more.py::numeric_range.__init__",
+          "more_itertools/more.py::peekable.__init__",
+          "more_itertools/more.py::numeric_range.__iter__"
+        ],
+        "chars": 9551
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "3d413020406c0225fbfcb84a8b6a72bfd66dc1dd0df388e092d0dae8f9db07c8",
+        "passed": false,
+        "failures": 2,
+        "exits": [
+          1
+        ],
+        "seconds": 0.479
+      },
+      {
+        "event": "retained",
+        "kind": "model",
+        "failures": 2
+      },
+      {
+        "event": "request",
+        "attempt": 2,
+        "regions": [
+          "more_itertools/more.py::numeric_range.__eq__",
+          "more_itertools/more.py::chunked_even",
+          "more_itertools/more.py::numeric_range.__hash__",
+          "more_itertools/more.py::peekable.__getitem__",
+          "more_itertools/more.py::peekable._get_slice",
+          "more_itertools/more.py::numeric_range.__init__",
+          "more_itertools/more.py::peekable.__init__",
+          "more_itertools/more.py::numeric_range.__iter__"
+        ],
+        "chars": 9095
+      }
+    ]
+  },
+  {
+    "task": "range+bucket+exception",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 1,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 1536,
+    "seconds": 165.47,
+    "changed": true,
+    "full": false,
+    "sha256": "f3396afb6e39027ce5b9d8a440801f2d8aed371457b76321f7276eb16d50a07e",
+    "status": "verified",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 10307,
+        "seconds": 91.011
+      },
+      {
+        "status": 200,
+        "bytes": 10307,
+        "seconds": 68.979,
+        "chars": 1485,
+        "truncated": false
+      }
+    ],
+    "attempts": 1,
+    "verifications": 3,
+    "probes": 0,
+    "source": "model",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "ec3bd6797efe390077e428a89e7b18edf560def0c8e8021e62cb3091b3140049",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.491
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::one",
+          "more_itertools/more.py::numeric_range.__eq__",
+          "more_itertools/more.py::only",
+          "more_itertools/more.py::numeric_range.__hash__",
+          "more_itertools/more.py::bucket.__init__",
+          "more_itertools/more.py::numeric_range.__init__",
+          "more_itertools/more.py::numeric_range._index_near",
+          "more_itertools/more.py::numeric_range.index"
+        ],
+        "chars": 9840
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "b4f1d39b579c66889cd511504ae87646f9535c46e9e96f83bd6c94d8cc2bab1c",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.616
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "b4f1d39b579c66889cd511504ae87646f9535c46e9e96f83bd6c94d8cc2bab1c",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.54
+      }
+    ]
+  },
+  {
+    "task": "range+bucket+exception",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 3,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 512,
+    "seconds": 120.9,
+    "changed": false,
+    "full": false,
+    "sha256": "82396f9c41c0185cb8de1b585a9d3fdce9cbd2033e3a8fb9d03e9caa47bcc699",
+    "status": "timeout",
+    "requests": [
+      {
+        "status": 0,
+        "bytes": 10452,
+        "seconds": 120.002
+      }
+    ],
+    "attempts": 1,
+    "verifications": 1,
+    "probes": 0,
+    "source": "baseline",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "ec3bd6797efe390077e428a89e7b18edf560def0c8e8021e62cb3091b3140049",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.336
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::one",
+          "more_itertools/more.py::numeric_range.__eq__",
+          "more_itertools/more.py::only",
+          "more_itertools/more.py::numeric_range.__hash__",
+          "more_itertools/more.py::bucket.__init__",
+          "more_itertools/more.py::numeric_range.__init__",
+          "more_itertools/more.py::numeric_range._index_near",
+          "more_itertools/more.py::numeric_range.index"
+        ],
+        "chars": 9985
+      }
+    ]
+  },
+  {
+    "task": "bucket+slice+count",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 1,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 1536,
+    "seconds": 401.62,
+    "changed": false,
+    "full": false,
+    "sha256": "1371a5b98a1a9785ebef307e297f46c932e160ffc5ecf2a45446abb544fbe680",
+    "status": "timeout",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 8538,
+        "seconds": 90.347
+      },
+      {
+        "status": 503,
+        "bytes": 8538,
+        "seconds": 90.803
+      },
+      {
+        "status": 503,
+        "bytes": 8538,
+        "seconds": 90.503
+      },
+      {
+        "status": 0,
+        "bytes": 8538,
+        "seconds": 120.006
+      }
+    ],
+    "attempts": 1,
+    "verifications": 1,
+    "probes": 0,
+    "source": "baseline",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "8390c356d18c6c5287c6087fa32a584debf9ff560068346999ec320851f60803",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.287
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::constrained_batches",
+          "more_itertools/more.py::peekable.__getitem__",
+          "more_itertools/more.py::bucket.__init__",
+          "more_itertools/more.py::numeric_range.count",
+          "more_itertools/more.py::peekable._get_slice",
+          "more_itertools/more.py::peekable.__init__",
+          "more_itertools/more.py::bucket.__contains__",
+          "more_itertools/more.py::peekable.prepend"
+        ],
+        "chars": 8104
+      }
+    ]
+  },
+  {
+    "task": "bucket+slice+count",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 3,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 512,
+    "seconds": 216.47,
+    "changed": false,
+    "full": false,
+    "sha256": "1371a5b98a1a9785ebef307e297f46c932e160ffc5ecf2a45446abb544fbe680",
+    "status": "timeout",
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 8645,
+        "seconds": 64.936,
+        "chars": 249,
+        "truncated": false
+      },
+      {
+        "status": 503,
+        "bytes": 8789,
+        "seconds": 15.422
+      },
+      {
+        "status": 0,
+        "bytes": 8789,
+        "seconds": 120.031
+      }
+    ],
+    "attempts": 2,
+    "verifications": 1,
+    "probes": 0,
+    "source": "baseline",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "8390c356d18c6c5287c6087fa32a584debf9ff560068346999ec320851f60803",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.432
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::constrained_batches",
+          "more_itertools/more.py::peekable.__getitem__",
+          "more_itertools/more.py::bucket.__init__",
+          "more_itertools/more.py::numeric_range.count",
+          "more_itertools/more.py::peekable._get_slice",
+          "more_itertools/more.py::peekable.__init__",
+          "more_itertools/more.py::bucket.__contains__",
+          "more_itertools/more.py::peekable.prepend"
+        ],
+        "chars": 8211
+      },
+      {
+        "event": "format",
+        "attempt": 1
+      },
+      {
+        "event": "request",
+        "attempt": 2,
+        "regions": [
+          "more_itertools/more.py::constrained_batches",
+          "more_itertools/more.py::peekable.__getitem__",
+          "more_itertools/more.py::bucket.__init__",
+          "more_itertools/more.py::numeric_range.count",
+          "more_itertools/more.py::peekable._get_slice",
+          "more_itertools/more.py::peekable.__init__",
+          "more_itertools/more.py::bucket.__contains__",
+          "more_itertools/more.py::peekable.prepend"
+        ],
+        "chars": 8354
+      }
+    ]
+  },
+  {
+    "task": "slice+exception+seek",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 1,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 1536,
+    "seconds": 151.44,
+    "changed": false,
+    "full": false,
+    "sha256": "a47af0e2a211cb57f2ab3795210fdf583a621afe59627203927809b0872c15ab",
+    "status": "timeout",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 8925,
+        "seconds": 15.744
+      },
+      {
+        "status": 0,
+        "bytes": 8925,
+        "seconds": 120.011
+      }
+    ],
+    "attempts": 1,
+    "verifications": 1,
+    "probes": 0,
+    "source": "baseline",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "80a2b7456645d1a6fc135be2ff2f9f3c05dfb6d4c701d14d56b9d4f33cfa0869",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.289
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::one",
+          "more_itertools/more.py::seekable.relative_seek",
+          "more_itertools/more.py::seekable.seek",
+          "more_itertools/more.py::only",
+          "more_itertools/more.py::peekable.__getitem__",
+          "more_itertools/more.py::peekable._get_slice",
+          "more_itertools/more.py::seekable.__init__",
+          "more_itertools/more.py::peekable.__init__"
+        ],
+        "chars": 8497
+      }
+    ]
+  },
+  {
+    "task": "slice+exception+seek",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 3,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 512,
+    "seconds": 151.45,
+    "changed": false,
+    "full": false,
+    "sha256": "a47af0e2a211cb57f2ab3795210fdf583a621afe59627203927809b0872c15ab",
+    "status": "timeout",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 9105,
+        "seconds": 15.73
+      },
+      {
+        "status": 0,
+        "bytes": 9105,
+        "seconds": 120.007
+      }
+    ],
+    "attempts": 1,
+    "verifications": 1,
+    "probes": 0,
+    "source": "baseline",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "80a2b7456645d1a6fc135be2ff2f9f3c05dfb6d4c701d14d56b9d4f33cfa0869",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.22
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::one",
+          "more_itertools/more.py::seekable.relative_seek",
+          "more_itertools/more.py::seekable.seek",
+          "more_itertools/more.py::only",
+          "more_itertools/more.py::peekable.__getitem__",
+          "more_itertools/more.py::peekable._get_slice",
+          "more_itertools/more.py::seekable.__init__",
+          "more_itertools/more.py::peekable.__init__"
+        ],
+        "chars": 8677
+      }
+    ]
+  },
+  {
+    "task": "exception+count+chunk",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 1,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 1536,
+    "seconds": 128.4,
+    "changed": false,
+    "full": false,
+    "sha256": "b0af69414c3e8f841459b96b47b7a1a2085604f9880172b93a09c76722dbdb58",
+    "status": "unavailable",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 9767,
+        "seconds": 90.746
+      },
+      {
+        "status": 503,
+        "bytes": 9767,
+        "seconds": 0.753
+      },
+      {
+        "status": 503,
+        "bytes": 9767,
+        "seconds": 0.305
+      },
+      {
+        "status": 503,
+        "bytes": 9767,
+        "seconds": 0.483
+      }
+    ],
+    "attempts": 1,
+    "verifications": 1,
+    "probes": 0,
+    "source": "baseline",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "02df7efe2d4b72c9e659fa98433528a11f37dc1201d57a54076b7d1a2b096836",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 1.164
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::chunked_even",
+          "more_itertools/more.py::one",
+          "more_itertools/more.py::constrained_batches",
+          "more_itertools/more.py::only",
+          "more_itertools/more.py::numeric_range.count"
+        ],
+        "chars": 9318
+      }
+    ]
+  },
+  {
+    "task": "exception+count+chunk",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 3,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 512,
+    "seconds": 130.82,
+    "changed": true,
+    "full": false,
+    "sha256": "434d9d7fd6fddd859c460304c0fc17ba6e2d746ee6bbc15fdb416917b7496985",
+    "status": "verified",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 9929,
+        "seconds": 0.405
+      },
+      {
+        "status": 200,
+        "bytes": 9929,
+        "seconds": 113.803,
+        "chars": 3043,
+        "truncated": false
+      }
+    ],
+    "attempts": 1,
+    "verifications": 3,
+    "probes": 0,
+    "source": "model",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "02df7efe2d4b72c9e659fa98433528a11f37dc1201d57a54076b7d1a2b096836",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.374
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::chunked_even",
+          "more_itertools/more.py::one",
+          "more_itertools/more.py::constrained_batches",
+          "more_itertools/more.py::only",
+          "more_itertools/more.py::numeric_range.count"
+        ],
+        "chars": 9480
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "c340e6241a43344fbebd037cb56116bf1898862a428ca8729096967de2e006a6",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.403
+      },
+      {
+        "event": "check",
+        "kind": "confirm",
+        "state": "c340e6241a43344fbebd037cb56116bf1898862a428ca8729096967de2e006a6",
+        "passed": true,
+        "failures": 0,
+        "exits": [
+          0
+        ],
+        "seconds": 0.272
+      }
+    ]
+  },
+  {
+    "task": "count+seek+range",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 1,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 1536,
+    "seconds": 151.26,
+    "changed": false,
+    "full": false,
+    "sha256": "2a0740897d33f52978351174f698bc7ef5872a0dc5caedd6482588aaa4f4bd6e",
+    "status": "timeout",
+    "requests": [
+      {
+        "status": 503,
+        "bytes": 8337,
+        "seconds": 0.209
+      },
+      {
+        "status": 503,
+        "bytes": 8337,
+        "seconds": 0.42
+      },
+      {
+        "status": 0,
+        "bytes": 8337,
+        "seconds": 120.007
+      }
+    ],
+    "attempts": 1,
+    "verifications": 1,
+    "probes": 0,
+    "source": "baseline",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "c29008a479c4db253172963d63284f51fee0b3fcaa14c28c2fefc4958ffc484d",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.22
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::numeric_range.__eq__",
+          "more_itertools/more.py::seekable.relative_seek",
+          "more_itertools/more.py::constrained_batches",
+          "more_itertools/more.py::numeric_range.count",
+          "more_itertools/more.py::seekable.seek",
+          "more_itertools/more.py::numeric_range.__hash__",
+          "more_itertools/more.py::numeric_range.__init__",
+          "more_itertools/more.py::seekable.__init__"
+        ],
+        "chars": 7915
+      }
+    ]
+  },
+  {
+    "task": "count+seek+range",
+    "model": "deepseek-v4.1-flash-1017",
+    "steps": 3,
+    "probe_budget": 6,
+    "context": 18000,
+    "tokens": 512,
+    "seconds": 118.56,
+    "changed": false,
+    "full": false,
+    "sha256": "2a0740897d33f52978351174f698bc7ef5872a0dc5caedd6482588aaa4f4bd6e",
+    "status": "unavailable",
+    "requests": [
+      {
+        "status": 200,
+        "bytes": 8506,
+        "seconds": 50.318,
+        "chars": 748,
+        "truncated": false
+      },
+      {
+        "status": 503,
+        "bytes": 8355,
+        "seconds": 0.71
+      },
+      {
+        "status": 503,
+        "bytes": 8355,
+        "seconds": 3.219
+      },
+      {
+        "status": 503,
+        "bytes": 8355,
+        "seconds": 15.312
+      },
+      {
+        "status": 503,
+        "bytes": 8355,
+        "seconds": 0.244
+      }
+    ],
+    "attempts": 2,
+    "verifications": 2,
+    "probes": 0,
+    "source": "model",
+    "events": [
+      {
+        "event": "check",
+        "kind": "baseline",
+        "state": "c29008a479c4db253172963d63284f51fee0b3fcaa14c28c2fefc4958ffc484d",
+        "passed": false,
+        "failures": 3,
+        "exits": [
+          1
+        ],
+        "seconds": 0.404
+      },
+      {
+        "event": "request",
+        "attempt": 1,
+        "regions": [
+          "more_itertools/more.py::numeric_range.__eq__",
+          "more_itertools/more.py::seekable.relative_seek",
+          "more_itertools/more.py::constrained_batches",
+          "more_itertools/more.py::numeric_range.count",
+          "more_itertools/more.py::seekable.seek",
+          "more_itertools/more.py::numeric_range.__hash__",
+          "more_itertools/more.py::numeric_range.__init__",
+          "more_itertools/more.py::seekable.__init__"
+        ],
+        "chars": 8084
+      },
+      {
+        "event": "check",
+        "kind": "model",
+        "state": "b1cfd085451a20931ab471eee649ff95e62ca9bb2d8a8bddbfae7d930fc697ae",
+        "passed": false,
+        "failures": 2,
+        "exits": [
+          1
+        ],
+        "seconds": 1.926
+      },
+      {
+        "event": "retained",
+        "kind": "model",
+        "failures": 2
+      },
+      {
+        "event": "request",
+        "attempt": 2,
+        "regions": [
+          "more_itertools/more.py::numeric_range.__eq__",
+          "more_itertools/more.py::seekable.relative_seek",
+          "more_itertools/more.py::constrained_batches",
+          "more_itertools/more.py::seekable.seek",
+          "more_itertools/more.py::numeric_range.count",
+          "more_itertools/more.py::numeric_range.__hash__",
+          "more_itertools/more.py::numeric_range.__init__",
+          "more_itertools/more.py::seekable.__init__"
+        ],
+        "chars": 7938
+      }
+    ]
+  }
+]

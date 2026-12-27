@@ -152,6 +152,26 @@ def retrieval():
         print(f"{arm:16} {counts[0]}/136 first   {counts[1]}/136 top three")
 
 
+def budgets():
+    data = read("budgets")
+    for steps in (1, 3):
+        rows = [r for r in data if r["steps"] == steps]
+        check(len(set(r["task"] for r in rows)), 7, "budget tasks")
+        check(
+            Counter(r["status"] for r in rows),
+            {"timeout": 5, "unavailable": 1, "verified": 1},
+            "budget outcomes",
+        )
+        check(sum(r["full"] for r in rows), 0, "full passes")
+        check({r["tokens"] * r["steps"] for r in rows}, {1536}, "requested tokens")
+    check(
+        Counter(x["status"] for r in data for x in r["requests"]),
+        {200: 5, 503: 20, 0: 10},
+        "transport results",
+    )
+    print("One and three turns   each 1/7 public, 0/7 full and 6/7 interrupted")
+
+
 def main():
     format_study(
         ["formats"], {"whole": (6, 7, 8011), "region": (7, 7, 4370), "search": (7, 7, 5498)}
@@ -161,6 +181,7 @@ def main():
     clients()
     repairs()
     retrieval()
+    budgets()
 
 
 if __name__ == "__main__":
